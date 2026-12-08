@@ -1,23 +1,582 @@
 import catalog from './catalog.json';
-const $=q=>document.querySelector(q), KEY='elemgirls-save-v2';
-const fresh=()=>({pet:null,pets:{},hunger:80,energy:80,happiness:80,friendship:0,xp:0,level:1,day:1,chapter:0,last:Date.now()});
-let s;try{s={...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{s=fresh()}
-const clamp=n=>Math.max(0,Math.min(100,Math.round(n))), pet=()=>catalog.find(x=>x.id===s.pet);
-function avatarMarkup(c,mini=false){const a=c.appearance||{};return '<div class="'+(mini?'mini-girl':'pet')+' style-'+(a.style||0)+' hair-'+(a.hairstyle||'long-wave')+'" style="--hair:'+a.hair+';--skin:'+a.skin+';--eyes:'+a.eyes+';--outfit:'+a.outfit+';--hair-accent:'+a.hairAccent+'"><div class="backhair"></div><div class="body"></div><div class="neck"></div><div class="face"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i><i class="blush left"></i><i class="blush right"></i></div><div class="hair"></div><div class="fringe"></div><div class="accessory">'+(a.accessory||'✦')+'</div><div class="outfit"></div></div>';}
-const dialogue=['¡Qué alegría verte! ¿Qué hacemos hoy?','¡Gracias por compartir este rato conmigo!','Tengo ganas de conocer mejor Lumina.','¡Nuestra amistad se hace más fuerte!'];
-function say(t){$('#dialogue').textContent=t}
-function notify(t){const n=$('#toast');n.textContent=t;n.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.classList.remove('show'),2200)}
-function adopt(id){const c=catalog.find(x=>x.id===id);if(!c)return;if(!s.pets[id])s.pets[id]={hunger:80,energy:80,happiness:80,friendship:0,xp:0,level:1};s.pet=id;Object.assign(s,s.pets[id]);$('#game').classList.remove('hidden');$('#game').scrollIntoView({behavior:'smooth',block:'start'});say('¡Hola! Soy '+c.name+'. ¡Qué bueno que llegaste a Lumina!');render();save();notify(c.name+' ahora es tu compañera.');}
-function render(){const c=pet();$('#day').textContent='Día '+s.day;if(!c){$('#adoption').classList.remove('hidden');$('#game').classList.add('hidden');return;}$('#adoption').classList.remove('hidden');$('#game').classList.remove('hidden');$('#petname').textContent=c.name;$('#name').textContent=c.name;$('#description').textContent=c.description+' Personalidad: '+c.personality+'.';$('#symbol').textContent=c.emoji;$('#avatar').textContent=c.emoji;$('#petstage-avatar').innerHTML=avatarMarkup(c);$('#petstage-avatar').dataset.id=c.id;$('#mood').textContent=s.happiness>65?'Está feliz de verte ✨':s.happiness>30?'Quiere pasar tiempo contigo':'Necesita un poco de cariño';$('#level').textContent=s.level;$('#xp').textContent=s.xp+' / 100 XP';$('#xpbar').style.width=s.xp+'%';const labels={hunger:'🍎 Hambre',energy:'⚡ Energía',happiness:'💖 Felicidad',friendship:'🤝 Amistad'};$('#stats').innerHTML=Object.entries(labels).map(([k,v])=>'<div class="statrow"><span>'+v+'</span><b>'+s[k]+'%</b></div><div class="bar"><i class="'+k+'" style="width:'+s[k]+'%"></i></div>').join('');$('#collection').innerHTML=catalog.filter(x=>s.pets[x.id]).map(x=>'<span class="chip">'+x.emoji+' '+x.name+'</span>').join('')||'<span class="chip">Tu primera amistad empieza hoy</span>';$('#chapter-state').textContent=s.chapter?'En progreso':'Disponible';$('#story-button').textContent=s.chapter?'Continuar capítulo':'▶ Comenzar capítulo 1';}
-function award(n){s.xp+=n;if(s.xp>=100){s.xp-=100;s.level++;notify('¡'+pet().name+' subió al nivel '+s.level+'!')}}
-function act(a){if(!pet())return;const m={feed:{hunger:22,happiness:4,xp:8,msg:'¡Qué rica merienda! Gracias. 🍓'},play:{happiness:17,energy:-14,hunger:-7,friendship:3,xp:18,msg:'¡Eso fue divertidísimo! 🎾'},talk:{friendship:8,happiness:6,xp:12,msg:'Me gusta que nos contemos nuestras cosas. 💬'},rest:{energy:27,hunger:-4,xp:5,msg:'Un descanso y estaré lista para seguir. 🌙'}}[a];if(a==='play'&&s.energy<15)return notify('Necesita descansar antes de jugar.');for(const [k,v]of Object.entries(m))if(!['msg','xp'].includes(k))s[k]=clamp(s[k]+v);award(m.xp);say(m.msg);$('#last').textContent=({feed:'Compartieron una merienda',play:'Jugaron juntas',talk:'Conversaron un rato',rest:'Descansaron'})[a]+'.';s.pets[s.pet]={hunger:s.hunger,energy:s.energy,happiness:s.happiness,friendship:s.friendship,xp:s.xp,level:s.level};save();render();}
-const chapters=[['Un día nuevo en Lumina','La ciudad despierta y los portales luminosos aparecen en distintos barrios. '+(pet()?.name||'Tu compañera')+' te invita a conocer su hogar.'],['Un barrio para cada elemento','Visitas el centro comunitario, donde habitantes de distintos elementos preparan una feria.'],['Amistades inesperadas','Dos vecinas con talentos muy distintos necesitan colaborar para reparar un jardín urbano.'],['El festival de Lumina','Ayudas a organizar una celebración abierta a todas las habitantes de la ciudad.'],['La señal de los portales','Una nueva pista revela que los portales responden a la cooperación y la amistad.']];
-function story(){if(!pet()){say('');$('#story-text').textContent='Primero adopta una personaje para que te acompañe en la historia.';return;}if(s.chapter>=chapters.length)s.chapter=0;const [title,body]=chapters[s.chapter];$('#story-text').textContent=title+' — '+body;s.chapter++;$('#chapter-state').textContent='Capítulo '+s.chapter+' / '+chapters.length;$('#story-button').textContent=s.chapter>=chapters.length?'Volver a comenzar':'Continuar capítulo';save();}
-const groups=[...new Set(catalog.map(x=>x.group))];$('#group-filter').innerHTML+=groups.map(g=>'<option value="'+g+'">'+g+'</option>').join('');
-$('#search').addEventListener('input',renderCatalog);$('#group-filter').addEventListener('change',renderCatalog);$('#choices').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)adopt(b.dataset.pick)});document.querySelectorAll('[data-do]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.do)));$('#story-button').addEventListener('click',story);
-loadCatalog();
-function loadCatalog(){renderCatalog();render();if(s.pet){$('#game').classList.remove('hidden');}const elapsed=Math.min(8,Math.floor((Date.now()-s.last)/3600000));if(elapsed&&s.pet){s.hunger=clamp(s.hunger-elapsed*2);s.energy=clamp(s.energy-elapsed);s.happiness=clamp(s.happiness-elapsed);render();save();}}
-function renderCatalog(){const q=$('#search').value.toLocaleLowerCase('es'),g=$('#group-filter').value;const list=catalog.filter(c=>(!g||c.group===g)&&(!q||(c.name+' '+c.id+' '+c.species).toLocaleLowerCase('es').includes(q)));$('#catalog-count').textContent=list.length+' / 100';$('#choices').innerHTML=list.map(c=>'<button class="choice" data-pick="'+c.id+'"><div class="mini">'+avatarMarkup(c,true)+'<span class="mini-symbol">'+c.emoji+'</span></div><strong>'+c.name+'</strong><small>'+c.id+' · '+c.species+'</small><em class="meet">Conocerla →</em></button>').join('');}
-function load(){try{s={...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{s=fresh()}}
-function save(){s.last=Date.now();if(s.pet)s.pets[s.pet]={hunger:s.hunger,energy:s.energy,happiness:s.happiness,friendship:s.friendship,xp:s.xp,level:s.level};localStorage.setItem(KEY,JSON.stringify(s));$('#save-status').textContent='● Partida guardada';}
+import { ElemWorld3D } from './world3d.js';
+import { sfx } from './audio.js';
+import {
+  REWARDS,
+  STARTING_LUMIS,
+  getCharacterPrice,
+  getRarityLabel
+} from './economy.js';
 
+const $ = (q) => document.querySelector(q);
+const KEY = 'elemgirls-3d-save-v3';
+
+const ZONE_NAMES = {
+  house: 'Casa Elemental',
+  cafe: 'Café Estelar',
+  park: 'Parque Elemental',
+  observatory: 'Observatorio Lumínico'
+};
+
+function freshState() {
+  return {
+    pet: 'EG-001',
+    lumis: STARTING_LUMIS,
+    pets: {
+      'EG-001': { hunger: 85, energy: 85, happiness: 85, friendship: 15, xp: 0, level: 1 }
+    },
+    day: 1,
+    chapter: 0,
+    zone: 'house',
+    last: Date.now()
+  };
+}
+
+let s;
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+  const legacy = JSON.parse(localStorage.getItem('elemgirls-save-v2') || 'null');
+  if (saved && saved.pets) {
+    s = { ...freshState(), ...saved };
+  } else if (legacy && legacy.pets && Object.keys(legacy.pets).length > 0) {
+    s = {
+      ...freshState(),
+      pet: legacy.pet || Object.keys(legacy.pets)[0] || 'EG-001',
+      pets: { ...freshState().pets, ...legacy.pets },
+      day: legacy.day || 1,
+      chapter: legacy.chapter || 0
+    };
+  } else {
+    s = freshState();
+  }
+} catch {
+  s = freshState();
+}
+
+const clamp = (n) => Math.max(0, Math.min(100, Math.round(n)));
+const getPet = () => catalog.find((x) => x.id === s.pet) || catalog[0];
+const getOwnedCharacters = () => catalog.filter((x) => Boolean(s.pets[x.id]));
+const getPetStats = (id = s.pet) => {
+  if (!s.pets[id]) {
+    s.pets[id] = { hunger: 80, energy: 80, happiness: 80, friendship: 0, xp: 0, level: 1 };
+  }
+  return s.pets[id];
+};
+const portraitSrc = (c) => c.image || `./characters/${c.id}.svg`;
+
+let ownershipFilter = 'all';
+let comboCount = 0;
+let lastCoinTime = 0;
+let comboTimer = 0;
+
+function save() {
+  s.last = Date.now();
+  localStorage.setItem(KEY, JSON.stringify(s));
+}
+
+function notify(msg) {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(notify.timer);
+  notify.timer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function say(msg, speakerName = getPet().name) {
+  $('#dialogue-speaker').textContent = speakerName;
+  $('#dialogue').textContent = msg;
+}
+
+function awardXp(xpGain) {
+  const st = getPetStats();
+  st.xp += xpGain;
+  while (st.xp >= 100) {
+    st.xp -= 100;
+    st.level += 1;
+    s.lumis += 40;
+    sfx.adopt();
+    notify(`¡${getPet().name} subió al nivel ${st.level}! (+40 Lumis)`);
+  }
+}
+
+function updateComboBadge() {
+  const badge = $('#combo-badge');
+  if (!badge) return;
+  if (comboCount >= 2) {
+    badge.textContent = `x${comboCount}`;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+}
+
+function drawRadar(state) {
+  const canvas = $('#radar-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const w = canvas.width;
+  const h = canvas.height;
+  const cx = w / 2;
+  const cy = h / 2;
+  const radius = w * 0.44;
+  const bounds = Math.max(4, state.bounds || 7);
+  const scale = radius / bounds;
+
+  ctx.clearRect(0, 0, w, h);
+
+  // Radar concentric rings & crosshair
+  ctx.strokeStyle = 'rgba(123, 227, 255, 0.16)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius * 0.5, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(cx - radius, cy);
+  ctx.lineTo(cx + radius, cy);
+  ctx.moveTo(cx, cy - radius);
+  ctx.lineTo(cx, cy + radius);
+  ctx.stroke();
+
+  // Collectible Lumis orbs
+  for (const coin of state.coins || []) {
+    ctx.fillStyle = coin.rare ? '#7be3ff' : '#ffd46b';
+    ctx.beginPath();
+    ctx.arc(cx + coin.x * scale, cy + coin.z * scale, coin.rare ? 3.2 : 2.3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Roaming resident ElemGirls
+  for (const res of state.residents || []) {
+    ctx.fillStyle = '#c59bff';
+    ctx.beginPath();
+    ctx.arc(cx + res.x * scale, cy + res.z * scale, 2.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Active companion dot
+  if (state.companion) {
+    ctx.fillStyle = '#8de0ad';
+    ctx.beginPath();
+    ctx.arc(cx + state.companion.x * scale, cy + state.companion.z * scale, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Player directional arrow
+  if (state.player) {
+    const px = cx + state.player.x * scale;
+    const pz = cy + state.player.z * scale;
+    ctx.save();
+    ctx.translate(px, pz);
+    ctx.rotate(-state.player.yaw);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(0, 5.5);
+    ctx.lineTo(-4, -4);
+    ctx.lineTo(4, -4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+function updateHUD() {
+  const c = getPet();
+  const st = getPetStats();
+
+  $('#hud-portrait').src = portraitSrc(c);
+  $('#hud-portrait').alt = c.name;
+  $('#hud-name').textContent = c.name;
+  $('#hud-level').textContent = `Nivel ${st.level}`;
+  $('#hud-xp').textContent = `${st.xp}/100 XP`;
+
+  $('#hud-stats').innerHTML = `
+    <span>Hambre ${st.hunger}%</span>
+    <span>Energía ${st.energy}%</span>
+    <span>Felicidad ${st.happiness}%</span>
+    <span>Amistad ${st.friendship}%</span>
+  `;
+
+  $('#lumis-balance').textContent = String(s.lumis);
+  $('#modal-lumis').textContent = String(s.lumis);
+  $('#day').textContent = `Día ${s.day}`;
+
+  const ownedChars = getOwnedCharacters();
+  $('#unlocked-count').textContent = `${ownedChars.length} / ${catalog.length} adoptadas`;
+
+  // Story modal collection & chapter info
+  const chapIdx = Math.min(s.chapter, chapters.length - 1);
+  $('#chapter-num').textContent = String(chapIdx + 1).padStart(2, '0');
+  $('#chapter-title').textContent = chapters[chapIdx][0];
+  $('#chapter-state').textContent = s.chapter >= chapters.length ? 'Campaña completada (rejugable)' : `Capítulo ${s.chapter} / ${chapters.length}`;
+
+  $('#collection').innerHTML = ownedChars
+    .map((x) => `<span class="collection-item">${x.id} · ${x.name}</span>`)
+    .join('');
+
+  $('#btn-toggle-audio').textContent = sfx.muted ? 'Silencio' : 'Sonido';
+}
+
+// Initialize 3D Engine
+const worldMount = $('#world-canvas');
+const world = new ElemWorld3D(worldMount, {
+  onCoinCollect: (isRare) => {
+    const now = Date.now();
+    if (now - lastCoinTime < 4500) {
+      comboCount = Math.min(4, comboCount + 1);
+    } else {
+      comboCount = 1;
+    }
+    lastCoinTime = now;
+    clearTimeout(comboTimer);
+    comboTimer = setTimeout(() => {
+      comboCount = 0;
+      updateComboBadge();
+    }, 4500);
+
+    const baseGain = isRare ? REWARDS.coinRare : REWARDS.coinNormal;
+    const totalGain = baseGain * comboCount;
+    s.lumis += totalGain;
+    awardXp((isRare ? 12 : 6) * comboCount);
+    sfx.coin();
+    save();
+    updateComboBadge();
+    updateHUD();
+    notify(comboCount >= 2 ? `¡Combo x${comboCount}! +${totalGain} Lumis` : `+${totalGain} Lumis recogidos`);
+  },
+  onPropInteract: (actionType, message) => {
+    const st = getPetStats();
+    if (actionType === 'rest') {
+      st.energy = clamp(st.energy + 20);
+      s.lumis += REWARDS.rest;
+    } else if (actionType === 'feed') {
+      st.hunger = clamp(st.hunger + 20);
+      st.happiness = clamp(st.happiness + 6);
+      s.lumis += REWARDS.feed;
+    } else {
+      st.happiness = clamp(st.happiness + 12);
+      st.friendship = clamp(st.friendship + 10);
+      s.lumis += REWARDS.interactProp;
+    }
+    awardXp(15);
+    sfx.action();
+    world.triggerAction(actionType);
+    say(message);
+    notify(message);
+    save();
+    updateHUD();
+  },
+  onResidentGreet: (char) => {
+    const st = getPetStats();
+    st.friendship = clamp(st.friendship + 8);
+    st.happiness = clamp(st.happiness + 6);
+    s.lumis += 10;
+    awardXp(10);
+    sfx.coin();
+    say(`¡Hola! Qué alegría verte por aquí con ${getPet().name}. (+10 Lumis)`, char.name);
+    notify(`Saludaste a ${char.name} · +10 Lumis y +8 Amistad`);
+    save();
+    updateHUD();
+  },
+  onPortalUse: (targetZone) => {
+    switchZone(targetZone);
+  },
+  onJump: () => {
+    sfx.jump();
+  },
+  onDash: () => {
+    sfx.dash();
+  },
+  onFrameState: (state) => {
+    const promptEl = $('#interact-prompt');
+    if (state.nearestPrompt) {
+      $('#interact-label').textContent = state.nearestPrompt;
+      promptEl.classList.remove('hidden');
+    } else {
+      promptEl.classList.add('hidden');
+    }
+
+    const dashFill = $('#dash-fill');
+    const dashBtn = $('#btn-dash');
+    const dashStatus = $('#dash-status');
+    const pct = Math.round(Math.min(1, Math.max(0, state.dashRatio)) * 100);
+    if (dashFill) dashFill.style.width = `${pct}%`;
+    if (dashBtn) dashBtn.classList.toggle('ready', Boolean(state.dashReady));
+    if (dashStatus) dashStatus.textContent = state.dashReady ? 'Dash listo' : `Recarga ${pct}%`;
+
+    drawRadar(state);
+  },
+  onContextLost: () => {
+    $('#webgl-fallback').classList.remove('hidden');
+  },
+  onContextRestored: () => {
+    $('#webgl-fallback').classList.add('hidden');
+  }
+});
+
+function closeZoneMenu() {
+  $('#zone-menu').classList.add('hidden');
+  $('#btn-zone-toggle').setAttribute('aria-expanded', 'false');
+}
+
+function switchZone(zoneId) {
+  s.zone = zoneId;
+  world.loadZone(zoneId);
+  sfx.portal();
+  closeZoneMenu();
+  $('#current-zone-label').textContent = ZONE_NAMES[zoneId] || zoneId;
+  document.querySelectorAll('[data-zone]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.zone === zoneId);
+  });
+  say(`¡Llegamos a ${ZONE_NAMES[zoneId] || zoneId}! Explora y usa los portales.`);
+  save();
+}
+
+function performCareAction(action) {
+  const st = getPetStats();
+  if (action === 'play' && st.energy < 15) {
+    sfx.error();
+    notify('Tu compañera necesita descansar antes de jugar.');
+    return;
+  }
+
+  const config = {
+    feed: { hunger: 22, happiness: 5, xp: 10, lumis: REWARDS.feed, msg: '¡Qué deliciosa merienda! (+10 Lumis)' },
+    play: { happiness: 18, energy: -14, hunger: -6, friendship: 5, xp: 18, lumis: REWARDS.play, msg: '¡Qué divertido jugar en Lumina! (+18 Lumis)' },
+    talk: { friendship: 9, happiness: 7, xp: 14, lumis: REWARDS.talk, msg: 'Me encanta compartir historias contigo. (+14 Lumis)' },
+    rest: { energy: 28, hunger: -4, xp: 8, lumis: REWARDS.rest, msg: 'Un respiro y seguimos explorando. (+8 Lumis)' }
+  }[action];
+
+  if (!config) return;
+  if (config.hunger) st.hunger = clamp(st.hunger + config.hunger);
+  if (config.energy) st.energy = clamp(st.energy + config.energy);
+  if (config.happiness) st.happiness = clamp(st.happiness + config.happiness);
+  if (config.friendship) st.friendship = clamp(st.friendship + config.friendship);
+  s.lumis += config.lumis;
+  awardXp(config.xp);
+
+  sfx.action();
+  world.triggerAction(action);
+  say(config.msg);
+  notify(config.msg);
+  save();
+  updateHUD();
+}
+
+function adoptOrSelect(id) {
+  const c = catalog.find((x) => x.id === id);
+  if (!c) return;
+
+  const isOwned = Boolean(s.pets[id]);
+  if (!isOwned) {
+    const price = getCharacterPrice(c);
+    if (s.lumis < price) {
+      sfx.error();
+      notify(`Necesitas ${price - s.lumis} Lumis más para adoptar a ${c.name}.`);
+      return;
+    }
+    s.lumis -= price;
+    s.pets[id] = { hunger: 85, energy: 85, happiness: 85, friendship: 10, xp: 0, level: 1 };
+    sfx.adopt();
+    notify(`¡Adoptaste a ${c.name} por ${price} Lumis!`);
+    say(`¡Hola! Soy ${c.name}. ¡Gracias por invitarme a vivir en Lumina!`);
+  } else {
+    sfx.action();
+    say(`¡${c.name} está lista para acompañarte!`);
+    notify(`${c.name} ahora te acompaña en el mundo 3D.`);
+  }
+
+  s.pet = id;
+  world.setCharacter(c, getOwnedCharacters());
+  save();
+  updateHUD();
+  renderCatalog();
+  closeModals();
+}
+
+const chapters = [
+  ['Un día nuevo en Lumina', 'Los portales luminosos brillan en los cuatro distritos. Recorre el mundo 3D para sintonizarlos con tu compañera.'],
+  ['Un barrio para cada elemento', 'El Café Estelar reúne a vecinas de distintos elementos para intercambiar proyectos y Lumis.'],
+  ['Amistades inesperadas', 'En el Parque Elemental, dos vecinas colaboran para revitalizar la fuente central.'],
+  ['El festival de Lumina', 'Toda la ciudad celebra la conexión entre sus cien habitantes bajo las estrellas.'],
+  ['La señal de los portales', 'En el Observatorio Lumínico descubres que los portales responden a la amistad compartida.']
+];
+
+function advanceStory() {
+  if (s.chapter >= chapters.length) s.chapter = 0;
+  const [title, body] = chapters[s.chapter];
+  s.chapter += 1;
+  s.day += 1;
+  s.lumis += REWARDS.storyChapter;
+  awardXp(25);
+  sfx.adopt();
+  $('#story-text').textContent = `${title} — ${body} (+${REWARDS.storyChapter} Lumis)`;
+  save();
+  updateHUD();
+  notify(`Capítulo completado · +${REWARDS.storyChapter} Lumis`);
+}
+
+function renderCatalog() {
+  const q = ($('#search')?.value || '').toLocaleLowerCase('es').trim();
+  const g = $('#group-filter')?.value || '';
+
+  const list = catalog.filter((c) => {
+    const owned = Boolean(s.pets[c.id]);
+    if (ownershipFilter === 'owned' && !owned) return false;
+    if (ownershipFilter === 'locked' && owned) return false;
+    if (g && c.group !== g) return false;
+    if (q && !`${c.name} ${c.id} ${c.species}`.toLocaleLowerCase('es').includes(q)) return false;
+    return true;
+  });
+
+  $('#catalog-count').textContent = `${list.length} / ${catalog.length}`;
+
+  $('#choices').innerHTML = list.map((c) => {
+    const owned = Boolean(s.pets[c.id]);
+    const isActive = s.pet === c.id;
+    const price = getCharacterPrice(c);
+    const canAfford = s.lumis >= price;
+    const rarity = getRarityLabel(c);
+
+    let btnClass = 'buy-locked';
+    let btnLabel = `Adoptar · ${price} Lumis`;
+    if (isActive) {
+      btnClass = 'owned';
+      btnLabel = 'Activa en 3D';
+    } else if (owned) {
+      btnClass = 'owned';
+      btnLabel = 'Elegir compañera';
+    } else if (canAfford) {
+      btnClass = 'buy-ok';
+      btnLabel = `Adoptar · ${price} Lumis`;
+    }
+
+    return `
+      <div class="char-card ${isActive ? 'active-pet' : ''}">
+        <div class="char-thumb-box">
+          <img class="char-thumb" src="${portraitSrc(c)}" alt="${c.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <strong>${c.name}</strong>
+        <div class="char-meta-line">${c.id} · ${c.species} · ${rarity}</div>
+        <button class="char-action-btn ${btnClass}" data-pick="${c.id}" type="button">${btnLabel}</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function closeModals() {
+  $('#modal-catalog').classList.add('hidden');
+  $('#modal-story').classList.add('hidden');
+  closeZoneMenu();
+}
+
+// Populate Group Filter
+const groups = [...new Set(catalog.map((x) => x.group))];
+const groupSelect = $('#group-filter');
+groups.forEach((g) => {
+  const opt = document.createElement('option');
+  opt.value = g;
+  opt.textContent = g;
+  groupSelect.appendChild(opt);
+});
+
+// Event Listeners
+$('#btn-zone-toggle').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const menu = $('#zone-menu');
+  const open = menu.classList.toggle('hidden');
+  $('#btn-zone-toggle').setAttribute('aria-expanded', open ? 'false' : 'true');
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#zone-picker')) closeZoneMenu();
+});
+
+$('#btn-open-catalog').addEventListener('click', () => {
+  closeModals();
+  renderCatalog();
+  $('#modal-catalog').classList.remove('hidden');
+});
+$('#btn-close-catalog').addEventListener('click', closeModals);
+
+$('#btn-open-story').addEventListener('click', () => {
+  closeModals();
+  updateHUD();
+  $('#modal-story').classList.remove('hidden');
+});
+$('#btn-close-story').addEventListener('click', closeModals);
+
+$('#modal-catalog').addEventListener('click', (e) => {
+  if (e.target === $('#modal-catalog')) closeModals();
+});
+$('#modal-story').addEventListener('click', (e) => {
+  if (e.target === $('#modal-story')) closeModals();
+});
+
+$('#btn-toggle-audio').addEventListener('click', () => {
+  sfx.toggleMute();
+  updateHUD();
+});
+
+const dockWrap = $('#bottom-dock-wrap');
+const dockToggle = $('#btn-toggle-dock');
+function toggleDock() {
+  const collapsed = dockWrap.classList.toggle('collapsed');
+  dockToggle.textContent = collapsed ? 'Mostrar barra (H)' : 'Ocultar barra (H)';
+}
+dockToggle.addEventListener('click', toggleDock);
+
+window.addEventListener('keydown', (e) => {
+  if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+  if (e.key === 'h' || e.key === 'H') toggleDock();
+  if (e.key === 'Escape') closeModals();
+});
+
+$('#search').addEventListener('input', renderCatalog);
+groupSelect.addEventListener('change', renderCatalog);
+
+$('#ownership-tabs').addEventListener('click', (e) => {
+  const tab = e.target.closest('[data-own]');
+  if (!tab) return;
+  ownershipFilter = tab.dataset.own;
+  document.querySelectorAll('#ownership-tabs .filter-tab').forEach((t) => {
+    t.classList.toggle('active', t === tab);
+  });
+  renderCatalog();
+});
+
+$('#choices').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-pick]');
+  if (btn) adoptOrSelect(btn.dataset.pick);
+});
+
+document.querySelectorAll('[data-zone]').forEach((btn) => {
+  btn.addEventListener('click', () => switchZone(btn.dataset.zone));
+});
+
+document.querySelectorAll('[data-do]').forEach((btn) => {
+  btn.addEventListener('click', () => performCareAction(btn.dataset.do));
+});
+
+$('#interact-prompt').addEventListener('click', () => world.interactNearest());
+$('#btn-jump').addEventListener('click', () => world.jump());
+$('#btn-dash').addEventListener('click', () => world.dash());
+$('#story-button').addEventListener('click', advanceStory);
+
+// Boot Initial State
+const initialChar = getPet();
+const startZone = s.zone || 'house';
+world.loadZone(startZone);
+world.setCharacter(initialChar, getOwnedCharacters());
+$('#current-zone-label').textContent = ZONE_NAMES[startZone] || startZone;
+document.querySelectorAll('[data-zone]').forEach((btn) => {
+  btn.classList.toggle('active', btn.dataset.zone === startZone);
+});
+updateHUD();
+renderCatalog();

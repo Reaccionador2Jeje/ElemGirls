@@ -1,11 +1,180 @@
 <!doctype html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17152d"><link rel="stylesheet" href="./src/style.css"><meta name="description" content="Adopta, cuida y acompaña a 100 personajes en ElemGirls."><title>ElemGirls — Mascotas elementales</title></head>
-<body><div id="app">
-<header><a class="brand" href="#">✦ Elem<span>Girls</span></a><span class="save" id="save-status">● Partida local</span></header>
-<main><section class="intro"><div><small>UN UNIVERSO EN EL PRESENTE</small><h1>Un mundo para <em>compartir</em>.</h1><p>Las 100 viven hoy en Lumina. Conócelas, cuídalas y forma amistades.</p></div><div class="day">☀ <b id="day">Día 1</b></div></section>
-<section id="adoption"><small>ENCICLOPEDIA DE PERSONAJES</small><h2>Elige a tu compañera</h2><div class="catalog-tools"><input id="search" type="search" placeholder="Buscar por nombre o ID EG-..." aria-label="Buscar personaje"><select id="group-filter" aria-label="Filtrar por grupo"><option value="">Todos los grupos</option></select><span id="catalog-count">100 / 100</span></div><div id="choices" class="choices"></div></section>
-<section id="game" class="game hidden"><div class="maincol"><article class="room"><div class="roomhead">⌂ HABITACIÓN ELEMENTAL <span>✧ Ambiente tranquilo</span></div><div class="scene"><div class="window">☁</div><div class="plant">♧</div><div class="petstage"><div id="petstage-avatar" class="petstage-avatar"></div><div class="petlabel"><b id="petname"></b><span id="mood"></span></div></div><div class="plant right">❀</div><div class="rug"></div></div><div class="roomfoot"><span>♡ Tu compañera está en casa</span><span id="last">Esperando una aventura...</span></div></article>
-<article class="actions"><small>TIEMPO JUNTAS</small><h2>¿Qué hacemos?</h2><div class="actiongrid"><button data-do="feed">🍓<b>Alimentar</b><small>Recupera hambre</small></button><button data-do="play">🎾<b>Jugar</b><small>Sube felicidad</small></button><button data-do="talk">💬<b>Conversar</b><small>Crear amistad</small></button><button data-do="rest">🌙<b>Descansar</b><small>Recupera energía</small></button></div></article></div>
-<aside><article class="profile"><small>TU COMPAÑERA</small><h2 id="name"></h2><div id="symbol" class="symbol"></div><p id="description"></p><div class="level">Nivel <b id="level">1</b><span id="xp">0 / 100 XP</span></div><div class="track"><i id="xpbar"></i></div><div id="stats"></div></article><article class="speech"><div id="avatar">💧</div><div><small>UN MENSAJITO</small><p id="dialogue">¡Hola! Qué alegría que estés aquí.</p></div></article><article class="collection"><small>TU COLECCIÓN</small><h3>Compañeras conocidas</h3><div id="collection"></div></article></aside></section>
-<section id="story" class="story"><article class="storycard"><small>CAMPAÑA PRINCIPAL · PRESENTE</small><h2>La ciudad de los cien vínculos</h2><p>En la ciudad contemporánea de Lumina, las 100 personajes viven, estudian, trabajan, crean y comparten sus barrios. Una red de portales luminosos acaba de conectar distintos sectores de la ciudad. Tu misión es conocer a sus habitantes, ayudarles con proyectos cotidianos y descubrir por qué los portales están cambiando.</p><div class="chapter"><span>01</span><div><b>Un día nuevo en Lumina</b><small>Conoce a tu primera compañera y visita su barrio.</small></div><strong id="chapter-state">Disponible</strong></div><button id="story-button">▶ Comenzar capítulo 1</button><p id="story-text" class="storytext" aria-live="polite">Adopta a una personaje para iniciar la aventura.</p></article></section>
-</main><div id="toast" role="status"></div><footer>ElemGirls · Una pequeña aventura elemental · v0.2.0</footer></div><script type="module" src="./src/main.js"></script></body></html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#120f24">
+  <title>ElemGirls 3D — Ciudad de Lumina</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <meta name="description" content="Videojuego 3D en Lumina: explora distritos, recolecta Lumis y adopta a las 100 ElemGirls.">
+</head>
+<body>
+  <!-- Isolated 3D WebGL Viewport -->
+  <div id="world-canvas" aria-label="Escenario 3D de ElemGirls"></div>
+
+  <!-- WebGL Fallback Banner (only shown if context lost) -->
+  <div id="webgl-fallback" class="webgl-fallback hidden">
+    <h2>Vista 3D en pausa</h2>
+    <p>El contexto WebGL se ha suspendido temporalmente.</p>
+  </div>
+
+  <!-- Compact Top HUD Bar -->
+  <header class="hud-topbar">
+    <a class="brand" href="#">Elem<span>Girls</span></a>
+
+    <div class="hud-companion" id="hud-companion">
+      <img id="hud-portrait" class="hud-portrait" src="./characters/EG-001.svg" alt="Lúmina-7" referrerpolicy="no-referrer">
+      <div class="hud-meta">
+        <div class="hud-title-row">
+          <strong id="hud-name">Lúmina-7</strong>
+          <span class="hud-sep" aria-hidden="true">·</span>
+          <span id="hud-level" class="tabular">Nivel 1</span>
+          <span class="hud-sep" aria-hidden="true">·</span>
+          <span id="hud-xp" class="tabular">0/100 XP</span>
+        </div>
+        <div class="hud-stats-line tabular" id="hud-stats">
+          <span>Hambre 85%</span>
+          <span>Energía 85%</span>
+          <span>Felicidad 85%</span>
+          <span>Amistad 15%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <!-- Compact Dropdown Zone Switcher (Never blocks center 3D scene) -->
+      <div class="zone-picker" id="zone-picker">
+        <button class="hud-btn zone-toggle" id="btn-zone-toggle" type="button" aria-expanded="false" aria-controls="zone-menu">
+          <span id="current-zone-label">Casa Elemental</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="zone-menu hidden" id="zone-menu" role="menu">
+          <button class="zone-option active" data-zone="house" type="button" role="menuitem">Casa Elemental</button>
+          <button class="zone-option" data-zone="cafe" type="button" role="menuitem">Café Estelar</button>
+          <button class="zone-option" data-zone="park" type="button" role="menuitem">Parque Elemental</button>
+          <button class="zone-option" data-zone="observatory" type="button" role="menuitem">Observatorio Lumínico</button>
+        </div>
+      </div>
+
+      <div class="currency-readout tabular" title="Monedas Lumis disponibles">
+        <strong id="lumis-balance">350</strong>
+        <span class="currency-unit">Lumis</span>
+        <span class="combo-badge hidden tabular" id="combo-badge">x2</span>
+      </div>
+      <span class="day-readout tabular" id="day">Día 1</span>
+      <button class="hud-btn primary" id="btn-open-catalog" type="button">Enciclopedia</button>
+      <button class="hud-btn" id="btn-open-story" type="button">Historia</button>
+      <button class="hud-btn" id="btn-toggle-audio" type="button" aria-label="Alternar sonido">Sonido</button>
+    </div>
+  </header>
+
+  <!-- Compact Non-Blocking Dialogue Strip -->
+  <div class="dialogue-strip" id="dialogue-strip" aria-live="polite">
+    <strong id="dialogue-speaker">Lúmina-7</strong>
+    <span class="hud-sep" aria-hidden="true">·</span>
+    <span id="dialogue">¡Bienvenida a Lumina 3D! Explora para recoger Lumis y conocer a todas.</span>
+  </div>
+
+  <!-- Contextual Proximity [E] Prompt -->
+  <button class="interact-prompt hidden" id="interact-prompt" type="button">
+    <kbd>E</kbd>
+    <span id="interact-label">Interactuar</span>
+  </button>
+
+  <!-- Corner Pro Radar (Non-blocking) -->
+  <aside class="radar-widget" id="radar-widget" aria-label="Radar del distrito">
+    <canvas id="radar-canvas" width="112" height="112"></canvas>
+    <div class="radar-meta">
+      <span>Radar</span>
+      <span class="hud-sep" aria-hidden="true">·</span>
+      <span id="dash-status" class="tabular">Dash listo</span>
+    </div>
+  </aside>
+
+  <!-- Ultra-Slim Single-Row Collapsible Action Bar -->
+  <div class="bottom-dock-wrap" id="bottom-dock-wrap">
+    <button class="dock-toggle" id="btn-toggle-dock" type="button">Ocultar barra (H)</button>
+    <div class="bottom-dock" id="bottom-dock">
+      <button class="dock-btn action" data-do="feed" type="button">Alimentar +10</button>
+      <button class="dock-btn action" data-do="play" type="button">Jugar +18</button>
+      <button class="dock-btn action" data-do="talk" type="button">Conversar +14</button>
+      <button class="dock-btn action" data-do="rest" type="button">Descansar +8</button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-btn pro" id="btn-jump" type="button" title="Espacio">Saltar</button>
+      <button class="dock-btn pro dash-btn" id="btn-dash" type="button" title="Tecla Q">
+        <span class="dash-fill" id="dash-fill"></span>
+        <span class="dash-text">Dash (Q)</span>
+      </button>
+      <span class="dock-hint" title="Controles">WASD · Shift Correr · Espacio Saltar · Q Dash · E Portal/NPC</span>
+    </div>
+  </div>
+
+  <!-- MODAL: Enciclopedia & Tienda de Adopción (EG-001 a EG-100) -->
+  <div class="modal-backdrop hidden" id="modal-catalog" role="dialog" aria-modal="true" aria-labelledby="catalog-modal-title">
+    <div class="modal-panel catalog-panel">
+      <div class="modal-head">
+        <div>
+          <h2 id="catalog-modal-title">Enciclopedia de Lumina (EG-001 a EG-100)</h2>
+          <p class="modal-sub">
+            <span id="unlocked-count" class="tabular">1 / 100 adoptadas</span>
+            <span class="hud-sep" aria-hidden="true">·</span>
+            <span class="tabular">Saldo actual: <strong id="modal-lumis">350</strong> Lumis</span>
+          </p>
+        </div>
+        <button class="modal-close" id="btn-close-catalog" type="button" aria-label="Cerrar enciclopedia">Cerrar</button>
+      </div>
+
+      <div class="catalog-tools">
+        <input id="search" type="search" placeholder="Buscar por nombre, ID EG-... o especie" aria-label="Buscar personaje">
+        <select id="group-filter" aria-label="Filtrar por grupo">
+          <option value="">Todos los grupos</option>
+        </select>
+        <div class="filter-tabs" id="ownership-tabs">
+          <button class="filter-tab active" data-own="all" type="button">Todas</button>
+          <button class="filter-tab" data-own="owned" type="button">Adoptadas</button>
+          <button class="filter-tab" data-own="locked" type="button">Por adoptar</button>
+        </div>
+        <span id="catalog-count" class="tabular">100 / 100</span>
+      </div>
+
+      <div id="choices" class="catalog-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Historia y Colección -->
+  <div class="modal-backdrop hidden" id="modal-story" role="dialog" aria-modal="true" aria-labelledby="story-modal-title">
+    <div class="modal-panel story-panel">
+      <div class="modal-head">
+        <div>
+          <h2 id="story-modal-title">La ciudad de los cien vínculos</h2>
+          <p class="modal-sub">Campaña principal en Lumina · Recompensa de +60 Lumis por capítulo</p>
+        </div>
+        <button class="modal-close" id="btn-close-story" type="button" aria-label="Cerrar historia">Cerrar</button>
+      </div>
+
+      <p class="story-intro">En la ciudad contemporánea de Lumina, las 100 ElemGirls conviven en distritos conectados por portales luminosos. Avanza en los capítulos junto a tu compañera para desvelar el secreto de los portales y ganar Lumis.</p>
+
+      <div class="story-chapter-box">
+        <span class="chapter-num tabular" id="chapter-num">01</span>
+        <div class="chapter-info">
+          <strong id="chapter-title">Un día nuevo en Lumina</strong>
+          <small id="chapter-state">Disponible</small>
+        </div>
+        <button class="hud-btn primary" id="story-button" type="button">Avanzar capítulo (+60 Lumis)</button>
+      </div>
+
+      <p id="story-text" class="story-output" aria-live="polite">Pulsa avanzar capítulo para continuar la historia con tu compañera actual.</p>
+
+      <div class="story-collection">
+        <h3>Compañeras adoptadas</h3>
+        <div id="collection" class="collection-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

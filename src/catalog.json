@@ -11,17 +11,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 1,
-    "appearance": {
-      "hair": "#38243f",
-      "skin": "#f8d9c8",
-      "eyes": "#49315f",
-      "outfit": "#8b72c7",
-      "accessory": "✦",
-      "hairstyle": "long-wave",
-      "style": 0,
-      "eyeStyle": 0,
-      "hairAccent": "#b9d7ed"
-    }
+    "image": "./characters/EG-001.svg"
   },
   {
     "id": "EG-002",
@@ -35,17 +25,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 1,
-    "appearance": {
-      "hair": "#7a68b8",
-      "skin": "#c98f78",
-      "eyes": "#b07c35",
-      "outfit": "#d5a34f",
-      "accessory": "★",
-      "hairstyle": "twin-tails",
-      "style": 1,
-      "eyeStyle": 1,
-      "hairAccent": "#f1e0c8"
-    }
+    "image": "./characters/EG-002.svg"
   },
   {
     "id": "EG-003",
@@ -59,17 +39,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 1,
-    "appearance": {
-      "hair": "#4d7770",
-      "skin": "#e7b89c",
-      "eyes": "#327d69",
-      "outfit": "#7788c8",
-      "accessory": "♢",
-      "hairstyle": "bob-cut",
-      "style": 2,
-      "eyeStyle": 2,
-      "hairAccent": "#7a68b8"
-    }
+    "image": "./characters/EG-003.svg"
   },
   {
     "id": "EG-004",
@@ -83,17 +53,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 1,
-    "appearance": {
-      "hair": "#59364b",
-      "skin": "#edc0a8",
-      "eyes": "#8a6bba",
-      "outfit": "#dcbd82",
-      "accessory": "❀",
-      "hairstyle": "high-ponytail",
-      "style": 3,
-      "eyeStyle": 3,
-      "hairAccent": "#b8b0a2"
-    }
+    "image": "./characters/EG-004.svg"
   },
   {
     "id": "EG-005",
@@ -107,17 +67,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 1,
-    "appearance": {
-      "hair": "#d879a9",
-      "skin": "#f3cbbd",
-      "eyes": "#3c3b48",
-      "outfit": "#62a6b6",
-      "accessory": "❀",
-      "hairstyle": "side-braid",
-      "style": 4,
-      "eyeStyle": 4,
-      "hairAccent": "#202b48"
-    }
+    "image": "./characters/EG-005.svg"
   },
   {
     "id": "EG-006",
@@ -131,17 +81,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 1,
-    "appearance": {
-      "hair": "#b7a06b",
-      "skin": "#f5dfc9",
-      "eyes": "#a34d70",
-      "outfit": "#bb7766",
-      "accessory": "✧",
-      "hairstyle": "short-layer",
-      "style": 5,
-      "eyeStyle": 0,
-      "hairAccent": "#38243f"
-    }
+    "image": "./characters/EG-006.svg"
   },
   {
     "id": "EG-007",
@@ -155,17 +95,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 1,
-    "appearance": {
-      "hair": "#8a4f43",
-      "skin": "#dca98d",
-      "eyes": "#4771a8",
-      "outfit": "#4f647e",
-      "accessory": "♡",
-      "hairstyle": "curly",
-      "style": 6,
-      "eyeStyle": 1,
-      "hairAccent": "#e6a5a0"
-    }
+    "image": "./characters/EG-007.svg"
   },
   {
     "id": "EG-008",
@@ -179,17 +109,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 1,
-    "appearance": {
-      "hair": "#202b48",
-      "skin": "#b97968",
-      "eyes": "#986044",
-      "outfit": "#e58eae",
-      "accessory": "♧",
-      "hairstyle": "long-straight",
-      "style": 7,
-      "eyeStyle": 2,
-      "hairAccent": "#8a4f43"
-    }
+    "image": "./characters/EG-008.svg"
   },
   {
     "id": "EG-009",
@@ -203,17 +123,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 1,
-    "appearance": {
-      "hair": "#59647e",
-      "skin": "#edc0a8",
-      "eyes": "#5c7d45",
-      "outfit": "#78a77e",
-      "accessory": "❋",
-      "hairstyle": "double-bun",
-      "style": 8,
-      "eyeStyle": 3,
-      "hairAccent": "#a85c72"
-    }
+    "image": "./characters/EG-009.svg"
   },
   {
     "id": "EG-010",
@@ -227,17 +137,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 1,
-    "appearance": {
-      "hair": "#e8c46c",
-      "skin": "#f3cbbd",
-      "eyes": "#386b78",
-      "outfit": "#c0a0dc",
-      "accessory": "☾",
-      "hairstyle": "asym-bob",
-      "style": 9,
-      "eyeStyle": 4,
-      "hairAccent": "#e8c46c"
-    }
+    "image": "./characters/EG-010.svg"
   },
   {
     "id": "EG-011",
@@ -251,17 +151,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 2,
-    "appearance": {
-      "hair": "#e6a5a0",
-      "skin": "#f5dfc9",
-      "eyes": "#386b78",
-      "outfit": "#e58eae",
-      "accessory": "❀",
-      "hairstyle": "drill-curls",
-      "style": 0,
-      "eyeStyle": 0,
-      "hairAccent": "#b7a06b"
-    }
+    "image": "./characters/EG-011.svg"
   },
   {
     "id": "EG-012",
@@ -275,17 +165,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 2,
-    "appearance": {
-      "hair": "#b8b0a2",
-      "skin": "#dca98d",
-      "eyes": "#49315f",
-      "outfit": "#78a77e",
-      "accessory": "❀",
-      "hairstyle": "low-tails",
-      "style": 1,
-      "eyeStyle": 1,
-      "hairAccent": "#6d9caa"
-    }
+    "image": "./characters/EG-012.svg"
   },
   {
     "id": "EG-013",
@@ -299,17 +179,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 2,
-    "appearance": {
-      "hair": "#b9d7ed",
-      "skin": "#b97968",
-      "eyes": "#b07c35",
-      "outfit": "#c0a0dc",
-      "accessory": "✧",
-      "hairstyle": "hime-cut",
-      "style": 2,
-      "eyeStyle": 2,
-      "hairAccent": "#59647e"
-    }
+    "image": "./characters/EG-013.svg"
   },
   {
     "id": "EG-014",
@@ -323,17 +193,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 2,
-    "appearance": {
-      "hair": "#d6d1e7",
-      "skin": "#f8d9c8",
-      "eyes": "#327d69",
-      "outfit": "#8b72c7",
-      "accessory": "♡",
-      "hairstyle": "pixie",
-      "style": 3,
-      "eyeStyle": 3,
-      "hairAccent": "#d879a9"
-    }
+    "image": "./characters/EG-014.svg"
   },
   {
     "id": "EG-015",
@@ -347,17 +207,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 2,
-    "appearance": {
-      "hair": "#c65b38",
-      "skin": "#c98f78",
-      "eyes": "#8a6bba",
-      "outfit": "#d5a34f",
-      "accessory": "♧",
-      "hairstyle": "braided-crown",
-      "style": 4,
-      "eyeStyle": 4,
-      "hairAccent": "#c65b38"
-    }
+    "image": "./characters/EG-015.svg"
   },
   {
     "id": "EG-016",
@@ -371,17 +221,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 2,
-    "appearance": {
-      "hair": "#6d9caa",
-      "skin": "#e7b89c",
-      "eyes": "#3c3b48",
-      "outfit": "#7788c8",
-      "accessory": "❋",
-      "hairstyle": "side-ponytail",
-      "style": 5,
-      "eyeStyle": 0,
-      "hairAccent": "#a7c66b"
-    }
+    "image": "./characters/EG-016.svg"
   },
   {
     "id": "EG-017",
@@ -395,17 +235,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 2,
-    "appearance": {
-      "hair": "#4d7770",
-      "skin": "#dca98d",
-      "eyes": "#a34d70",
-      "outfit": "#dcbd82",
-      "accessory": "☾",
-      "hairstyle": "fluffy",
-      "style": 6,
-      "eyeStyle": 1,
-      "hairAccent": "#59364b"
-    }
+    "image": "./characters/EG-017.svg"
   },
   {
     "id": "EG-018",
@@ -419,17 +249,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 2,
-    "appearance": {
-      "hair": "#59364b",
-      "skin": "#b97968",
-      "eyes": "#4771a8",
-      "outfit": "#62a6b6",
-      "accessory": "✦",
-      "hairstyle": "wavy-bob",
-      "style": 7,
-      "eyeStyle": 2,
-      "hairAccent": "#d6d1e7"
-    }
+    "image": "./characters/EG-018.svg"
   },
   {
     "id": "EG-019",
@@ -443,17 +263,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 2,
-    "appearance": {
-      "hair": "#d879a9",
-      "skin": "#f8d9c8",
-      "eyes": "#986044",
-      "outfit": "#bb7766",
-      "accessory": "★",
-      "hairstyle": "twin-braids",
-      "style": 8,
-      "eyeStyle": 3,
-      "hairAccent": "#d18b42"
-    }
+    "image": "./characters/EG-019.svg"
   },
   {
     "id": "EG-020",
@@ -467,17 +277,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 2,
-    "appearance": {
-      "hair": "#b7a06b",
-      "skin": "#c98f78",
-      "eyes": "#5c7d45",
-      "outfit": "#4f647e",
-      "accessory": "♢",
-      "hairstyle": "long-ponytail",
-      "style": 9,
-      "eyeStyle": 4,
-      "hairAccent": "#4d7770"
-    }
+    "image": "./characters/EG-020.svg"
   },
   {
     "id": "EG-021",
@@ -491,17 +291,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 3,
-    "appearance": {
-      "hair": "#8a4f43",
-      "skin": "#e7b89c",
-      "eyes": "#5c7d45",
-      "outfit": "#62a6b6",
-      "accessory": "♡",
-      "hairstyle": "long-wave",
-      "style": 0,
-      "eyeStyle": 0,
-      "hairAccent": "#b9d7ed"
-    }
+    "image": "./characters/EG-021.svg"
   },
   {
     "id": "EG-022",
@@ -515,17 +305,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 3,
-    "appearance": {
-      "hair": "#202b48",
-      "skin": "#edc0a8",
-      "eyes": "#386b78",
-      "outfit": "#bb7766",
-      "accessory": "♧",
-      "hairstyle": "twin-tails",
-      "style": 1,
-      "eyeStyle": 1,
-      "hairAccent": "#f1e0c8"
-    }
+    "image": "./characters/EG-022.svg"
   },
   {
     "id": "EG-023",
@@ -539,17 +319,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 3,
-    "appearance": {
-      "hair": "#f1e0c8",
-      "skin": "#f3cbbd",
-      "eyes": "#49315f",
-      "outfit": "#4f647e",
-      "accessory": "❋",
-      "hairstyle": "bob-cut",
-      "style": 2,
-      "eyeStyle": 2,
-      "hairAccent": "#7a68b8"
-    }
+    "image": "./characters/EG-023.svg"
   },
   {
     "id": "EG-024",
@@ -563,17 +333,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 3,
-    "appearance": {
-      "hair": "#d18b42",
-      "skin": "#f5dfc9",
-      "eyes": "#b07c35",
-      "outfit": "#e58eae",
-      "accessory": "☾",
-      "hairstyle": "high-ponytail",
-      "style": 3,
-      "eyeStyle": 3,
-      "hairAccent": "#b8b0a2"
-    }
+    "image": "./characters/EG-024.svg"
   },
   {
     "id": "EG-025",
@@ -587,17 +347,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 3,
-    "appearance": {
-      "hair": "#e6a5a0",
-      "skin": "#c98f78",
-      "eyes": "#327d69",
-      "outfit": "#78a77e",
-      "accessory": "✦",
-      "hairstyle": "side-braid",
-      "style": 4,
-      "eyeStyle": 4,
-      "hairAccent": "#202b48"
-    }
+    "image": "./characters/EG-025.svg"
   },
   {
     "id": "EG-026",
@@ -611,17 +361,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 3,
-    "appearance": {
-      "hair": "#b8b0a2",
-      "skin": "#e7b89c",
-      "eyes": "#8a6bba",
-      "outfit": "#c0a0dc",
-      "accessory": "★",
-      "hairstyle": "short-layer",
-      "style": 5,
-      "eyeStyle": 0,
-      "hairAccent": "#38243f"
-    }
+    "image": "./characters/EG-026.svg"
   },
   {
     "id": "EG-027",
@@ -635,17 +375,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 3,
-    "appearance": {
-      "hair": "#b9d7ed",
-      "skin": "#edc0a8",
-      "eyes": "#3c3b48",
-      "outfit": "#8b72c7",
-      "accessory": "♢",
-      "hairstyle": "curly",
-      "style": 6,
-      "eyeStyle": 1,
-      "hairAccent": "#e6a5a0"
-    }
+    "image": "./characters/EG-027.svg"
   },
   {
     "id": "EG-028",
@@ -659,17 +389,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 3,
-    "appearance": {
-      "hair": "#d6d1e7",
-      "skin": "#f3cbbd",
-      "eyes": "#a34d70",
-      "outfit": "#d5a34f",
-      "accessory": "❀",
-      "hairstyle": "long-straight",
-      "style": 7,
-      "eyeStyle": 2,
-      "hairAccent": "#8a4f43"
-    }
+    "image": "./characters/EG-028.svg"
   },
   {
     "id": "EG-029",
@@ -683,17 +403,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 3,
-    "appearance": {
-      "hair": "#c65b38",
-      "skin": "#f5dfc9",
-      "eyes": "#4771a8",
-      "outfit": "#7788c8",
-      "accessory": "❀",
-      "hairstyle": "double-bun",
-      "style": 8,
-      "eyeStyle": 3,
-      "hairAccent": "#a85c72"
-    }
+    "image": "./characters/EG-029.svg"
   },
   {
     "id": "EG-030",
@@ -707,17 +417,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 3,
-    "appearance": {
-      "hair": "#6d9caa",
-      "skin": "#dca98d",
-      "eyes": "#986044",
-      "outfit": "#dcbd82",
-      "accessory": "✧",
-      "hairstyle": "asym-bob",
-      "style": 9,
-      "eyeStyle": 4,
-      "hairAccent": "#e8c46c"
-    }
+    "image": "./characters/EG-030.svg"
   },
   {
     "id": "EG-031",
@@ -731,17 +431,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 4,
-    "appearance": {
-      "hair": "#a85c72",
-      "skin": "#b97968",
-      "eyes": "#986044",
-      "outfit": "#d5a34f",
-      "accessory": "☾",
-      "hairstyle": "drill-curls",
-      "style": 0,
-      "eyeStyle": 0,
-      "hairAccent": "#b7a06b"
-    }
+    "image": "./characters/EG-031.svg"
   },
   {
     "id": "EG-032",
@@ -755,17 +445,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 4,
-    "appearance": {
-      "hair": "#38243f",
-      "skin": "#f8d9c8",
-      "eyes": "#5c7d45",
-      "outfit": "#7788c8",
-      "accessory": "✦",
-      "hairstyle": "low-tails",
-      "style": 1,
-      "eyeStyle": 1,
-      "hairAccent": "#6d9caa"
-    }
+    "image": "./characters/EG-032.svg"
   },
   {
     "id": "EG-033",
@@ -779,17 +459,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 4,
-    "appearance": {
-      "hair": "#d879a9",
-      "skin": "#f3cbbd",
-      "eyes": "#386b78",
-      "outfit": "#dcbd82",
-      "accessory": "★",
-      "hairstyle": "hime-cut",
-      "style": 2,
-      "eyeStyle": 2,
-      "hairAccent": "#59647e"
-    }
+    "image": "./characters/EG-033.svg"
   },
   {
     "id": "EG-034",
@@ -803,17 +473,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 4,
-    "appearance": {
-      "hair": "#b7a06b",
-      "skin": "#f5dfc9",
-      "eyes": "#49315f",
-      "outfit": "#62a6b6",
-      "accessory": "♢",
-      "hairstyle": "pixie",
-      "style": 3,
-      "eyeStyle": 3,
-      "hairAccent": "#d879a9"
-    }
+    "image": "./characters/EG-034.svg"
   },
   {
     "id": "EG-035",
@@ -827,17 +487,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 4,
-    "appearance": {
-      "hair": "#8a4f43",
-      "skin": "#dca98d",
-      "eyes": "#b07c35",
-      "outfit": "#bb7766",
-      "accessory": "❀",
-      "hairstyle": "braided-crown",
-      "style": 4,
-      "eyeStyle": 4,
-      "hairAccent": "#c65b38"
-    }
+    "image": "./characters/EG-035.svg"
   },
   {
     "id": "EG-036",
@@ -851,17 +501,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 4,
-    "appearance": {
-      "hair": "#202b48",
-      "skin": "#b97968",
-      "eyes": "#327d69",
-      "outfit": "#4f647e",
-      "accessory": "❀",
-      "hairstyle": "side-ponytail",
-      "style": 5,
-      "eyeStyle": 0,
-      "hairAccent": "#a7c66b"
-    }
+    "image": "./characters/EG-036.svg"
   },
   {
     "id": "EG-037",
@@ -875,17 +515,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 4,
-    "appearance": {
-      "hair": "#f1e0c8",
-      "skin": "#f8d9c8",
-      "eyes": "#8a6bba",
-      "outfit": "#e58eae",
-      "accessory": "✧",
-      "hairstyle": "fluffy",
-      "style": 6,
-      "eyeStyle": 1,
-      "hairAccent": "#59364b"
-    }
+    "image": "./characters/EG-037.svg"
   },
   {
     "id": "EG-038",
@@ -899,17 +529,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 4,
-    "appearance": {
-      "hair": "#d18b42",
-      "skin": "#c98f78",
-      "eyes": "#3c3b48",
-      "outfit": "#78a77e",
-      "accessory": "♡",
-      "hairstyle": "wavy-bob",
-      "style": 7,
-      "eyeStyle": 2,
-      "hairAccent": "#d6d1e7"
-    }
+    "image": "./characters/EG-038.svg"
   },
   {
     "id": "EG-039",
@@ -923,17 +543,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 4,
-    "appearance": {
-      "hair": "#a7c66b",
-      "skin": "#e7b89c",
-      "eyes": "#a34d70",
-      "outfit": "#c0a0dc",
-      "accessory": "♧",
-      "hairstyle": "twin-braids",
-      "style": 8,
-      "eyeStyle": 3,
-      "hairAccent": "#d18b42"
-    }
+    "image": "./characters/EG-039.svg"
   },
   {
     "id": "EG-040",
@@ -947,17 +557,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 4,
-    "appearance": {
-      "hair": "#59647e",
-      "skin": "#edc0a8",
-      "eyes": "#4771a8",
-      "outfit": "#8b72c7",
-      "accessory": "❋",
-      "hairstyle": "long-ponytail",
-      "style": 9,
-      "eyeStyle": 4,
-      "hairAccent": "#4d7770"
-    }
+    "image": "./characters/EG-040.svg"
   },
   {
     "id": "EG-041",
@@ -971,17 +571,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 5,
-    "appearance": {
-      "hair": "#b9d7ed",
-      "skin": "#b97968",
-      "eyes": "#4771a8",
-      "outfit": "#78a77e",
-      "accessory": "♢",
-      "hairstyle": "long-wave",
-      "style": 0,
-      "eyeStyle": 0,
-      "hairAccent": "#b9d7ed"
-    }
+    "image": "./characters/EG-041.svg"
   },
   {
     "id": "EG-042",
@@ -995,17 +585,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 5,
-    "appearance": {
-      "hair": "#d6d1e7",
-      "skin": "#f8d9c8",
-      "eyes": "#986044",
-      "outfit": "#c0a0dc",
-      "accessory": "❀",
-      "hairstyle": "twin-tails",
-      "style": 1,
-      "eyeStyle": 1,
-      "hairAccent": "#f1e0c8"
-    }
+    "image": "./characters/EG-042.svg"
   },
   {
     "id": "EG-043",
@@ -1019,17 +599,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 5,
-    "appearance": {
-      "hair": "#c65b38",
-      "skin": "#c98f78",
-      "eyes": "#5c7d45",
-      "outfit": "#8b72c7",
-      "accessory": "❀",
-      "hairstyle": "bob-cut",
-      "style": 2,
-      "eyeStyle": 2,
-      "hairAccent": "#7a68b8"
-    }
+    "image": "./characters/EG-043.svg"
   },
   {
     "id": "EG-044",
@@ -1043,17 +613,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 5,
-    "appearance": {
-      "hair": "#6d9caa",
-      "skin": "#e7b89c",
-      "eyes": "#386b78",
-      "outfit": "#d5a34f",
-      "accessory": "✧",
-      "hairstyle": "high-ponytail",
-      "style": 3,
-      "eyeStyle": 3,
-      "hairAccent": "#b8b0a2"
-    }
+    "image": "./characters/EG-044.svg"
   },
   {
     "id": "EG-045",
@@ -1067,17 +627,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 5,
-    "appearance": {
-      "hair": "#a85c72",
-      "skin": "#edc0a8",
-      "eyes": "#49315f",
-      "outfit": "#7788c8",
-      "accessory": "♡",
-      "hairstyle": "side-braid",
-      "style": 4,
-      "eyeStyle": 4,
-      "hairAccent": "#202b48"
-    }
+    "image": "./characters/EG-045.svg"
   },
   {
     "id": "EG-046",
@@ -1091,17 +641,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 5,
-    "appearance": {
-      "hair": "#38243f",
-      "skin": "#f3cbbd",
-      "eyes": "#b07c35",
-      "outfit": "#dcbd82",
-      "accessory": "♧",
-      "hairstyle": "short-layer",
-      "style": 5,
-      "eyeStyle": 0,
-      "hairAccent": "#38243f"
-    }
+    "image": "./characters/EG-046.svg"
   },
   {
     "id": "EG-047",
@@ -1115,17 +655,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 5,
-    "appearance": {
-      "hair": "#7a68b8",
-      "skin": "#f5dfc9",
-      "eyes": "#327d69",
-      "outfit": "#62a6b6",
-      "accessory": "❋",
-      "hairstyle": "curly",
-      "style": 6,
-      "eyeStyle": 1,
-      "hairAccent": "#e6a5a0"
-    }
+    "image": "./characters/EG-047.svg"
   },
   {
     "id": "EG-048",
@@ -1139,17 +669,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 5,
-    "appearance": {
-      "hair": "#4d7770",
-      "skin": "#dca98d",
-      "eyes": "#8a6bba",
-      "outfit": "#bb7766",
-      "accessory": "☾",
-      "hairstyle": "long-straight",
-      "style": 7,
-      "eyeStyle": 2,
-      "hairAccent": "#8a4f43"
-    }
+    "image": "./characters/EG-048.svg"
   },
   {
     "id": "EG-049",
@@ -1163,17 +683,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 5,
-    "appearance": {
-      "hair": "#8a4f43",
-      "skin": "#e7b89c",
-      "eyes": "#3c3b48",
-      "outfit": "#4f647e",
-      "accessory": "✦",
-      "hairstyle": "double-bun",
-      "style": 8,
-      "eyeStyle": 3,
-      "hairAccent": "#a85c72"
-    }
+    "image": "./characters/EG-049.svg"
   },
   {
     "id": "EG-050",
@@ -1187,17 +697,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 5,
-    "appearance": {
-      "hair": "#202b48",
-      "skin": "#edc0a8",
-      "eyes": "#a34d70",
-      "outfit": "#e58eae",
-      "accessory": "★",
-      "hairstyle": "asym-bob",
-      "style": 9,
-      "eyeStyle": 4,
-      "hairAccent": "#e8c46c"
-    }
+    "image": "./characters/EG-050.svg"
   },
   {
     "id": "EG-051",
@@ -1211,17 +711,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 6,
-    "appearance": {
-      "hair": "#f1e0c8",
-      "skin": "#f3cbbd",
-      "eyes": "#a34d70",
-      "outfit": "#bb7766",
-      "accessory": "✧",
-      "hairstyle": "drill-curls",
-      "style": 0,
-      "eyeStyle": 0,
-      "hairAccent": "#b7a06b"
-    }
+    "image": "./characters/EG-051.svg"
   },
   {
     "id": "EG-052",
@@ -1235,17 +725,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 6,
-    "appearance": {
-      "hair": "#d18b42",
-      "skin": "#f5dfc9",
-      "eyes": "#4771a8",
-      "outfit": "#4f647e",
-      "accessory": "♡",
-      "hairstyle": "low-tails",
-      "style": 1,
-      "eyeStyle": 1,
-      "hairAccent": "#6d9caa"
-    }
+    "image": "./characters/EG-052.svg"
   },
   {
     "id": "EG-053",
@@ -1259,17 +739,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 6,
-    "appearance": {
-      "hair": "#a7c66b",
-      "skin": "#dca98d",
-      "eyes": "#986044",
-      "outfit": "#e58eae",
-      "accessory": "♧",
-      "hairstyle": "hime-cut",
-      "style": 2,
-      "eyeStyle": 2,
-      "hairAccent": "#59647e"
-    }
+    "image": "./characters/EG-053.svg"
   },
   {
     "id": "EG-054",
@@ -1283,17 +753,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 6,
-    "appearance": {
-      "hair": "#59647e",
-      "skin": "#b97968",
-      "eyes": "#5c7d45",
-      "outfit": "#78a77e",
-      "accessory": "❋",
-      "hairstyle": "pixie",
-      "style": 3,
-      "eyeStyle": 3,
-      "hairAccent": "#d879a9"
-    }
+    "image": "./characters/EG-054.svg"
   },
   {
     "id": "EG-055",
@@ -1307,17 +767,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 6,
-    "appearance": {
-      "hair": "#e8c46c",
-      "skin": "#f8d9c8",
-      "eyes": "#386b78",
-      "outfit": "#c0a0dc",
-      "accessory": "☾",
-      "hairstyle": "braided-crown",
-      "style": 4,
-      "eyeStyle": 4,
-      "hairAccent": "#c65b38"
-    }
+    "image": "./characters/EG-055.svg"
   },
   {
     "id": "EG-056",
@@ -1331,17 +781,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 6,
-    "appearance": {
-      "hair": "#e6a5a0",
-      "skin": "#c98f78",
-      "eyes": "#49315f",
-      "outfit": "#8b72c7",
-      "accessory": "✦",
-      "hairstyle": "side-ponytail",
-      "style": 5,
-      "eyeStyle": 0,
-      "hairAccent": "#a7c66b"
-    }
+    "image": "./characters/EG-056.svg"
   },
   {
     "id": "EG-057",
@@ -1355,17 +795,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 6,
-    "appearance": {
-      "hair": "#c65b38",
-      "skin": "#f5dfc9",
-      "eyes": "#b07c35",
-      "outfit": "#d5a34f",
-      "accessory": "★",
-      "hairstyle": "fluffy",
-      "style": 6,
-      "eyeStyle": 1,
-      "hairAccent": "#59364b"
-    }
+    "image": "./characters/EG-057.svg"
   },
   {
     "id": "EG-058",
@@ -1379,17 +809,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 6,
-    "appearance": {
-      "hair": "#6d9caa",
-      "skin": "#dca98d",
-      "eyes": "#327d69",
-      "outfit": "#7788c8",
-      "accessory": "♢",
-      "hairstyle": "wavy-bob",
-      "style": 7,
-      "eyeStyle": 2,
-      "hairAccent": "#d6d1e7"
-    }
+    "image": "./characters/EG-058.svg"
   },
   {
     "id": "EG-059",
@@ -1403,17 +823,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 6,
-    "appearance": {
-      "hair": "#a85c72",
-      "skin": "#b97968",
-      "eyes": "#8a6bba",
-      "outfit": "#dcbd82",
-      "accessory": "❀",
-      "hairstyle": "twin-braids",
-      "style": 8,
-      "eyeStyle": 3,
-      "hairAccent": "#d18b42"
-    }
+    "image": "./characters/EG-059.svg"
   },
   {
     "id": "EG-060",
@@ -1427,17 +837,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 6,
-    "appearance": {
-      "hair": "#38243f",
-      "skin": "#f8d9c8",
-      "eyes": "#3c3b48",
-      "outfit": "#62a6b6",
-      "accessory": "❀",
-      "hairstyle": "long-ponytail",
-      "style": 9,
-      "eyeStyle": 4,
-      "hairAccent": "#4d7770"
-    }
+    "image": "./characters/EG-060.svg"
   },
   {
     "id": "EG-061",
@@ -1451,17 +851,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 7,
-    "appearance": {
-      "hair": "#7a68b8",
-      "skin": "#c98f78",
-      "eyes": "#3c3b48",
-      "outfit": "#7788c8",
-      "accessory": "❋",
-      "hairstyle": "long-wave",
-      "style": 0,
-      "eyeStyle": 0,
-      "hairAccent": "#b9d7ed"
-    }
+    "image": "./characters/EG-061.svg"
   },
   {
     "id": "EG-062",
@@ -1475,17 +865,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 7,
-    "appearance": {
-      "hair": "#4d7770",
-      "skin": "#e7b89c",
-      "eyes": "#a34d70",
-      "outfit": "#dcbd82",
-      "accessory": "☾",
-      "hairstyle": "twin-tails",
-      "style": 1,
-      "eyeStyle": 1,
-      "hairAccent": "#f1e0c8"
-    }
+    "image": "./characters/EG-062.svg"
   },
   {
     "id": "EG-063",
@@ -1499,17 +879,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 7,
-    "appearance": {
-      "hair": "#59364b",
-      "skin": "#edc0a8",
-      "eyes": "#4771a8",
-      "outfit": "#62a6b6",
-      "accessory": "✦",
-      "hairstyle": "bob-cut",
-      "style": 2,
-      "eyeStyle": 2,
-      "hairAccent": "#7a68b8"
-    }
+    "image": "./characters/EG-063.svg"
   },
   {
     "id": "EG-064",
@@ -1523,17 +893,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 7,
-    "appearance": {
-      "hair": "#d879a9",
-      "skin": "#f3cbbd",
-      "eyes": "#986044",
-      "outfit": "#bb7766",
-      "accessory": "★",
-      "hairstyle": "high-ponytail",
-      "style": 3,
-      "eyeStyle": 3,
-      "hairAccent": "#b8b0a2"
-    }
+    "image": "./characters/EG-064.svg"
   },
   {
     "id": "EG-065",
@@ -1547,17 +907,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 7,
-    "appearance": {
-      "hair": "#f1e0c8",
-      "skin": "#f8d9c8",
-      "eyes": "#5c7d45",
-      "outfit": "#4f647e",
-      "accessory": "♢",
-      "hairstyle": "side-braid",
-      "style": 4,
-      "eyeStyle": 4,
-      "hairAccent": "#202b48"
-    }
+    "image": "./characters/EG-065.svg"
   },
   {
     "id": "EG-066",
@@ -1571,17 +921,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 7,
-    "appearance": {
-      "hair": "#d18b42",
-      "skin": "#c98f78",
-      "eyes": "#386b78",
-      "outfit": "#e58eae",
-      "accessory": "❀",
-      "hairstyle": "short-layer",
-      "style": 5,
-      "eyeStyle": 0,
-      "hairAccent": "#38243f"
-    }
+    "image": "./characters/EG-066.svg"
   },
   {
     "id": "EG-067",
@@ -1595,17 +935,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 7,
-    "appearance": {
-      "hair": "#a7c66b",
-      "skin": "#e7b89c",
-      "eyes": "#49315f",
-      "outfit": "#78a77e",
-      "accessory": "❀",
-      "hairstyle": "curly",
-      "style": 6,
-      "eyeStyle": 1,
-      "hairAccent": "#e6a5a0"
-    }
+    "image": "./characters/EG-067.svg"
   },
   {
     "id": "EG-068",
@@ -1619,17 +949,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 7,
-    "appearance": {
-      "hair": "#59647e",
-      "skin": "#edc0a8",
-      "eyes": "#b07c35",
-      "outfit": "#c0a0dc",
-      "accessory": "✧",
-      "hairstyle": "long-straight",
-      "style": 7,
-      "eyeStyle": 2,
-      "hairAccent": "#8a4f43"
-    }
+    "image": "./characters/EG-068.svg"
   },
   {
     "id": "EG-069",
@@ -1643,17 +963,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 7,
-    "appearance": {
-      "hair": "#e8c46c",
-      "skin": "#f3cbbd",
-      "eyes": "#327d69",
-      "outfit": "#8b72c7",
-      "accessory": "♡",
-      "hairstyle": "double-bun",
-      "style": 8,
-      "eyeStyle": 3,
-      "hairAccent": "#a85c72"
-    }
+    "image": "./characters/EG-069.svg"
   },
   {
     "id": "EG-070",
@@ -1667,17 +977,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 7,
-    "appearance": {
-      "hair": "#e6a5a0",
-      "skin": "#f5dfc9",
-      "eyes": "#8a6bba",
-      "outfit": "#d5a34f",
-      "accessory": "♧",
-      "hairstyle": "asym-bob",
-      "style": 9,
-      "eyeStyle": 4,
-      "hairAccent": "#e8c46c"
-    }
+    "image": "./characters/EG-070.svg"
   },
   {
     "id": "EG-071",
@@ -1691,17 +991,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 8,
-    "appearance": {
-      "hair": "#b8b0a2",
-      "skin": "#dca98d",
-      "eyes": "#8a6bba",
-      "outfit": "#c0a0dc",
-      "accessory": "★",
-      "hairstyle": "drill-curls",
-      "style": 0,
-      "eyeStyle": 0,
-      "hairAccent": "#b7a06b"
-    }
+    "image": "./characters/EG-071.svg"
   },
   {
     "id": "EG-072",
@@ -1715,17 +1005,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 8,
-    "appearance": {
-      "hair": "#b9d7ed",
-      "skin": "#b97968",
-      "eyes": "#3c3b48",
-      "outfit": "#8b72c7",
-      "accessory": "♢",
-      "hairstyle": "low-tails",
-      "style": 1,
-      "eyeStyle": 1,
-      "hairAccent": "#6d9caa"
-    }
+    "image": "./characters/EG-072.svg"
   },
   {
     "id": "EG-073",
@@ -1739,17 +1019,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 8,
-    "appearance": {
-      "hair": "#a85c72",
-      "skin": "#edc0a8",
-      "eyes": "#a34d70",
-      "outfit": "#d5a34f",
-      "accessory": "❀",
-      "hairstyle": "hime-cut",
-      "style": 2,
-      "eyeStyle": 2,
-      "hairAccent": "#59647e"
-    }
+    "image": "./characters/EG-073.svg"
   },
   {
     "id": "EG-074",
@@ -1763,17 +1033,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 8,
-    "appearance": {
-      "hair": "#38243f",
-      "skin": "#f3cbbd",
-      "eyes": "#4771a8",
-      "outfit": "#7788c8",
-      "accessory": "❀",
-      "hairstyle": "pixie",
-      "style": 3,
-      "eyeStyle": 3,
-      "hairAccent": "#d879a9"
-    }
+    "image": "./characters/EG-074.svg"
   },
   {
     "id": "EG-075",
@@ -1787,17 +1047,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 8,
-    "appearance": {
-      "hair": "#7a68b8",
-      "skin": "#f5dfc9",
-      "eyes": "#986044",
-      "outfit": "#dcbd82",
-      "accessory": "✧",
-      "hairstyle": "braided-crown",
-      "style": 4,
-      "eyeStyle": 4,
-      "hairAccent": "#c65b38"
-    }
+    "image": "./characters/EG-075.svg"
   },
   {
     "id": "EG-076",
@@ -1811,17 +1061,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 8,
-    "appearance": {
-      "hair": "#4d7770",
-      "skin": "#dca98d",
-      "eyes": "#5c7d45",
-      "outfit": "#62a6b6",
-      "accessory": "♡",
-      "hairstyle": "side-ponytail",
-      "style": 5,
-      "eyeStyle": 0,
-      "hairAccent": "#a7c66b"
-    }
+    "image": "./characters/EG-076.svg"
   },
   {
     "id": "EG-077",
@@ -1835,17 +1075,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 8,
-    "appearance": {
-      "hair": "#59364b",
-      "skin": "#b97968",
-      "eyes": "#386b78",
-      "outfit": "#bb7766",
-      "accessory": "♧",
-      "hairstyle": "fluffy",
-      "style": 6,
-      "eyeStyle": 1,
-      "hairAccent": "#59364b"
-    }
+    "image": "./characters/EG-077.svg"
   },
   {
     "id": "EG-078",
@@ -1859,17 +1089,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 8,
-    "appearance": {
-      "hair": "#d879a9",
-      "skin": "#f8d9c8",
-      "eyes": "#49315f",
-      "outfit": "#4f647e",
-      "accessory": "❋",
-      "hairstyle": "wavy-bob",
-      "style": 7,
-      "eyeStyle": 2,
-      "hairAccent": "#d6d1e7"
-    }
+    "image": "./characters/EG-078.svg"
   },
   {
     "id": "EG-079",
@@ -1883,17 +1103,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 8,
-    "appearance": {
-      "hair": "#b7a06b",
-      "skin": "#c98f78",
-      "eyes": "#b07c35",
-      "outfit": "#e58eae",
-      "accessory": "☾",
-      "hairstyle": "twin-braids",
-      "style": 8,
-      "eyeStyle": 3,
-      "hairAccent": "#d18b42"
-    }
+    "image": "./characters/EG-079.svg"
   },
   {
     "id": "EG-080",
@@ -1907,17 +1117,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 8,
-    "appearance": {
-      "hair": "#8a4f43",
-      "skin": "#e7b89c",
-      "eyes": "#327d69",
-      "outfit": "#78a77e",
-      "accessory": "✦",
-      "hairstyle": "long-ponytail",
-      "style": 9,
-      "eyeStyle": 4,
-      "hairAccent": "#4d7770"
-    }
+    "image": "./characters/EG-080.svg"
   },
   {
     "id": "EG-081",
@@ -1931,17 +1131,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 9,
-    "appearance": {
-      "hair": "#a7c66b",
-      "skin": "#dca98d",
-      "eyes": "#327d69",
-      "outfit": "#4f647e",
-      "accessory": "❀",
-      "hairstyle": "long-wave",
-      "style": 0,
-      "eyeStyle": 0,
-      "hairAccent": "#b9d7ed"
-    }
+    "image": "./characters/EG-081.svg"
   },
   {
     "id": "EG-082",
@@ -1955,17 +1145,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 9,
-    "appearance": {
-      "hair": "#59647e",
-      "skin": "#b97968",
-      "eyes": "#8a6bba",
-      "outfit": "#e58eae",
-      "accessory": "✧",
-      "hairstyle": "twin-tails",
-      "style": 1,
-      "eyeStyle": 1,
-      "hairAccent": "#f1e0c8"
-    }
+    "image": "./characters/EG-082.svg"
   },
   {
     "id": "EG-083",
@@ -1979,17 +1159,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 9,
-    "appearance": {
-      "hair": "#e8c46c",
-      "skin": "#f8d9c8",
-      "eyes": "#3c3b48",
-      "outfit": "#78a77e",
-      "accessory": "♡",
-      "hairstyle": "bob-cut",
-      "style": 2,
-      "eyeStyle": 2,
-      "hairAccent": "#7a68b8"
-    }
+    "image": "./characters/EG-083.svg"
   },
   {
     "id": "EG-084",
@@ -2003,17 +1173,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 9,
-    "appearance": {
-      "hair": "#e6a5a0",
-      "skin": "#c98f78",
-      "eyes": "#a34d70",
-      "outfit": "#c0a0dc",
-      "accessory": "♧",
-      "hairstyle": "high-ponytail",
-      "style": 3,
-      "eyeStyle": 3,
-      "hairAccent": "#b8b0a2"
-    }
+    "image": "./characters/EG-084.svg"
   },
   {
     "id": "EG-085",
@@ -2027,17 +1187,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 9,
-    "appearance": {
-      "hair": "#b8b0a2",
-      "skin": "#e7b89c",
-      "eyes": "#4771a8",
-      "outfit": "#8b72c7",
-      "accessory": "❋",
-      "hairstyle": "side-braid",
-      "style": 4,
-      "eyeStyle": 4,
-      "hairAccent": "#202b48"
-    }
+    "image": "./characters/EG-085.svg"
   },
   {
     "id": "EG-086",
@@ -2051,17 +1201,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 9,
-    "appearance": {
-      "hair": "#b9d7ed",
-      "skin": "#edc0a8",
-      "eyes": "#986044",
-      "outfit": "#d5a34f",
-      "accessory": "☾",
-      "hairstyle": "short-layer",
-      "style": 5,
-      "eyeStyle": 0,
-      "hairAccent": "#38243f"
-    }
+    "image": "./characters/EG-086.svg"
   },
   {
     "id": "EG-087",
@@ -2075,17 +1215,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 9,
-    "appearance": {
-      "hair": "#d6d1e7",
-      "skin": "#f3cbbd",
-      "eyes": "#5c7d45",
-      "outfit": "#7788c8",
-      "accessory": "✦",
-      "hairstyle": "curly",
-      "style": 6,
-      "eyeStyle": 1,
-      "hairAccent": "#e6a5a0"
-    }
+    "image": "./characters/EG-087.svg"
   },
   {
     "id": "EG-088",
@@ -2099,17 +1229,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 9,
-    "appearance": {
-      "hair": "#c65b38",
-      "skin": "#f5dfc9",
-      "eyes": "#386b78",
-      "outfit": "#dcbd82",
-      "accessory": "★",
-      "hairstyle": "long-straight",
-      "style": 7,
-      "eyeStyle": 2,
-      "hairAccent": "#8a4f43"
-    }
+    "image": "./characters/EG-088.svg"
   },
   {
     "id": "EG-089",
@@ -2123,17 +1243,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 9,
-    "appearance": {
-      "hair": "#7a68b8",
-      "skin": "#c98f78",
-      "eyes": "#49315f",
-      "outfit": "#62a6b6",
-      "accessory": "♢",
-      "hairstyle": "double-bun",
-      "style": 8,
-      "eyeStyle": 3,
-      "hairAccent": "#a85c72"
-    }
+    "image": "./characters/EG-089.svg"
   },
   {
     "id": "EG-090",
@@ -2147,17 +1257,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 9,
-    "appearance": {
-      "hair": "#4d7770",
-      "skin": "#e7b89c",
-      "eyes": "#b07c35",
-      "outfit": "#bb7766",
-      "accessory": "❀",
-      "hairstyle": "asym-bob",
-      "style": 9,
-      "eyeStyle": 4,
-      "hairAccent": "#e8c46c"
-    }
+    "image": "./characters/EG-090.svg"
   },
   {
     "id": "EG-091",
@@ -2171,17 +1271,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 10,
-    "appearance": {
-      "hair": "#59364b",
-      "skin": "#edc0a8",
-      "eyes": "#b07c35",
-      "outfit": "#dcbd82",
-      "accessory": "♧",
-      "hairstyle": "drill-curls",
-      "style": 0,
-      "eyeStyle": 0,
-      "hairAccent": "#b7a06b"
-    }
+    "image": "./characters/EG-091.svg"
   },
   {
     "id": "EG-092",
@@ -2195,17 +1285,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 10,
-    "appearance": {
-      "hair": "#d879a9",
-      "skin": "#f3cbbd",
-      "eyes": "#327d69",
-      "outfit": "#62a6b6",
-      "accessory": "❋",
-      "hairstyle": "low-tails",
-      "style": 1,
-      "eyeStyle": 1,
-      "hairAccent": "#6d9caa"
-    }
+    "image": "./characters/EG-092.svg"
   },
   {
     "id": "EG-093",
@@ -2219,17 +1299,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 10,
-    "appearance": {
-      "hair": "#b7a06b",
-      "skin": "#f5dfc9",
-      "eyes": "#8a6bba",
-      "outfit": "#bb7766",
-      "accessory": "☾",
-      "hairstyle": "hime-cut",
-      "style": 2,
-      "eyeStyle": 2,
-      "hairAccent": "#59647e"
-    }
+    "image": "./characters/EG-093.svg"
   },
   {
     "id": "EG-094",
@@ -2243,17 +1313,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 10,
-    "appearance": {
-      "hair": "#8a4f43",
-      "skin": "#dca98d",
-      "eyes": "#3c3b48",
-      "outfit": "#4f647e",
-      "accessory": "✦",
-      "hairstyle": "pixie",
-      "style": 3,
-      "eyeStyle": 3,
-      "hairAccent": "#d879a9"
-    }
+    "image": "./characters/EG-094.svg"
   },
   {
     "id": "EG-095",
@@ -2267,17 +1327,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 10,
-    "appearance": {
-      "hair": "#202b48",
-      "skin": "#b97968",
-      "eyes": "#a34d70",
-      "outfit": "#e58eae",
-      "accessory": "★",
-      "hairstyle": "braided-crown",
-      "style": 4,
-      "eyeStyle": 4,
-      "hairAccent": "#c65b38"
-    }
+    "image": "./characters/EG-095.svg"
   },
   {
     "id": "EG-096",
@@ -2291,17 +1341,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 10,
-    "appearance": {
-      "hair": "#f1e0c8",
-      "skin": "#f8d9c8",
-      "eyes": "#4771a8",
-      "outfit": "#78a77e",
-      "accessory": "♢",
-      "hairstyle": "side-ponytail",
-      "style": 5,
-      "eyeStyle": 0,
-      "hairAccent": "#a7c66b"
-    }
+    "image": "./characters/EG-096.svg"
   },
   {
     "id": "EG-097",
@@ -2315,17 +1355,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 10,
-    "appearance": {
-      "hair": "#e8c46c",
-      "skin": "#f3cbbd",
-      "eyes": "#986044",
-      "outfit": "#c0a0dc",
-      "accessory": "❀",
-      "hairstyle": "fluffy",
-      "style": 6,
-      "eyeStyle": 1,
-      "hairAccent": "#59364b"
-    }
+    "image": "./characters/EG-097.svg"
   },
   {
     "id": "EG-098",
@@ -2339,17 +1369,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 10,
-    "appearance": {
-      "hair": "#e6a5a0",
-      "skin": "#f5dfc9",
-      "eyes": "#5c7d45",
-      "outfit": "#8b72c7",
-      "accessory": "❀",
-      "hairstyle": "wavy-bob",
-      "style": 7,
-      "eyeStyle": 2,
-      "hairAccent": "#d6d1e7"
-    }
+    "image": "./characters/EG-098.svg"
   },
   {
     "id": "EG-099",
@@ -2363,17 +1383,7 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 10,
-    "appearance": {
-      "hair": "#b8b0a2",
-      "skin": "#dca98d",
-      "eyes": "#386b78",
-      "outfit": "#d5a34f",
-      "accessory": "✧",
-      "hairstyle": "twin-braids",
-      "style": 8,
-      "eyeStyle": 3,
-      "hairAccent": "#d18b42"
-    }
+    "image": "./characters/EG-099.svg"
   },
   {
     "id": "EG-100",
@@ -2387,16 +1397,6 @@
     "presentDay": true,
     "friendships": [],
     "chapter": 10,
-    "appearance": {
-      "hair": "#b9d7ed",
-      "skin": "#b97968",
-      "eyes": "#49315f",
-      "outfit": "#7788c8",
-      "accessory": "♡",
-      "hairstyle": "long-ponytail",
-      "style": 9,
-      "eyeStyle": 4,
-      "hairAccent": "#4d7770"
-    }
+    "image": "./characters/EG-100.svg"
   }
 ]
