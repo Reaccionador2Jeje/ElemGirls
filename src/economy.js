@@ -1,25 +1,52 @@
-// Economy, Explorer Upgrades, 24 Achievements & Infinite Escalating Challenges for ElemGirls 3D
+// Open-World RPG Combat Types, Crafting Recipes, Base Stations, Explorer Upgrades & Deep Mastery Progression
 
 export const CURRENCY_NAME = 'Lumis';
-export const STARTING_LUMIS = 350;
 
-export const REWARDS = {
-  coinNormal: 20,
-  coinRare: 45,
-  feed: 10,
-  play: 18,
-  talk: 14,
-  rest: 8,
-  interactProp: 25,
-  storyChapter: 60
+export const TYPE_META = {
+  cosmos: { label: 'Cosmos', color: '#8ab8ff', beats: 'tech', weak: 'magic' },
+  nature: { label: 'Naturaleza', color: '#7ee6a8', beats: 'magic', weak: 'creature' },
+  magic: { label: 'Magia', color: '#d79bff', beats: 'cosmos', weak: 'nature' },
+  tech: { label: 'Tecnología', color: '#7be3ff', beats: 'creature', weak: 'cosmos' },
+  creature: { label: 'Criatura', color: '#ffb570', beats: 'nature', weak: 'art' },
+  art: { label: 'Arte', color: '#ff8ec8', beats: 'creature', weak: 'tech' }
 };
+
+export function resolveElementType(c) {
+  const g = `${c?.group || ''} ${c?.species || ''}`.toLowerCase();
+  const em = c?.emoji || '';
+  if (g.includes('tecnolog') || '🤖👾🎮⚙️💾🔌🎧⚛️🔬💿'.includes(em)) return 'tech';
+  if (g.includes('criatura') || '🐉🦊🧜‍♀️🪽🪶🦌🫧🦁🕸️🐲'.includes(em)) return 'creature';
+  if (g.includes('magia') || '🪄🔮🔯⚗️🔣💎💠'.includes(em)) return 'magic';
+  if (g.includes('naturaleza') || '🌸🍄🦋🪸❄️🌋💧🌊🍃🌱🌺☁️⛈️🌩️'.includes(em)) return 'nature';
+  if (g.includes('cosmos') || '🪐🌌✨☀️🌙🛰️♾️🪼🌑⏳'.includes(em)) return 'cosmos';
+  return 'art';
+}
+
+export function getTypeEffectiveness(attackerType, defenderType) {
+  const meta = TYPE_META[attackerType];
+  if (!meta) return 1.0;
+  if (meta.beats === defenderType) return 1.5;
+  if (meta.weak === defenderType) return 0.75;
+  return 1.0;
+}
+
+export function getCharacterCombatStats(character, level = 1, isAlpha = false) {
+  const num = parseInt(String(character?.id || '1').replace(/\D+/g, ''), 10) || 1;
+  const ch = character?.chapter || 1;
+  const type = resolveElementType(character);
+  const mult = isAlpha ? 2.15 : 1.0;
+  const maxHp = Math.round((90 + ch * 15 + (num % 5) * 6 + (level - 1) * 20) * mult);
+  const atk = Math.round((16 + ch * 2.8 + (num % 4) * 2 + (level - 1) * 3.8) * (isAlpha ? 1.4 : 1));
+  const spd = 1.0 + ((num % 6) * 0.04);
+  return { type, maxHp, atk, spd };
+}
 
 export function getCharacterPrice(character) {
   if (!character) return 0;
   if (character.id === 'EG-001') return 0;
   const num = parseInt(String(character.id).replace(/\D+/g, ''), 10) || 1;
   const ch = character.chapter || 1;
-  const base = 100 + ch * 48;
+  const base = 110 + ch * 55;
   const variance = ((num * 17) % 5) * 15;
   return Math.round((base + variance) / 10) * 10;
 }
@@ -27,120 +54,208 @@ export function getCharacterPrice(character) {
 export function getRarityLabel(character) {
   const price = getCharacterPrice(character);
   if (price === 0) return 'Inicial';
-  if (price <= 200) return 'Común';
-  if (price <= 340) return 'Especial';
-  if (price <= 480) return 'Rara';
+  if (price <= 220) return 'Común';
+  if (price <= 360) return 'Especial';
+  if (price <= 500) return 'Rara';
   return 'Legendaria';
 }
 
+export const SPHERE_TYPES = {
+  basic: { id: 'basic', name: 'LumiEsfera', power: 1.0, color: '#7be3ff' },
+  super: { id: 'super', name: 'Súper Esfera', power: 1.75, color: '#c48aff' },
+  ultra: { id: 'ultra', name: 'Ultra Esfera', power: 2.8, color: '#ffd46b' }
+};
+
+export const CRAFT_RECIPES = [
+  {
+    id: 'craft_basic',
+    itemKey: 'sphere_basic',
+    name: 'LumiEsfera x2',
+    desc: 'Esfera estándar para capturar ElemGirls salvajes debilitadas.',
+    costs: { crystal: 1, wood: 1, lumis: 20 },
+    grantQty: 2
+  },
+  {
+    id: 'craft_super',
+    itemKey: 'sphere_super',
+    name: 'Súper Esfera x2',
+    desc: 'Aumenta x1.75 la tasa de captura ante criaturas de nivel medio.',
+    costs: { crystal: 3, essence: 1, lumis: 65 },
+    grantQty: 2
+  },
+  {
+    id: 'craft_ultra',
+    itemKey: 'sphere_ultra',
+    name: 'Ultra Esfera x1',
+    desc: 'Esfera dorada x2.8 ideal para Jefas Alfa y especies Legendarias.',
+    costs: { crystal: 4, essence: 3, lumis: 120 },
+    grantQty: 1
+  },
+  {
+    id: 'craft_potion',
+    itemKey: 'potion',
+    name: 'Poción Vital x2',
+    desc: 'Restaura 65% de Salud al equipo y a la exploradora en combate (Tecla V).',
+    costs: { berry: 2, essence: 1, lumis: 25 },
+    grantQty: 2
+  }
+];
+
+export const BASE_STATIONS = [
+  {
+    id: 'mine',
+    name: 'Mina de Cristales',
+    desc: 'La compañera asignada extrae Cristales y Lumis automáticamente.',
+    produces: 'crystal',
+    bonusLumis: 16,
+    intervalSec: 12
+  },
+  {
+    id: 'farm',
+    name: 'Huerto de Bayas',
+    desc: 'Cultiva Bayas Lumis para fabricar Pociones Vitales.',
+    produces: 'berry',
+    bonusLumis: 12,
+    intervalSec: 11
+  },
+  {
+    id: 'forge',
+    name: 'Generador de Esencia',
+    desc: 'Condensa Esencia Elemental y Madera para fabricar Súper/Ultra Esferas.',
+    produces: 'essence',
+    bonusLumis: 22,
+    intervalSec: 14
+  }
+];
+
 export const UPGRADES = [
   {
-    id: 'magnet',
-    name: 'Imán Lumínico',
-    desc: 'Amplía el radio para atraer orbes de Lumis automáticamente.',
+    id: 'glove',
+    name: 'Guante Capturador',
+    desc: 'Aumenta permanentemente tu tasa de captura y el daño elemental de tu equipo.',
     maxLevel: 3,
-    costs: [90, 190, 340],
-    bonusLabels: ['+55% radio', '+105% radio', '+165% radio']
+    costs: [110, 240, 420],
+    bonusLabels: ['+15% captura y daño', '+30% captura y daño', '+50% captura y daño']
   },
   {
     id: 'boots',
-    name: 'Botas Estelares',
-    desc: 'Aumenta tu velocidad de movimiento y potencia de salto.',
+    name: 'Botas de Exploradora',
+    desc: 'Aumenta velocidad en mundo abierto, altura de salto y Salud máxima.',
     maxLevel: 3,
-    costs: [110, 220, 360],
-    bonusLabels: ['+14% velocidad', '+28% velocidad', '+42% velocidad']
+    costs: [100, 210, 360],
+    bonusLabels: ['+14% vel · +30 HP', '+28% vel · +65 HP', '+42% vel · +110 HP']
   },
   {
     id: 'dash',
     name: 'Núcleo Turbo',
-    desc: 'Reduce el tiempo de recarga del impulso Dash (Q).',
+    desc: 'Reduce la recarga del Dash invulnerable (Q) y la Nova Especial (R).',
     maxLevel: 3,
-    costs: [100, 210, 350],
-    bonusLabels: ['1.1s recarga', '0.85s recarga', '0.65s recarga']
+    costs: [100, 220, 360],
+    bonusLabels: ['-20% recarga', '-38% recarga', '-54% recarga']
   },
   {
-    id: 'fortune',
-    name: 'Amuleto de Fortuna',
-    desc: 'Multiplica los Lumis obtenidos al recoger orbes y combos.',
+    id: 'magnet',
+    name: 'Imán y Fortuna',
+    desc: 'Amplía el radio de recolección de orbes y multiplica los Lumis ganados.',
     maxLevel: 3,
-    costs: [140, 260, 420],
-    bonusLabels: ['+25% Lumis', '+50% Lumis', '+80% Lumis']
+    costs: [120, 240, 400],
+    bonusLabels: ['+30% Lumis y radio', '+60% Lumis y radio', '+95% Lumis y radio']
   }
 ];
 
 export function getUpgradeEffects(upgrades = {}) {
-  const m = upgrades.magnet || 0;
+  const g = upgrades.glove || 0;
   const b = upgrades.boots || 0;
   const d = upgrades.dash || 0;
-  const f = upgrades.fortune || 0;
+  const m = upgrades.magnet || 0;
 
   return {
-    pickupRadius: [1.4, 2.15, 2.85, 3.7][Math.min(3, m)],
+    captureMult: [1.0, 1.15, 1.3, 1.5][Math.min(3, g)],
+    damageMult: [1.0, 1.15, 1.3, 1.5][Math.min(3, g)],
     speedMult: [1.0, 1.14, 1.28, 1.42][Math.min(3, b)],
-    jumpVel: [7.8, 8.4, 9.0, 9.6][Math.min(3, b)],
-    dashCooldown: [1.4, 1.1, 0.85, 0.65][Math.min(3, d)],
-    lumisMult: [1.0, 1.25, 1.5, 1.8][Math.min(3, f)]
+    jumpVel: [8.0, 8.6, 9.2, 9.8][Math.min(3, b)],
+    bonusPlayerHp: [0, 30, 65, 110][Math.min(3, b)],
+    dashCooldown: [1.3, 1.05, 0.82, 0.62][Math.min(3, d)],
+    specialCooldown: [6.0, 4.8, 3.8, 2.8][Math.min(3, d)],
+    pickupRadius: [1.6, 2.3, 3.0, 3.8][Math.min(3, m)],
+    lumisMult: [1.0, 1.3, 1.6, 1.95][Math.min(3, m)]
   };
 }
 
 export const ACHIEVEMENTS = [
-  { id: 'first_coin', title: 'Primer Destello', desc: 'Recoge tu primer orbe de Lumis en 3D.', reward: 30 },
-  { id: 'coin_50', title: 'Buscadora de Lumis', desc: 'Recoge 50 orbes de Lumis en total.', reward: 90 },
-  { id: 'coin_250', title: 'Tormenta Dorada', desc: 'Recoge 250 orbes de Lumis en total.', reward: 220 },
-  { id: 'rare_10', title: 'Cazadora Celeste', desc: 'Recoge 10 orbes raros cian.', reward: 110 },
-  { id: 'rare_40', title: 'Guardiana del Zafiro', desc: 'Recoge 40 orbes raros cian.', reward: 280 },
-  { id: 'combo_max', title: 'Racha Imparable', desc: 'Alcanza un Combo x4 recogiendo orbes.', reward: 65 },
-  { id: 'combo4_10', title: 'Maestra del Ritmo', desc: 'Consigue 10 orbes en Combo x4.', reward: 160 },
-  { id: 'dash_25', title: 'Relámpago de Lumina', desc: 'Ejecuta 25 impulsos Dash (Q).', reward: 80 },
-  { id: 'dash_120', title: 'Velocidad Estelar', desc: 'Ejecuta 120 impulsos Dash (Q).', reward: 200 },
-  { id: 'pet_10', title: 'Caricias Sinceras', desc: 'Acaricia 10 veces a tu compañera (E).', reward: 85 },
-  { id: 'greet_15', title: 'Alma Sociable', desc: 'Saluda 15 veces a residentes en el mundo 3D.', reward: 110 },
-  { id: 'photo_1', title: 'Postal de Lumina', desc: 'Captura tu primera foto 3D (P).', reward: 45 },
-  { id: 'photo_all', title: 'Fotógrafa Oficial', desc: 'Captura postales 3D en los 4 distritos.', reward: 160 },
-  { id: 'explorer_all', title: 'Trotamundos', desc: 'Visita los 4 distritos de Lumina.', reward: 80 },
-  { id: 'upgrader', title: 'Ingeniera Estelar', desc: 'Mejora una habilidad de exploradora.', reward: 50 },
-  { id: 'max_upgrades', title: 'Taller Legendario', desc: 'Completa los 12 niveles de mejoras del Taller.', reward: 320 },
-  { id: 'first_adopt', title: 'Nuevo Vínculo', desc: 'Adopta a tu segunda ElemGirl.', reward: 50 },
-  { id: 'collector_5', title: 'Escuadrón Lumina', desc: 'Reúne 5 ElemGirls en tu colección.', reward: 120 },
-  { id: 'collector_20', title: 'Consejo de Lumina', desc: 'Reúne 20 ElemGirls en tu colección.', reward: 350 },
-  { id: 'collector_50', title: 'Colección Dorada', desc: 'Reúne 50 ElemGirls en tu colección.', reward: 750 },
-  { id: 'collector_100', title: 'Las Cien Almas', desc: 'Adopta a las 100 ElemGirls de la Enciclopedia.', reward: 2000 },
-  { id: 'level_3', title: 'Vínculo Radiante', desc: 'Sube a una compañera al Nivel 3.', reward: 100 },
-  { id: 'level_8', title: 'Espíritu Supremo', desc: 'Sube a una compañera al Nivel 8.', reward: 260 },
-  { id: 'campaign_clear', title: 'Leyenda Eterna', desc: 'Completa los 15 capítulos de la campaña.', reward: 1000 }
+  { id: 'first_capture', title: 'Primera Captura', desc: 'Captura una ElemGirl salvaje con una LumiEsfera (C).', reward: 50 },
+  { id: 'capture_10', title: 'Cazadora de Campo', desc: 'Captura 10 ElemGirls en el mundo abierto.', reward: 160 },
+  { id: 'capture_30', title: 'Maestra de LumiEsferas', desc: 'Captura 30 ElemGirls en el mundo abierto.', reward: 420 },
+  { id: 'capture_60', title: 'Coleccionista Suprema', desc: 'Captura 60 ElemGirls en el mundo abierto.', reward: 900 },
+  { id: 'alpha_1', title: 'Caza-Alfas', desc: 'Derrota o captura a tu primera Jefa Alfa.', reward: 140 },
+  { id: 'alpha_5', title: 'Leyenda de Alfas', desc: 'Vence o captura a 5 Jefas Alfa.', reward: 380 },
+  { id: 'alpha_15', title: 'Azote de Titanes', desc: 'Vence o captura a 15 Jefas Alfa.', reward: 950 },
+  { id: 'ko_20', title: 'Guerrera de Lumina', desc: 'Derrota 20 ElemGirls salvajes en combate.', reward: 180 },
+  { id: 'ko_60', title: 'Campeona de Arena', desc: 'Derrota 60 ElemGirls salvajes en combate.', reward: 520 },
+  { id: 'eff_25', title: 'Estratega Elemental', desc: 'Asesta 25 golpes Súper Eficaces (x1.5).', reward: 220 },
+  { id: 'dodge_10', title: 'Instinto Ultra', desc: 'Realiza 10 Esquives Perfectos con Dash (Q).', reward: 260 },
+  { id: 'craft_5', title: 'Artesana de Base', desc: 'Fabrica 5 lotes de objetos en la Forja.', reward: 90 },
+  { id: 'craft_20', title: 'Maestra Armera', desc: 'Fabrica 20 lotes de objetos en la Forja.', reward: 320 },
+  { id: 'base_full', title: 'Fábrica Activa', desc: 'Asigna compañeras a las 3 estaciones de la Base.', reward: 120 },
+  { id: 'gather_15', title: 'Recolectora Experta', desc: 'Recolecta 15 nodos de Cristales, Madera o Bayas.', reward: 100 },
+  { id: 'gather_60', title: 'Magnate de Recursos', desc: 'Recolecta 60 nodos de recursos en Lumina.', reward: 360 },
+  { id: 'towers_all', title: 'Red de Torres', desc: 'Descubre los 5 biomas del mundo abierto.', reward: 150 },
+  { id: 'first_coin', title: 'Primer Destello', desc: 'Recoge tu primer orbe de Lumis.', reward: 30 },
+  { id: 'coin_120', title: 'Tormenta Dorada', desc: 'Recoge 120 orbes de Lumis en total.', reward: 180 },
+  { id: 'combo_max', title: 'Racha Imparable', desc: 'Alcanza un Combo x4 recogiendo orbes.', reward: 75 },
+  { id: 'dash_40', title: 'Reflejos Relámpago', desc: 'Ejecuta 40 impulsos Dash (Q).', reward: 95 },
+  { id: 'photo_1', title: 'Postal Abierta', desc: 'Captura tu primera foto 3D (P).', reward: 45 },
+  { id: 'photo_all', title: 'Exploradora Visual', desc: 'Captura fotos en los 5 biomas del mundo.', reward: 200 },
+  { id: 'upgrader', title: 'Equipo Mejorado', desc: 'Instala tu primera mejora en el Taller.', reward: 60 },
+  { id: 'max_upgrades', title: 'Arsenal Completo', desc: 'Lleva las 4 mejoras al nivel máximo (12/12).', reward: 400 },
+  { id: 'collector_5', title: 'Escuadrón Inicial', desc: 'Reúne 5 ElemGirls en tu ElemDex.', reward: 120 },
+  { id: 'collector_20', title: 'Consejo de Lumina', desc: 'Reúne 20 ElemGirls en tu ElemDex.', reward: 350 },
+  { id: 'collector_50', title: 'Colección Dorada', desc: 'Reúne 50 ElemGirls en tu ElemDex.', reward: 800 },
+  { id: 'collector_80', title: 'Casi Legendaria', desc: 'Reúne 80 ElemGirls en tu ElemDex.', reward: 1400 },
+  { id: 'collector_100', title: 'Las Cien Almas', desc: 'Completa las 100 ElemGirls de la ElemDex.', reward: 3000 },
+  { id: 'level_10', title: 'Vínculo Titánico', desc: 'Sube una compañera al Nivel 10.', reward: 450 },
+  { id: 'campaign_clear', title: 'Leyenda de los 30 Capítulos', desc: 'Completa los 30 capítulos épicos de la campaña.', reward: 3500 }
 ];
 
-// Progressive Mastery Challenges (claimable with progress bar)
 export const CHALLENGES = [
-  { id: 'ch_coins_1', title: 'Recolectora I', desc: 'Recoge 15 orbes de Lumis.', metric: 'totalCoins', target: 15, reward: 60, xp: 30 },
-  { id: 'ch_coins_2', title: 'Recolectora II', desc: 'Recoge 80 orbes de Lumis.', metric: 'totalCoins', target: 80, reward: 180, xp: 80 },
-  { id: 'ch_coins_3', title: 'Recolectora III', desc: 'Recoge 200 orbes de Lumis.', metric: 'totalCoins', target: 200, reward: 420, xp: 160 },
-  { id: 'ch_rare_1', title: 'Cazadora de Zafiros I', desc: 'Recoge 5 orbes raros cian.', metric: 'rareCoins', target: 5, reward: 95, xp: 45 },
-  { id: 'ch_rare_2', title: 'Cazadora de Zafiros II', desc: 'Recoge 25 orbes raros cian.', metric: 'rareCoins', target: 25, reward: 290, xp: 120 },
-  { id: 'ch_dash_1', title: 'Agilidad Turbo I', desc: 'Usa el impulso Dash (Q) 15 veces.', metric: 'dashes', target: 15, reward: 75, xp: 35 },
-  { id: 'ch_dash_2', title: 'Agilidad Turbo II', desc: 'Usa el impulso Dash (Q) 60 veces.', metric: 'dashes', target: 60, reward: 210, xp: 95 },
-  { id: 'ch_combo4_1', title: 'Fiebre de Combo', desc: 'Consigue 6 recolecciones en Combo x4.', metric: 'combo4Hits', target: 6, reward: 140, xp: 65 },
-  { id: 'ch_pet_1', title: 'Corazón Cálido I', desc: 'Acaricia a tu compañera 5 veces (E).', metric: 'petsGiven', target: 5, reward: 70, xp: 40 },
-  { id: 'ch_pet_2', title: 'Corazón Cálido II', desc: 'Acaricia a tu compañera 25 veces (E).', metric: 'petsGiven', target: 25, reward: 240, xp: 110 },
-  { id: 'ch_greet_1', title: 'Embajadora de Lumina', desc: 'Saluda a 10 residentes en el mundo 3D.', metric: 'greets', target: 10, reward: 130, xp: 60 },
-  { id: 'ch_care_1', title: 'Cuidados Diarios', desc: 'Realiza 15 acciones de cuidado en la barra.', metric: 'careActions', target: 15, reward: 150, xp: 75 },
-  { id: 'ch_photo_1', title: 'Álbum de Viaje', desc: 'Captura 4 postales 3D (tecla P).', metric: 'photosTaken', target: 4, reward: 120, xp: 55 },
-  { id: 'ch_own_10', title: 'Equipo en Crecimiento', desc: 'Adopta 10 ElemGirls distintas.', metric: 'ownedCount', target: 10, reward: 260, xp: 120 },
-  { id: 'ch_own_35', title: 'Gran Gremio', desc: 'Adopta 35 ElemGirls distintas.', metric: 'ownedCount', target: 35, reward: 680, xp: 260 },
-  { id: 'ch_own_100', title: 'Enciclopedia Completa', desc: 'Adopta a las 100 ElemGirls.', metric: 'ownedCount', target: 100, reward: 2500, xp: 800 },
-  { id: 'ch_chaps_8', title: 'Crónica Media', desc: 'Completa 8 capítulos de la campaña.', metric: 'chaptersCleared', target: 8, reward: 400, xp: 180 },
-  { id: 'ch_chaps_15', title: 'Maestra de la Historia', desc: 'Completa los 15 capítulos de la campaña.', metric: 'chaptersCleared', target: 15, reward: 1200, xp: 500 }
+  { id: 'ch_cap_1', title: 'Capturadora I', desc: 'Captura 3 ElemGirls salvajes.', metric: 'captures', target: 3, reward: 90, xp: 45 },
+  { id: 'ch_cap_2', title: 'Capturadora II', desc: 'Captura 12 ElemGirls salvajes.', metric: 'captures', target: 12, reward: 240, xp: 110 },
+  { id: 'ch_cap_3', title: 'Capturadora III', desc: 'Captura 30 ElemGirls salvajes.', metric: 'captures', target: 30, reward: 560, xp: 240 },
+  { id: 'ch_cap_4', title: 'Capturadora IV', desc: 'Captura 60 ElemGirls salvajes.', metric: 'captures', target: 60, reward: 1100, xp: 420 },
+  { id: 'ch_ko_1', title: 'Duelo Elemental I', desc: 'Vence a 8 ElemGirls salvajes en combate.', metric: 'defeats', target: 8, reward: 100, xp: 50 },
+  { id: 'ch_ko_2', title: 'Duelo Elemental II', desc: 'Vence a 30 ElemGirls salvajes en combate.', metric: 'defeats', target: 30, reward: 320, xp: 150 },
+  { id: 'ch_ko_3', title: 'Duelo Elemental III', desc: 'Vence a 75 ElemGirls salvajes en combate.', metric: 'defeats', target: 75, reward: 780, xp: 310 },
+  { id: 'ch_eff_1', title: 'Ventaja de Tipo I', desc: 'Asesta 15 golpes Súper Eficaces (x1.5).', metric: 'effectiveHits', target: 15, reward: 160, xp: 80 },
+  { id: 'ch_eff_2', title: 'Ventaja de Tipo II', desc: 'Asesta 60 golpes Súper Eficaces (x1.5).', metric: 'effectiveHits', target: 60, reward: 460, xp: 210 },
+  { id: 'ch_dodge_1', title: 'Esquive Perfecto', desc: 'Ejecuta 8 Esquives Perfectos con Dash (Q).', metric: 'perfectDodges', target: 8, reward: 240, xp: 120 },
+  { id: 'ch_alpha_1', title: 'Cazadora de Alfas I', desc: 'Vence o captura 2 Jefas Alfa.', metric: 'alphasCleared', target: 2, reward: 190, xp: 90 },
+  { id: 'ch_alpha_2', title: 'Cazadora de Alfas II', desc: 'Vence o captura 8 Jefas Alfa.', metric: 'alphasCleared', target: 8, reward: 540, xp: 240 },
+  { id: 'ch_alpha_3', title: 'Cazadora de Alfas III', desc: 'Vence o captura 20 Jefas Alfa.', metric: 'alphasCleared', target: 20, reward: 1250, xp: 480 },
+  { id: 'ch_gather_1', title: 'Minería de Campo I', desc: 'Recolecta 10 nodos de recursos.', metric: 'nodesGathered', target: 10, reward: 95, xp: 45 },
+  { id: 'ch_gather_2', title: 'Minería de Campo II', desc: 'Recolecta 50 nodos de recursos.', metric: 'nodesGathered', target: 50, reward: 340, xp: 160 },
+  { id: 'ch_craft_1', title: 'Maestra de Forja I', desc: 'Fabrica 8 lotes en la Base.', metric: 'itemsCrafted', target: 8, reward: 160, xp: 80 },
+  { id: 'ch_craft_2', title: 'Maestra de Forja II', desc: 'Fabrica 25 lotes en la Base.', metric: 'itemsCrafted', target: 25, reward: 480, xp: 220 },
+  { id: 'ch_dash_1', title: 'Evasión Táctica', desc: 'Ejecuta 40 impulsos Dash (Q).', metric: 'dashes', target: 40, reward: 140, xp: 65 },
+  { id: 'ch_coins_1', title: 'Cosecha de Lumis', desc: 'Recoge 100 orbes de Lumis en el mapa.', metric: 'totalCoins', target: 100, reward: 220, xp: 100 },
+  { id: 'ch_special_1', title: 'Poder Desatado', desc: 'Usa la Nova Especial (R) 25 veces.', metric: 'specialsUsed', target: 25, reward: 220, xp: 100 },
+  { id: 'ch_own_15', title: 'Equipo en Crecimiento', desc: 'Reúne 15 ElemGirls en tu ElemDex.', metric: 'ownedCount', target: 15, reward: 320, xp: 140 },
+  { id: 'ch_own_50', title: 'Gran Gremio', desc: 'Reúne 50 ElemGirls en tu ElemDex.', metric: 'ownedCount', target: 50, reward: 980, xp: 360 },
+  { id: 'ch_own_100', title: 'ElemDex Completa', desc: 'Reúne las 100 ElemGirls.', metric: 'ownedCount', target: 100, reward: 3200, xp: 1000 },
+  { id: 'ch_chaps_10', title: 'Diez Capítulos', desc: 'Completa 10 capítulos de la campaña.', metric: 'chaptersCleared', target: 10, reward: 500, xp: 220 },
+  { id: 'ch_chaps_20', title: 'Veinte Capítulos', desc: 'Completa 20 capítulos de la campaña.', metric: 'chaptersCleared', target: 20, reward: 1200, xp: 480 },
+  { id: 'ch_chaps_30', title: 'Campeona Absoluta', desc: 'Completa los 30 capítulos épicos.', metric: 'chaptersCleared', target: 30, reward: 2800, xp: 1000 }
 ];
 
 const BOUNTY_POOL = [
-  { metric: 'totalCoins', verb: 'Recoge', unit: 'orbes de Lumis', base: 8, step: 4, rewardBase: 65 },
-  { metric: 'rareCoins', verb: 'Recoge', unit: 'orbes raros cian', base: 2, step: 1, rewardBase: 85 },
-  { metric: 'dashes', verb: 'Ejecuta', unit: 'impulsos Dash (Q)', base: 6, step: 3, rewardBase: 60 },
-  { metric: 'greets', verb: 'Saluda a', unit: 'residentes en 3D', base: 2, step: 1, rewardBase: 70 },
-  { metric: 'petsGiven', verb: 'Acaricia', unit: 'veces a tu compañera', base: 2, step: 1, rewardBase: 65 },
-  { metric: 'careActions', verb: 'Realiza', unit: 'acciones de cuidado', base: 3, step: 2, rewardBase: 70 },
-  { metric: 'combo4Hits', verb: 'Consigue', unit: 'orbes en Combo x4', base: 2, step: 1, rewardBase: 95 },
-  { metric: 'photosTaken', verb: 'Toma', unit: 'postales 3D (P)', base: 1, step: 1, rewardBase: 60 }
+  { metric: 'captures', verb: 'Captura', unit: 'ElemGirls salvajes', base: 2, step: 1, rewardBase: 90 },
+  { metric: 'defeats', verb: 'Derrota', unit: 'enemigas salvajes', base: 3, step: 2, rewardBase: 85 },
+  { metric: 'effectiveHits', verb: 'Asesta', unit: 'golpes Súper Eficaces (x1.5)', base: 4, step: 2, rewardBase: 100 },
+  { metric: 'nodesGathered', verb: 'Recolecta', unit: 'nodos de recursos', base: 4, step: 2, rewardBase: 75 },
+  { metric: 'totalCoins', verb: 'Recoge', unit: 'orbes de Lumis', base: 8, step: 4, rewardBase: 70 },
+  { metric: 'specialsUsed', verb: 'Usa', unit: 'Novas Especiales (R)', base: 3, step: 2, rewardBase: 85 },
+  { metric: 'dashes', verb: 'Ejecuta', unit: 'esquives Dash (Q)', base: 6, step: 3, rewardBase: 65 },
+  { metric: 'alphasCleared', verb: 'Vence/Captura', unit: 'Jefa Alfa', base: 1, step: 1, rewardBase: 155 },
+  { metric: 'itemsCrafted', verb: 'Fabrica', unit: 'lotes en tu Base', base: 2, step: 1, rewardBase: 90 }
 ];
 
 export function generateBountyTrio(round = 1, baselineStats = {}) {
@@ -150,16 +265,16 @@ export function generateBountyTrio(round = 1, baselineStats = {}) {
     const pick = BOUNTY_POOL[(round * 3 + i) % count];
     const tier = Math.floor((round - 1) / 2);
     const delta = pick.base + tier * pick.step;
-    const reward = Math.round((pick.rewardBase + tier * 28) / 5) * 5;
+    const reward = Math.round((pick.rewardBase + tier * 35) / 5) * 5;
     trio.push({
       id: `bounty-${round}-${i}`,
-      title: `Reto Relámpago #${round}.${i + 1}`,
+      title: `Encargo #${round}.${i + 1}`,
       desc: `${pick.verb} ${delta} ${pick.unit}.`,
       metric: pick.metric,
       startVal: baselineStats[pick.metric] || 0,
       targetDelta: delta,
       reward,
-      xp: 35 + tier * 15,
+      xp: 45 + tier * 20,
       claimed: false
     });
   }
