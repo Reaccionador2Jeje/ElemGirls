@@ -29,7 +29,6 @@ if(a==='talk'){s.friendship=cap(s.friendship+7);s.happiness=cap(s.happiness+6);x
 if(a==='rest'){s.energy=cap(s.energy+28);s.hunger=cap(s.hunger-3);xp(5)}
 say(c.lines[i]);$('#last').textContent=({feed:'Compartieron una merienda',play:'Jugaron juntas',talk:'Conversaron un rato',rest:'Se tomaron un descanso'})[a]+'.';save();render()}
 document.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>act(b.dataset.do));
-$('#reset').?.addEventListener?.('click',()=>{});
 $('#toast').textContent='';
 renderChoices();
 const elapsed=Math.min(12,Math.floor((Date.now()-s.last)/3600000));if(s.pet&&elapsed){s.hunger=cap(s.hunger-elapsed*3);s.energy=cap(s.energy-elapsed*2);s.happiness=cap(s.happiness-elapsed*2)}
