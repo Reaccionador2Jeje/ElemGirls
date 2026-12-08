@@ -10,7 +10,18 @@
     "description": "Lúmina-7 vive actualmente en la ciudad de Lumina. Es una personaje cosmos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 1
+    "chapter": 1,
+    "appearance": {
+      "hair": "#38243f",
+      "skin": "#f8d9c8",
+      "eyes": "#49315f",
+      "outfit": "#8b72c7",
+      "accessory": "✦",
+      "hairstyle": "long-wave",
+      "style": 0,
+      "eyeStyle": 0,
+      "hairAccent": "#b9d7ed"
+    }
   },
   {
     "id": "EG-002",
@@ -23,7 +34,18 @@
     "description": "Rokia vive actualmente en la ciudad de Lumina. Es una personaje cosmos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 1
+    "chapter": 1,
+    "appearance": {
+      "hair": "#7a68b8",
+      "skin": "#c98f78",
+      "eyes": "#b07c35",
+      "outfit": "#d5a34f",
+      "accessory": "★",
+      "hairstyle": "twin-tails",
+      "style": 1,
+      "eyeStyle": 1,
+      "hairAccent": "#f1e0c8"
+    }
   },
   {
     "id": "EG-003",
@@ -36,7 +58,18 @@
     "description": "Noxie vive actualmente en la ciudad de Lumina. Es una personaje cosmos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 1
+    "chapter": 1,
+    "appearance": {
+      "hair": "#4d7770",
+      "skin": "#e7b89c",
+      "eyes": "#327d69",
+      "outfit": "#7788c8",
+      "accessory": "♢",
+      "hairstyle": "bob-cut",
+      "style": 2,
+      "eyeStyle": 2,
+      "hairAccent": "#7a68b8"
+    }
   },
   {
     "id": "EG-004",
@@ -49,7 +82,18 @@
     "description": "Nebuli vive actualmente en la ciudad de Lumina. Es una personaje cosmos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 1
+    "chapter": 1,
+    "appearance": {
+      "hair": "#59364b",
+      "skin": "#edc0a8",
+      "eyes": "#8a6bba",
+      "outfit": "#dcbd82",
+      "accessory": "❀",
+      "hairstyle": "high-ponytail",
+      "style": 3,
+      "eyeStyle": 3,
+      "hairAccent": "#b8b0a2"
+    }
   },
   {
     "id": "EG-005",
@@ -62,7 +106,18 @@
     "description": "Tikia vive actualmente en la ciudad de Lumina. Es una personaje cosmos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 1
+    "chapter": 1,
+    "appearance": {
+      "hair": "#d879a9",
+      "skin": "#f3cbbd",
+      "eyes": "#3c3b48",
+      "outfit": "#62a6b6",
+      "accessory": "❀",
+      "hairstyle": "side-braid",
+      "style": 4,
+      "eyeStyle": 4,
+      "hairAccent": "#202b48"
+    }
   },
   {
     "id": "EG-006",
@@ -75,7 +130,18 @@
     "description": "Aquelia vive actualmente en la ciudad de Lumina. Es una personaje cosmos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 1
+    "chapter": 1,
+    "appearance": {
+      "hair": "#b7a06b",
+      "skin": "#f5dfc9",
+      "eyes": "#a34d70",
+      "outfit": "#bb7766",
+      "accessory": "✧",
+      "hairstyle": "short-layer",
+      "style": 5,
+      "eyeStyle": 0,
+      "hairAccent": "#38243f"
+    }
   },
   {
     "id": "EG-007",
@@ -88,7 +154,18 @@
     "description": "Hacki vive actualmente en la ciudad de Lumina. Es una personaje cosmos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 1
+    "chapter": 1,
+    "appearance": {
+      "hair": "#8a4f43",
+      "skin": "#dca98d",
+      "eyes": "#4771a8",
+      "outfit": "#4f647e",
+      "accessory": "♡",
+      "hairstyle": "curly",
+      "style": 6,
+      "eyeStyle": 1,
+      "hairAccent": "#e6a5a0"
+    }
   },
   {
     "id": "EG-008",
@@ -101,7 +178,18 @@
     "description": "Saturna vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 1
+    "chapter": 1,
+    "appearance": {
+      "hair": "#202b48",
+      "skin": "#b97968",
+      "eyes": "#986044",
+      "outfit": "#e58eae",
+      "accessory": "♧",
+      "hairstyle": "long-straight",
+      "style": 7,
+      "eyeStyle": 2,
+      "hairAccent": "#8a4f43"
+    }
   },
   {
     "id": "EG-009",
@@ -114,7 +202,18 @@
     "description": "Zyntra vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 1
+    "chapter": 1,
+    "appearance": {
+      "hair": "#59647e",
+      "skin": "#edc0a8",
+      "eyes": "#5c7d45",
+      "outfit": "#78a77e",
+      "accessory": "❋",
+      "hairstyle": "double-bun",
+      "style": 8,
+      "eyeStyle": 3,
+      "hairAccent": "#a85c72"
+    }
   },
   {
     "id": "EG-010",
@@ -127,7 +226,18 @@
     "description": "Astrella vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 1
+    "chapter": 1,
+    "appearance": {
+      "hair": "#e8c46c",
+      "skin": "#f3cbbd",
+      "eyes": "#386b78",
+      "outfit": "#c0a0dc",
+      "accessory": "☾",
+      "hairstyle": "asym-bob",
+      "style": 9,
+      "eyeStyle": 4,
+      "hairAccent": "#e8c46c"
+    }
   },
   {
     "id": "EG-011",
@@ -140,7 +250,18 @@
     "description": "Vortika vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 2
+    "chapter": 2,
+    "appearance": {
+      "hair": "#e6a5a0",
+      "skin": "#f5dfc9",
+      "eyes": "#386b78",
+      "outfit": "#e58eae",
+      "accessory": "❀",
+      "hairstyle": "drill-curls",
+      "style": 0,
+      "eyeStyle": 0,
+      "hairAccent": "#b7a06b"
+    }
   },
   {
     "id": "EG-012",
@@ -153,7 +274,18 @@
     "description": "Florielle vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 2
+    "chapter": 2,
+    "appearance": {
+      "hair": "#b8b0a2",
+      "skin": "#dca98d",
+      "eyes": "#49315f",
+      "outfit": "#78a77e",
+      "accessory": "❀",
+      "hairstyle": "low-tails",
+      "style": 1,
+      "eyeStyle": 1,
+      "hairAccent": "#6d9caa"
+    }
   },
   {
     "id": "EG-013",
@@ -166,7 +298,18 @@
     "description": "Mycella vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 2
+    "chapter": 2,
+    "appearance": {
+      "hair": "#b9d7ed",
+      "skin": "#b97968",
+      "eyes": "#b07c35",
+      "outfit": "#c0a0dc",
+      "accessory": "✧",
+      "hairstyle": "hime-cut",
+      "style": 2,
+      "eyeStyle": 2,
+      "hairAccent": "#59647e"
+    }
   },
   {
     "id": "EG-014",
@@ -179,7 +322,18 @@
     "description": "Papillia vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 2
+    "chapter": 2,
+    "appearance": {
+      "hair": "#d6d1e7",
+      "skin": "#f8d9c8",
+      "eyes": "#327d69",
+      "outfit": "#8b72c7",
+      "accessory": "♡",
+      "hairstyle": "pixie",
+      "style": 3,
+      "eyeStyle": 3,
+      "hairAccent": "#d879a9"
+    }
   },
   {
     "id": "EG-015",
@@ -192,7 +346,18 @@
     "description": "Coralia vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 2
+    "chapter": 2,
+    "appearance": {
+      "hair": "#c65b38",
+      "skin": "#c98f78",
+      "eyes": "#8a6bba",
+      "outfit": "#d5a34f",
+      "accessory": "♧",
+      "hairstyle": "braided-crown",
+      "style": 4,
+      "eyeStyle": 4,
+      "hairAccent": "#c65b38"
+    }
   },
   {
     "id": "EG-016",
@@ -205,7 +370,18 @@
     "description": "Voltia vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 2
+    "chapter": 2,
+    "appearance": {
+      "hair": "#6d9caa",
+      "skin": "#e7b89c",
+      "eyes": "#3c3b48",
+      "outfit": "#7788c8",
+      "accessory": "❋",
+      "hairstyle": "side-ponytail",
+      "style": 5,
+      "eyeStyle": 0,
+      "hairAccent": "#a7c66b"
+    }
   },
   {
     "id": "EG-017",
@@ -218,7 +394,18 @@
     "description": "Glacielle vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 2
+    "chapter": 2,
+    "appearance": {
+      "hair": "#4d7770",
+      "skin": "#dca98d",
+      "eyes": "#a34d70",
+      "outfit": "#dcbd82",
+      "accessory": "☾",
+      "hairstyle": "fluffy",
+      "style": 6,
+      "eyeStyle": 1,
+      "hairAccent": "#59364b"
+    }
   },
   {
     "id": "EG-018",
@@ -231,7 +418,18 @@
     "description": "Magmara vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 2
+    "chapter": 2,
+    "appearance": {
+      "hair": "#59364b",
+      "skin": "#b97968",
+      "eyes": "#4771a8",
+      "outfit": "#62a6b6",
+      "accessory": "✦",
+      "hairstyle": "wavy-bob",
+      "style": 7,
+      "eyeStyle": 2,
+      "hairAccent": "#d6d1e7"
+    }
   },
   {
     "id": "EG-019",
@@ -244,7 +442,18 @@
     "description": "Zephira vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 2
+    "chapter": 2,
+    "appearance": {
+      "hair": "#d879a9",
+      "skin": "#f8d9c8",
+      "eyes": "#986044",
+      "outfit": "#bb7766",
+      "accessory": "★",
+      "hairstyle": "twin-braids",
+      "style": 8,
+      "eyeStyle": 3,
+      "hairAccent": "#d18b42"
+    }
   },
   {
     "id": "EG-020",
@@ -257,7 +466,18 @@
     "description": "Glitchia vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 2
+    "chapter": 2,
+    "appearance": {
+      "hair": "#b7a06b",
+      "skin": "#c98f78",
+      "eyes": "#5c7d45",
+      "outfit": "#4f647e",
+      "accessory": "♢",
+      "hairstyle": "long-ponytail",
+      "style": 9,
+      "eyeStyle": 4,
+      "hairAccent": "#4d7770"
+    }
   },
   {
     "id": "EG-021",
@@ -270,7 +490,18 @@
     "description": "Holoa vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 3
+    "chapter": 3,
+    "appearance": {
+      "hair": "#8a4f43",
+      "skin": "#e7b89c",
+      "eyes": "#5c7d45",
+      "outfit": "#62a6b6",
+      "accessory": "♡",
+      "hairstyle": "long-wave",
+      "style": 0,
+      "eyeStyle": 0,
+      "hairAccent": "#b9d7ed"
+    }
   },
   {
     "id": "EG-022",
@@ -283,7 +514,18 @@
     "description": "Mechara vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 3
+    "chapter": 3,
+    "appearance": {
+      "hair": "#202b48",
+      "skin": "#edc0a8",
+      "eyes": "#386b78",
+      "outfit": "#bb7766",
+      "accessory": "♧",
+      "hairstyle": "twin-tails",
+      "style": 1,
+      "eyeStyle": 1,
+      "hairAccent": "#f1e0c8"
+    }
   },
   {
     "id": "EG-023",
@@ -296,7 +538,18 @@
     "description": "Pixella vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 3
+    "chapter": 3,
+    "appearance": {
+      "hair": "#f1e0c8",
+      "skin": "#f3cbbd",
+      "eyes": "#49315f",
+      "outfit": "#4f647e",
+      "accessory": "❋",
+      "hairstyle": "bob-cut",
+      "style": 2,
+      "eyeStyle": 2,
+      "hairAccent": "#7a68b8"
+    }
   },
   {
     "id": "EG-024",
@@ -309,7 +562,18 @@
     "description": "Somnia vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 3
+    "chapter": 3,
+    "appearance": {
+      "hair": "#d18b42",
+      "skin": "#f5dfc9",
+      "eyes": "#b07c35",
+      "outfit": "#e58eae",
+      "accessory": "☾",
+      "hairstyle": "high-ponytail",
+      "style": 3,
+      "eyeStyle": 3,
+      "hairAccent": "#b8b0a2"
+    }
   },
   {
     "id": "EG-025",
@@ -322,7 +586,18 @@
     "description": "Mirrora vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 3
+    "chapter": 3,
+    "appearance": {
+      "hair": "#e6a5a0",
+      "skin": "#c98f78",
+      "eyes": "#327d69",
+      "outfit": "#78a77e",
+      "accessory": "✦",
+      "hairstyle": "side-braid",
+      "style": 4,
+      "eyeStyle": 4,
+      "hairAccent": "#202b48"
+    }
   },
   {
     "id": "EG-026",
@@ -335,7 +610,18 @@
     "description": "Chronia vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 3
+    "chapter": 3,
+    "appearance": {
+      "hair": "#b8b0a2",
+      "skin": "#e7b89c",
+      "eyes": "#8a6bba",
+      "outfit": "#c0a0dc",
+      "accessory": "★",
+      "hairstyle": "short-layer",
+      "style": 5,
+      "eyeStyle": 0,
+      "hairAccent": "#38243f"
+    }
   },
   {
     "id": "EG-027",
@@ -348,7 +634,18 @@
     "description": "Abyssia vive actualmente en la ciudad de Lumina. Es una personaje elementos y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 3
+    "chapter": 3,
+    "appearance": {
+      "hair": "#b9d7ed",
+      "skin": "#edc0a8",
+      "eyes": "#3c3b48",
+      "outfit": "#8b72c7",
+      "accessory": "♢",
+      "hairstyle": "curly",
+      "style": 6,
+      "eyeStyle": 1,
+      "hairAccent": "#e6a5a0"
+    }
   },
   {
     "id": "EG-028",
@@ -361,7 +658,18 @@
     "description": "Gelatia vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 3
+    "chapter": 3,
+    "appearance": {
+      "hair": "#d6d1e7",
+      "skin": "#f3cbbd",
+      "eyes": "#a34d70",
+      "outfit": "#d5a34f",
+      "accessory": "❀",
+      "hairstyle": "long-straight",
+      "style": 7,
+      "eyeStyle": 2,
+      "hairAccent": "#8a4f43"
+    }
   },
   {
     "id": "EG-029",
@@ -374,7 +682,18 @@
     "description": "Porcellia vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 3
+    "chapter": 3,
+    "appearance": {
+      "hair": "#c65b38",
+      "skin": "#f5dfc9",
+      "eyes": "#4771a8",
+      "outfit": "#7788c8",
+      "accessory": "❀",
+      "hairstyle": "double-bun",
+      "style": 8,
+      "eyeStyle": 3,
+      "hairAccent": "#a85c72"
+    }
   },
   {
     "id": "EG-030",
@@ -387,7 +706,18 @@
     "description": "Origamia vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 3
+    "chapter": 3,
+    "appearance": {
+      "hair": "#6d9caa",
+      "skin": "#dca98d",
+      "eyes": "#986044",
+      "outfit": "#dcbd82",
+      "accessory": "✧",
+      "hairstyle": "asym-bob",
+      "style": 9,
+      "eyeStyle": 4,
+      "hairAccent": "#e8c46c"
+    }
   },
   {
     "id": "EG-031",
@@ -400,7 +730,18 @@
     "description": "Inkara vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 4
+    "chapter": 4,
+    "appearance": {
+      "hair": "#a85c72",
+      "skin": "#b97968",
+      "eyes": "#986044",
+      "outfit": "#d5a34f",
+      "accessory": "☾",
+      "hairstyle": "drill-curls",
+      "style": 0,
+      "eyeStyle": 0,
+      "hairAccent": "#b7a06b"
+    }
   },
   {
     "id": "EG-032",
@@ -413,7 +754,18 @@
     "description": "Nubelia vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 4
+    "chapter": 4,
+    "appearance": {
+      "hair": "#38243f",
+      "skin": "#f8d9c8",
+      "eyes": "#5c7d45",
+      "outfit": "#7788c8",
+      "accessory": "✦",
+      "hairstyle": "low-tails",
+      "style": 1,
+      "eyeStyle": 1,
+      "hairAccent": "#6d9caa"
+    }
   },
   {
     "id": "EG-033",
@@ -426,7 +778,18 @@
     "description": "Arenya vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 4
+    "chapter": 4,
+    "appearance": {
+      "hair": "#d879a9",
+      "skin": "#f3cbbd",
+      "eyes": "#386b78",
+      "outfit": "#dcbd82",
+      "accessory": "★",
+      "hairstyle": "hime-cut",
+      "style": 2,
+      "eyeStyle": 2,
+      "hairAccent": "#59647e"
+    }
   },
   {
     "id": "EG-034",
@@ -439,7 +802,18 @@
     "description": "Fumaria vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 4
+    "chapter": 4,
+    "appearance": {
+      "hair": "#b7a06b",
+      "skin": "#f5dfc9",
+      "eyes": "#49315f",
+      "outfit": "#62a6b6",
+      "accessory": "♢",
+      "hairstyle": "pixie",
+      "style": 3,
+      "eyeStyle": 3,
+      "hairAccent": "#d879a9"
+    }
   },
   {
     "id": "EG-035",
@@ -452,7 +826,18 @@
     "description": "Auroria vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 4
+    "chapter": 4,
+    "appearance": {
+      "hair": "#8a4f43",
+      "skin": "#dca98d",
+      "eyes": "#b07c35",
+      "outfit": "#bb7766",
+      "accessory": "❀",
+      "hairstyle": "braided-crown",
+      "style": 4,
+      "eyeStyle": 4,
+      "hairAccent": "#c65b38"
+    }
   },
   {
     "id": "EG-036",
@@ -465,7 +850,18 @@
     "description": "Melodia vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 4
+    "chapter": 4,
+    "appearance": {
+      "hair": "#202b48",
+      "skin": "#b97968",
+      "eyes": "#327d69",
+      "outfit": "#4f647e",
+      "accessory": "❀",
+      "hairstyle": "side-ponytail",
+      "style": 5,
+      "eyeStyle": 0,
+      "hairAccent": "#a7c66b"
+    }
   },
   {
     "id": "EG-037",
@@ -478,7 +874,18 @@
     "description": "Numeria vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 4
+    "chapter": 4,
+    "appearance": {
+      "hair": "#f1e0c8",
+      "skin": "#f8d9c8",
+      "eyes": "#8a6bba",
+      "outfit": "#e58eae",
+      "accessory": "✧",
+      "hairstyle": "fluffy",
+      "style": 6,
+      "eyeStyle": 1,
+      "hairAccent": "#59364b"
+    }
   },
   {
     "id": "EG-038",
@@ -491,7 +898,18 @@
     "description": "Pictoria vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 4
+    "chapter": 4,
+    "appearance": {
+      "hair": "#d18b42",
+      "skin": "#c98f78",
+      "eyes": "#3c3b48",
+      "outfit": "#78a77e",
+      "accessory": "♡",
+      "hairstyle": "wavy-bob",
+      "style": 7,
+      "eyeStyle": 2,
+      "hairAccent": "#d6d1e7"
+    }
   },
   {
     "id": "EG-039",
@@ -504,7 +922,18 @@
     "description": "Bibliella vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 4
+    "chapter": 4,
+    "appearance": {
+      "hair": "#a7c66b",
+      "skin": "#e7b89c",
+      "eyes": "#a34d70",
+      "outfit": "#c0a0dc",
+      "accessory": "♧",
+      "hairstyle": "twin-braids",
+      "style": 8,
+      "eyeStyle": 3,
+      "hairAccent": "#d18b42"
+    }
   },
   {
     "id": "EG-040",
@@ -517,7 +946,18 @@
     "description": "Plushia vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 4
+    "chapter": 4,
+    "appearance": {
+      "hair": "#59647e",
+      "skin": "#edc0a8",
+      "eyes": "#4771a8",
+      "outfit": "#8b72c7",
+      "accessory": "❋",
+      "hairstyle": "long-ponytail",
+      "style": 9,
+      "eyeStyle": 4,
+      "hairAccent": "#4d7770"
+    }
   },
   {
     "id": "EG-041",
@@ -530,7 +970,18 @@
     "description": "Carousella vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 5
+    "chapter": 5,
+    "appearance": {
+      "hair": "#b9d7ed",
+      "skin": "#b97968",
+      "eyes": "#4771a8",
+      "outfit": "#78a77e",
+      "accessory": "♢",
+      "hairstyle": "long-wave",
+      "style": 0,
+      "eyeStyle": 0,
+      "hairAccent": "#b9d7ed"
+    }
   },
   {
     "id": "EG-042",
@@ -543,7 +994,18 @@
     "description": "Candelia vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 5
+    "chapter": 5,
+    "appearance": {
+      "hair": "#d6d1e7",
+      "skin": "#f8d9c8",
+      "eyes": "#986044",
+      "outfit": "#c0a0dc",
+      "accessory": "❀",
+      "hairstyle": "twin-tails",
+      "style": 1,
+      "eyeStyle": 1,
+      "hairAccent": "#f1e0c8"
+    }
   },
   {
     "id": "EG-043",
@@ -556,7 +1018,18 @@
     "description": "Horolia vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 5
+    "chapter": 5,
+    "appearance": {
+      "hair": "#c65b38",
+      "skin": "#c98f78",
+      "eyes": "#5c7d45",
+      "outfit": "#8b72c7",
+      "accessory": "❀",
+      "hairstyle": "bob-cut",
+      "style": 2,
+      "eyeStyle": 2,
+      "hairAccent": "#7a68b8"
+    }
   },
   {
     "id": "EG-044",
@@ -569,7 +1042,18 @@
     "description": "Cellia vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 5
+    "chapter": 5,
+    "appearance": {
+      "hair": "#6d9caa",
+      "skin": "#e7b89c",
+      "eyes": "#386b78",
+      "outfit": "#d5a34f",
+      "accessory": "✧",
+      "hairstyle": "high-ponytail",
+      "style": 3,
+      "eyeStyle": 3,
+      "hairAccent": "#b8b0a2"
+    }
   },
   {
     "id": "EG-045",
@@ -582,7 +1066,18 @@
     "description": "Geodara vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 5
+    "chapter": 5,
+    "appearance": {
+      "hair": "#a85c72",
+      "skin": "#edc0a8",
+      "eyes": "#49315f",
+      "outfit": "#7788c8",
+      "accessory": "♡",
+      "hairstyle": "side-braid",
+      "style": 4,
+      "eyeStyle": 4,
+      "hairAccent": "#202b48"
+    }
   },
   {
     "id": "EG-046",
@@ -595,7 +1090,18 @@
     "description": "Portalia vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 5
+    "chapter": 5,
+    "appearance": {
+      "hair": "#38243f",
+      "skin": "#f3cbbd",
+      "eyes": "#b07c35",
+      "outfit": "#dcbd82",
+      "accessory": "♧",
+      "hairstyle": "short-layer",
+      "style": 5,
+      "eyeStyle": 0,
+      "hairAccent": "#38243f"
+    }
   },
   {
     "id": "EG-047",
@@ -608,7 +1114,18 @@
     "description": "Fossilia vive actualmente en la ciudad de Lumina. Es una personaje materia y conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 5
+    "chapter": 5,
+    "appearance": {
+      "hair": "#7a68b8",
+      "skin": "#f5dfc9",
+      "eyes": "#327d69",
+      "outfit": "#62a6b6",
+      "accessory": "❋",
+      "hairstyle": "curly",
+      "style": 6,
+      "eyeStyle": 1,
+      "hairAccent": "#e6a5a0"
+    }
   },
   {
     "id": "EG-048",
@@ -621,7 +1138,18 @@
     "description": "Solaria vive actualmente en la ciudad de Lumina. Es una personaje naturaleza y clima con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 5
+    "chapter": 5,
+    "appearance": {
+      "hair": "#4d7770",
+      "skin": "#dca98d",
+      "eyes": "#8a6bba",
+      "outfit": "#bb7766",
+      "accessory": "☾",
+      "hairstyle": "long-straight",
+      "style": 7,
+      "eyeStyle": 2,
+      "hairAccent": "#8a4f43"
+    }
   },
   {
     "id": "EG-049",
@@ -634,7 +1162,18 @@
     "description": "Lunelle vive actualmente en la ciudad de Lumina. Es una personaje naturaleza y clima con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 5
+    "chapter": 5,
+    "appearance": {
+      "hair": "#8a4f43",
+      "skin": "#e7b89c",
+      "eyes": "#3c3b48",
+      "outfit": "#4f647e",
+      "accessory": "✦",
+      "hairstyle": "double-bun",
+      "style": 8,
+      "eyeStyle": 3,
+      "hairAccent": "#a85c72"
+    }
   },
   {
     "id": "EG-050",
@@ -647,7 +1186,18 @@
     "description": "Tempestra vive actualmente en la ciudad de Lumina. Es una personaje naturaleza y clima con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 5
+    "chapter": 5,
+    "appearance": {
+      "hair": "#202b48",
+      "skin": "#edc0a8",
+      "eyes": "#a34d70",
+      "outfit": "#e58eae",
+      "accessory": "★",
+      "hairstyle": "asym-bob",
+      "style": 9,
+      "eyeStyle": 4,
+      "hairAccent": "#e8c46c"
+    }
   },
   {
     "id": "EG-051",
@@ -660,7 +1210,18 @@
     "description": "Fulmira vive actualmente en la ciudad de Lumina. Es una personaje naturaleza y clima con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 6
+    "chapter": 6,
+    "appearance": {
+      "hair": "#f1e0c8",
+      "skin": "#f3cbbd",
+      "eyes": "#a34d70",
+      "outfit": "#bb7766",
+      "accessory": "✧",
+      "hairstyle": "drill-curls",
+      "style": 0,
+      "eyeStyle": 0,
+      "hairAccent": "#b7a06b"
+    }
   },
   {
     "id": "EG-052",
@@ -673,7 +1234,18 @@
     "description": "Brisella vive actualmente en la ciudad de Lumina. Es una personaje naturaleza y clima con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 6
+    "chapter": 6,
+    "appearance": {
+      "hair": "#d18b42",
+      "skin": "#f5dfc9",
+      "eyes": "#4771a8",
+      "outfit": "#4f647e",
+      "accessory": "♡",
+      "hairstyle": "low-tails",
+      "style": 1,
+      "eyeStyle": 1,
+      "hairAccent": "#6d9caa"
+    }
   },
   {
     "id": "EG-053",
@@ -686,7 +1258,18 @@
     "description": "Marelia vive actualmente en la ciudad de Lumina. Es una personaje naturaleza y clima con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 6
+    "chapter": 6,
+    "appearance": {
+      "hair": "#a7c66b",
+      "skin": "#dca98d",
+      "eyes": "#986044",
+      "outfit": "#e58eae",
+      "accessory": "♧",
+      "hairstyle": "hime-cut",
+      "style": 2,
+      "eyeStyle": 2,
+      "hairAccent": "#59647e"
+    }
   },
   {
     "id": "EG-054",
@@ -699,7 +1282,18 @@
     "description": "Cristalia vive actualmente en la ciudad de Lumina. Es una personaje naturaleza y clima con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 6
+    "chapter": 6,
+    "appearance": {
+      "hair": "#59647e",
+      "skin": "#b97968",
+      "eyes": "#5c7d45",
+      "outfit": "#78a77e",
+      "accessory": "❋",
+      "hairstyle": "pixie",
+      "style": 3,
+      "eyeStyle": 3,
+      "hairAccent": "#d879a9"
+    }
   },
   {
     "id": "EG-055",
@@ -712,7 +1306,18 @@
     "description": "Terralia vive actualmente en la ciudad de Lumina. Es una personaje naturaleza y clima con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 6
+    "chapter": 6,
+    "appearance": {
+      "hair": "#e8c46c",
+      "skin": "#f8d9c8",
+      "eyes": "#386b78",
+      "outfit": "#c0a0dc",
+      "accessory": "☾",
+      "hairstyle": "braided-crown",
+      "style": 4,
+      "eyeStyle": 4,
+      "hairAccent": "#c65b38"
+    }
   },
   {
     "id": "EG-056",
@@ -725,7 +1330,18 @@
     "description": "Flamara vive actualmente en la ciudad de Lumina. Es una personaje naturaleza y clima con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 6
+    "chapter": 6,
+    "appearance": {
+      "hair": "#e6a5a0",
+      "skin": "#c98f78",
+      "eyes": "#49315f",
+      "outfit": "#8b72c7",
+      "accessory": "✦",
+      "hairstyle": "side-ponytail",
+      "style": 5,
+      "eyeStyle": 0,
+      "hairAccent": "#a7c66b"
+    }
   },
   {
     "id": "EG-057",
@@ -738,7 +1354,18 @@
     "description": "Prismia vive actualmente en la ciudad de Lumina. Es una personaje naturaleza y clima con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 6
+    "chapter": 6,
+    "appearance": {
+      "hair": "#c65b38",
+      "skin": "#f5dfc9",
+      "eyes": "#b07c35",
+      "outfit": "#d5a34f",
+      "accessory": "★",
+      "hairstyle": "fluffy",
+      "style": 6,
+      "eyeStyle": 1,
+      "hairAccent": "#59364b"
+    }
   },
   {
     "id": "EG-058",
@@ -751,7 +1378,18 @@
     "description": "Drakina vive actualmente en la ciudad de Lumina. Es una personaje criaturas con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 6
+    "chapter": 6,
+    "appearance": {
+      "hair": "#6d9caa",
+      "skin": "#dca98d",
+      "eyes": "#327d69",
+      "outfit": "#7788c8",
+      "accessory": "♢",
+      "hairstyle": "wavy-bob",
+      "style": 7,
+      "eyeStyle": 2,
+      "hairAccent": "#d6d1e7"
+    }
   },
   {
     "id": "EG-059",
@@ -764,7 +1402,18 @@
     "description": "Kitsuna vive actualmente en la ciudad de Lumina. Es una personaje criaturas con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 6
+    "chapter": 6,
+    "appearance": {
+      "hair": "#a85c72",
+      "skin": "#b97968",
+      "eyes": "#8a6bba",
+      "outfit": "#dcbd82",
+      "accessory": "❀",
+      "hairstyle": "twin-braids",
+      "style": 8,
+      "eyeStyle": 3,
+      "hairAccent": "#d18b42"
+    }
   },
   {
     "id": "EG-060",
@@ -777,7 +1426,18 @@
     "description": "Sirenia vive actualmente en la ciudad de Lumina. Es una personaje criaturas con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 6
+    "chapter": 6,
+    "appearance": {
+      "hair": "#38243f",
+      "skin": "#f8d9c8",
+      "eyes": "#3c3b48",
+      "outfit": "#62a6b6",
+      "accessory": "❀",
+      "hairstyle": "long-ponytail",
+      "style": 9,
+      "eyeStyle": 4,
+      "hairAccent": "#4d7770"
+    }
   },
   {
     "id": "EG-061",
@@ -790,7 +1450,18 @@
     "description": "Harpia vive actualmente en la ciudad de Lumina. Es una personaje criaturas con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 7
+    "chapter": 7,
+    "appearance": {
+      "hair": "#7a68b8",
+      "skin": "#c98f78",
+      "eyes": "#3c3b48",
+      "outfit": "#7788c8",
+      "accessory": "❋",
+      "hairstyle": "long-wave",
+      "style": 0,
+      "eyeStyle": 0,
+      "hairAccent": "#b9d7ed"
+    }
   },
   {
     "id": "EG-062",
@@ -803,7 +1474,18 @@
     "description": "Fenixia vive actualmente en la ciudad de Lumina. Es una personaje criaturas con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 7
+    "chapter": 7,
+    "appearance": {
+      "hair": "#4d7770",
+      "skin": "#e7b89c",
+      "eyes": "#a34d70",
+      "outfit": "#dcbd82",
+      "accessory": "☾",
+      "hairstyle": "twin-tails",
+      "style": 1,
+      "eyeStyle": 1,
+      "hairAccent": "#f1e0c8"
+    }
   },
   {
     "id": "EG-063",
@@ -816,7 +1498,18 @@
     "description": "Faunelle vive actualmente en la ciudad de Lumina. Es una personaje criaturas con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 7
+    "chapter": 7,
+    "appearance": {
+      "hair": "#59364b",
+      "skin": "#edc0a8",
+      "eyes": "#4771a8",
+      "outfit": "#62a6b6",
+      "accessory": "✦",
+      "hairstyle": "bob-cut",
+      "style": 2,
+      "eyeStyle": 2,
+      "hairAccent": "#7a68b8"
+    }
   },
   {
     "id": "EG-064",
@@ -829,7 +1522,18 @@
     "description": "Slimeria vive actualmente en la ciudad de Lumina. Es una personaje criaturas con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 7
+    "chapter": 7,
+    "appearance": {
+      "hair": "#d879a9",
+      "skin": "#f3cbbd",
+      "eyes": "#986044",
+      "outfit": "#bb7766",
+      "accessory": "★",
+      "hairstyle": "high-ponytail",
+      "style": 3,
+      "eyeStyle": 3,
+      "hairAccent": "#b8b0a2"
+    }
   },
   {
     "id": "EG-065",
@@ -842,7 +1546,18 @@
     "description": "Manticora vive actualmente en la ciudad de Lumina. Es una personaje criaturas con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 7
+    "chapter": 7,
+    "appearance": {
+      "hair": "#f1e0c8",
+      "skin": "#f8d9c8",
+      "eyes": "#5c7d45",
+      "outfit": "#4f647e",
+      "accessory": "♢",
+      "hairstyle": "side-braid",
+      "style": 4,
+      "eyeStyle": 4,
+      "hairAccent": "#202b48"
+    }
   },
   {
     "id": "EG-066",
@@ -855,7 +1570,18 @@
     "description": "Aracnia vive actualmente en la ciudad de Lumina. Es una personaje criaturas con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 7
+    "chapter": 7,
+    "appearance": {
+      "hair": "#d18b42",
+      "skin": "#c98f78",
+      "eyes": "#386b78",
+      "outfit": "#e58eae",
+      "accessory": "❀",
+      "hairstyle": "short-layer",
+      "style": 5,
+      "eyeStyle": 0,
+      "hairAccent": "#38243f"
+    }
   },
   {
     "id": "EG-067",
@@ -868,7 +1594,18 @@
     "description": "Pegasia vive actualmente en la ciudad de Lumina. Es una personaje criaturas con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 7
+    "chapter": 7,
+    "appearance": {
+      "hair": "#a7c66b",
+      "skin": "#e7b89c",
+      "eyes": "#49315f",
+      "outfit": "#78a77e",
+      "accessory": "❀",
+      "hairstyle": "curly",
+      "style": 6,
+      "eyeStyle": 1,
+      "hairAccent": "#e6a5a0"
+    }
   },
   {
     "id": "EG-068",
@@ -881,7 +1618,18 @@
     "description": "Nanella vive actualmente en la ciudad de Lumina. Es una personaje tecnología con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 7
+    "chapter": 7,
+    "appearance": {
+      "hair": "#59647e",
+      "skin": "#edc0a8",
+      "eyes": "#b07c35",
+      "outfit": "#c0a0dc",
+      "accessory": "✧",
+      "hairstyle": "long-straight",
+      "style": 7,
+      "eyeStyle": 2,
+      "hairAccent": "#8a4f43"
+    }
   },
   {
     "id": "EG-069",
@@ -894,7 +1642,18 @@
     "description": "Cyberia vive actualmente en la ciudad de Lumina. Es una personaje tecnología con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 7
+    "chapter": 7,
+    "appearance": {
+      "hair": "#e8c46c",
+      "skin": "#f3cbbd",
+      "eyes": "#327d69",
+      "outfit": "#8b72c7",
+      "accessory": "♡",
+      "hairstyle": "double-bun",
+      "style": 8,
+      "eyeStyle": 3,
+      "hairAccent": "#a85c72"
+    }
   },
   {
     "id": "EG-070",
@@ -907,7 +1666,18 @@
     "description": "Robella vive actualmente en la ciudad de Lumina. Es una personaje tecnología con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 7
+    "chapter": 7,
+    "appearance": {
+      "hair": "#e6a5a0",
+      "skin": "#f5dfc9",
+      "eyes": "#8a6bba",
+      "outfit": "#d5a34f",
+      "accessory": "♧",
+      "hairstyle": "asym-bob",
+      "style": 9,
+      "eyeStyle": 4,
+      "hairAccent": "#e8c46c"
+    }
   },
   {
     "id": "EG-071",
@@ -920,7 +1690,18 @@
     "description": "Hologenia vive actualmente en la ciudad de Lumina. Es una personaje tecnología con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 8
+    "chapter": 8,
+    "appearance": {
+      "hair": "#b8b0a2",
+      "skin": "#dca98d",
+      "eyes": "#8a6bba",
+      "outfit": "#c0a0dc",
+      "accessory": "★",
+      "hairstyle": "drill-curls",
+      "style": 0,
+      "eyeStyle": 0,
+      "hairAccent": "#b7a06b"
+    }
   },
   {
     "id": "EG-072",
@@ -933,7 +1714,18 @@
     "description": "Quantumia vive actualmente en la ciudad de Lumina. Es una personaje tecnología con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 8
+    "chapter": 8,
+    "appearance": {
+      "hair": "#b9d7ed",
+      "skin": "#b97968",
+      "eyes": "#3c3b48",
+      "outfit": "#8b72c7",
+      "accessory": "♢",
+      "hairstyle": "low-tails",
+      "style": 1,
+      "eyeStyle": 1,
+      "hairAccent": "#6d9caa"
+    }
   },
   {
     "id": "EG-073",
@@ -946,7 +1738,18 @@
     "description": "Bitaria vive actualmente en la ciudad de Lumina. Es una personaje tecnología con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 8
+    "chapter": 8,
+    "appearance": {
+      "hair": "#a85c72",
+      "skin": "#edc0a8",
+      "eyes": "#a34d70",
+      "outfit": "#d5a34f",
+      "accessory": "❀",
+      "hairstyle": "hime-cut",
+      "style": 2,
+      "eyeStyle": 2,
+      "hairAccent": "#59647e"
+    }
   },
   {
     "id": "EG-074",
@@ -959,7 +1762,18 @@
     "description": "Circuitia vive actualmente en la ciudad de Lumina. Es una personaje tecnología con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 8
+    "chapter": 8,
+    "appearance": {
+      "hair": "#38243f",
+      "skin": "#f3cbbd",
+      "eyes": "#4771a8",
+      "outfit": "#7788c8",
+      "accessory": "❀",
+      "hairstyle": "pixie",
+      "style": 3,
+      "eyeStyle": 3,
+      "hairAccent": "#d879a9"
+    }
   },
   {
     "id": "EG-075",
@@ -972,7 +1786,18 @@
     "description": "Sonaria vive actualmente en la ciudad de Lumina. Es una personaje tecnología con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 8
+    "chapter": 8,
+    "appearance": {
+      "hair": "#7a68b8",
+      "skin": "#f5dfc9",
+      "eyes": "#986044",
+      "outfit": "#dcbd82",
+      "accessory": "✧",
+      "hairstyle": "braided-crown",
+      "style": 4,
+      "eyeStyle": 4,
+      "hairAccent": "#c65b38"
+    }
   },
   {
     "id": "EG-076",
@@ -985,7 +1810,18 @@
     "description": "Datella vive actualmente en la ciudad de Lumina. Es una personaje tecnología con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 8
+    "chapter": 8,
+    "appearance": {
+      "hair": "#4d7770",
+      "skin": "#dca98d",
+      "eyes": "#5c7d45",
+      "outfit": "#62a6b6",
+      "accessory": "♡",
+      "hairstyle": "side-ponytail",
+      "style": 5,
+      "eyeStyle": 0,
+      "hairAccent": "#a7c66b"
+    }
   },
   {
     "id": "EG-077",
@@ -998,7 +1834,18 @@
     "description": "Cosmiax vive actualmente en la ciudad de Lumina. Es una personaje tecnología con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 8
+    "chapter": 8,
+    "appearance": {
+      "hair": "#59364b",
+      "skin": "#b97968",
+      "eyes": "#386b78",
+      "outfit": "#bb7766",
+      "accessory": "♧",
+      "hairstyle": "fluffy",
+      "style": 6,
+      "eyeStyle": 1,
+      "hairAccent": "#59364b"
+    }
   },
   {
     "id": "EG-078",
@@ -1011,7 +1858,18 @@
     "description": "Runella vive actualmente en la ciudad de Lumina. Es una personaje magia con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 8
+    "chapter": 8,
+    "appearance": {
+      "hair": "#d879a9",
+      "skin": "#f8d9c8",
+      "eyes": "#49315f",
+      "outfit": "#4f647e",
+      "accessory": "❋",
+      "hairstyle": "wavy-bob",
+      "style": 7,
+      "eyeStyle": 2,
+      "hairAccent": "#d6d1e7"
+    }
   },
   {
     "id": "EG-079",
@@ -1024,7 +1882,18 @@
     "description": "Alquimia vive actualmente en la ciudad de Lumina. Es una personaje magia con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 8
+    "chapter": 8,
+    "appearance": {
+      "hair": "#b7a06b",
+      "skin": "#c98f78",
+      "eyes": "#b07c35",
+      "outfit": "#e58eae",
+      "accessory": "☾",
+      "hairstyle": "twin-braids",
+      "style": 8,
+      "eyeStyle": 3,
+      "hairAccent": "#d18b42"
+    }
   },
   {
     "id": "EG-080",
@@ -1037,7 +1906,18 @@
     "description": "Hechizia vive actualmente en la ciudad de Lumina. Es una personaje magia con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 8
+    "chapter": 8,
+    "appearance": {
+      "hair": "#8a4f43",
+      "skin": "#e7b89c",
+      "eyes": "#327d69",
+      "outfit": "#78a77e",
+      "accessory": "✦",
+      "hairstyle": "long-ponytail",
+      "style": 9,
+      "eyeStyle": 4,
+      "hairAccent": "#4d7770"
+    }
   },
   {
     "id": "EG-081",
@@ -1050,7 +1930,18 @@
     "description": "Dragoria vive actualmente en la ciudad de Lumina. Es una personaje magia con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 9
+    "chapter": 9,
+    "appearance": {
+      "hair": "#a7c66b",
+      "skin": "#dca98d",
+      "eyes": "#327d69",
+      "outfit": "#4f647e",
+      "accessory": "❀",
+      "hairstyle": "long-wave",
+      "style": 0,
+      "eyeStyle": 0,
+      "hairAccent": "#b9d7ed"
+    }
   },
   {
     "id": "EG-082",
@@ -1063,7 +1954,18 @@
     "description": "Cristaliah vive actualmente en la ciudad de Lumina. Es una personaje magia con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 9
+    "chapter": 9,
+    "appearance": {
+      "hair": "#59647e",
+      "skin": "#b97968",
+      "eyes": "#8a6bba",
+      "outfit": "#e58eae",
+      "accessory": "✧",
+      "hairstyle": "twin-tails",
+      "style": 1,
+      "eyeStyle": 1,
+      "hairAccent": "#f1e0c8"
+    }
   },
   {
     "id": "EG-083",
@@ -1076,7 +1978,18 @@
     "description": "Faerielle vive actualmente en la ciudad de Lumina. Es una personaje magia con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 9
+    "chapter": 9,
+    "appearance": {
+      "hair": "#e8c46c",
+      "skin": "#f8d9c8",
+      "eyes": "#3c3b48",
+      "outfit": "#78a77e",
+      "accessory": "♡",
+      "hairstyle": "bob-cut",
+      "style": 2,
+      "eyeStyle": 2,
+      "hairAccent": "#7a68b8"
+    }
   },
   {
     "id": "EG-084",
@@ -1089,7 +2002,18 @@
     "description": "Lumoria vive actualmente en la ciudad de Lumina. Es una personaje magia con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 9
+    "chapter": 9,
+    "appearance": {
+      "hair": "#e6a5a0",
+      "skin": "#c98f78",
+      "eyes": "#a34d70",
+      "outfit": "#c0a0dc",
+      "accessory": "♧",
+      "hairstyle": "high-ponytail",
+      "style": 3,
+      "eyeStyle": 3,
+      "hairAccent": "#b8b0a2"
+    }
   },
   {
     "id": "EG-085",
@@ -1102,7 +2026,18 @@
     "description": "Hexaria vive actualmente en la ciudad de Lumina. Es una personaje magia con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 9
+    "chapter": 9,
+    "appearance": {
+      "hair": "#b8b0a2",
+      "skin": "#e7b89c",
+      "eyes": "#4771a8",
+      "outfit": "#8b72c7",
+      "accessory": "❋",
+      "hairstyle": "side-braid",
+      "style": 4,
+      "eyeStyle": 4,
+      "hairAccent": "#202b48"
+    }
   },
   {
     "id": "EG-086",
@@ -1115,7 +2050,18 @@
     "description": "Oraclia vive actualmente en la ciudad de Lumina. Es una personaje magia con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 9
+    "chapter": 9,
+    "appearance": {
+      "hair": "#b9d7ed",
+      "skin": "#edc0a8",
+      "eyes": "#986044",
+      "outfit": "#d5a34f",
+      "accessory": "☾",
+      "hairstyle": "short-layer",
+      "style": 5,
+      "eyeStyle": 0,
+      "hairAccent": "#38243f"
+    }
   },
   {
     "id": "EG-087",
@@ -1128,7 +2074,18 @@
     "description": "Magnesia vive actualmente en la ciudad de Lumina. Es una personaje magia con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 9
+    "chapter": 9,
+    "appearance": {
+      "hair": "#d6d1e7",
+      "skin": "#f3cbbd",
+      "eyes": "#5c7d45",
+      "outfit": "#7788c8",
+      "accessory": "✦",
+      "hairstyle": "curly",
+      "style": 6,
+      "eyeStyle": 1,
+      "hairAccent": "#e6a5a0"
+    }
   },
   {
     "id": "EG-088",
@@ -1141,7 +2098,18 @@
     "description": "Pixelia vive actualmente en la ciudad de Lumina. Es una personaje imaginación con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 9
+    "chapter": 9,
+    "appearance": {
+      "hair": "#c65b38",
+      "skin": "#f5dfc9",
+      "eyes": "#386b78",
+      "outfit": "#dcbd82",
+      "accessory": "★",
+      "hairstyle": "long-straight",
+      "style": 7,
+      "eyeStyle": 2,
+      "hairAccent": "#8a4f43"
+    }
   },
   {
     "id": "EG-089",
@@ -1154,7 +2122,18 @@
     "description": "Cartelia vive actualmente en la ciudad de Lumina. Es una personaje imaginación con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 9
+    "chapter": 9,
+    "appearance": {
+      "hair": "#7a68b8",
+      "skin": "#c98f78",
+      "eyes": "#49315f",
+      "outfit": "#62a6b6",
+      "accessory": "♢",
+      "hairstyle": "double-bun",
+      "style": 8,
+      "eyeStyle": 3,
+      "hairAccent": "#a85c72"
+    }
   },
   {
     "id": "EG-090",
@@ -1167,7 +2146,18 @@
     "description": "Fotonia vive actualmente en la ciudad de Lumina. Es una personaje imaginación con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 9
+    "chapter": 9,
+    "appearance": {
+      "hair": "#4d7770",
+      "skin": "#e7b89c",
+      "eyes": "#b07c35",
+      "outfit": "#bb7766",
+      "accessory": "❀",
+      "hairstyle": "asym-bob",
+      "style": 9,
+      "eyeStyle": 4,
+      "hairAccent": "#e8c46c"
+    }
   },
   {
     "id": "EG-091",
@@ -1180,7 +2170,18 @@
     "description": "Pintelia vive actualmente en la ciudad de Lumina. Es una personaje imaginación con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 10
+    "chapter": 10,
+    "appearance": {
+      "hair": "#59364b",
+      "skin": "#edc0a8",
+      "eyes": "#b07c35",
+      "outfit": "#dcbd82",
+      "accessory": "♧",
+      "hairstyle": "drill-curls",
+      "style": 0,
+      "eyeStyle": 0,
+      "hairAccent": "#b7a06b"
+    }
   },
   {
     "id": "EG-092",
@@ -1193,7 +2194,18 @@
     "description": "Espiralia vive actualmente en la ciudad de Lumina. Es una personaje imaginación con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 10
+    "chapter": 10,
+    "appearance": {
+      "hair": "#d879a9",
+      "skin": "#f3cbbd",
+      "eyes": "#327d69",
+      "outfit": "#62a6b6",
+      "accessory": "❋",
+      "hairstyle": "low-tails",
+      "style": 1,
+      "eyeStyle": 1,
+      "hairAccent": "#6d9caa"
+    }
   },
   {
     "id": "EG-093",
@@ -1206,7 +2218,18 @@
     "description": "Gravitia vive actualmente en la ciudad de Lumina. Es una personaje imaginación con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 10
+    "chapter": 10,
+    "appearance": {
+      "hair": "#b7a06b",
+      "skin": "#f5dfc9",
+      "eyes": "#8a6bba",
+      "outfit": "#bb7766",
+      "accessory": "☾",
+      "hairstyle": "hime-cut",
+      "style": 2,
+      "eyeStyle": 2,
+      "hairAccent": "#59647e"
+    }
   },
   {
     "id": "EG-094",
@@ -1219,7 +2242,18 @@
     "description": "Espelexia vive actualmente en la ciudad de Lumina. Es una personaje imaginación con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 10
+    "chapter": 10,
+    "appearance": {
+      "hair": "#8a4f43",
+      "skin": "#dca98d",
+      "eyes": "#3c3b48",
+      "outfit": "#4f647e",
+      "accessory": "✦",
+      "hairstyle": "pixie",
+      "style": 3,
+      "eyeStyle": 3,
+      "hairAccent": "#d879a9"
+    }
   },
   {
     "id": "EG-095",
@@ -1232,7 +2266,18 @@
     "description": "Sonettia vive actualmente en la ciudad de Lumina. Es una personaje imaginación con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 10
+    "chapter": 10,
+    "appearance": {
+      "hair": "#202b48",
+      "skin": "#b97968",
+      "eyes": "#a34d70",
+      "outfit": "#e58eae",
+      "accessory": "★",
+      "hairstyle": "braided-crown",
+      "style": 4,
+      "eyeStyle": 4,
+      "hairAccent": "#c65b38"
+    }
   },
   {
     "id": "EG-096",
@@ -1245,7 +2290,18 @@
     "description": "Aromia vive actualmente en la ciudad de Lumina. Es una personaje imaginación con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 10
+    "chapter": 10,
+    "appearance": {
+      "hair": "#f1e0c8",
+      "skin": "#f8d9c8",
+      "eyes": "#4771a8",
+      "outfit": "#78a77e",
+      "accessory": "♢",
+      "hairstyle": "side-ponytail",
+      "style": 5,
+      "eyeStyle": 0,
+      "hairAccent": "#a7c66b"
+    }
   },
   {
     "id": "EG-097",
@@ -1258,7 +2314,18 @@
     "description": "Galaxia vive actualmente en la ciudad de Lumina. Es una personaje imaginación con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 10
+    "chapter": 10,
+    "appearance": {
+      "hair": "#e8c46c",
+      "skin": "#f3cbbd",
+      "eyes": "#986044",
+      "outfit": "#c0a0dc",
+      "accessory": "❀",
+      "hairstyle": "fluffy",
+      "style": 6,
+      "eyeStyle": 1,
+      "hairAccent": "#59364b"
+    }
   },
   {
     "id": "EG-098",
@@ -1271,7 +2338,18 @@
     "description": "Magnetia vive actualmente en la ciudad de Lumina. Es una personaje conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 10
+    "chapter": 10,
+    "appearance": {
+      "hair": "#e6a5a0",
+      "skin": "#f5dfc9",
+      "eyes": "#5c7d45",
+      "outfit": "#8b72c7",
+      "accessory": "❀",
+      "hairstyle": "wavy-bob",
+      "style": 7,
+      "eyeStyle": 2,
+      "hairAccent": "#d6d1e7"
+    }
   },
   {
     "id": "EG-099",
@@ -1284,7 +2362,18 @@
     "description": "Infinitia vive actualmente en la ciudad de Lumina. Es una personaje conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 10
+    "chapter": 10,
+    "appearance": {
+      "hair": "#b8b0a2",
+      "skin": "#dca98d",
+      "eyes": "#386b78",
+      "outfit": "#d5a34f",
+      "accessory": "✧",
+      "hairstyle": "twin-braids",
+      "style": 8,
+      "eyeStyle": 3,
+      "hairAccent": "#d18b42"
+    }
   },
   {
     "id": "EG-100",
@@ -1297,6 +2386,17 @@
     "description": "Chronella vive actualmente en la ciudad de Lumina. Es una personaje conceptos con una personalidad propia y una vida cotidiana en el presente.",
     "presentDay": true,
     "friendships": [],
-    "chapter": 10
+    "chapter": 10,
+    "appearance": {
+      "hair": "#b9d7ed",
+      "skin": "#b97968",
+      "eyes": "#49315f",
+      "outfit": "#7788c8",
+      "accessory": "♡",
+      "hairstyle": "long-ponytail",
+      "style": 9,
+      "eyeStyle": 4,
+      "hairAccent": "#4d7770"
+    }
   }
 ]
