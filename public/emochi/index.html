@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171329">
+  <title>Emochi · ElemGirls</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="Volver a ElemGirls"><span class="brand-mark">✿</span><span><strong>Emochi</strong><small>EL UNIVERSO ELEMGIRLS</small></span></a>
+      <div class="top-actions"><span id="catalog-status" class="status">Cargando enciclopedia…</span><button id="clear-chat" class="icon-btn" title="Limpiar conversación" aria-label="Limpiar conversación">↻</button></div>
+    </header>
+    <main class="layout">
+      <aside class="directory panel">
+        <div class="panel-heading"><div><span class="eyebrow">ENCICLOPEDIA</span><h2>Las chicas</h2></div><span class="count" id="girl-count">100</span></div>
+        <label class="search-wrap"><span>⌕</span><input id="girl-search" type="search" placeholder="Buscar nombre o EG-…" autocomplete="off"></label>
+        <div class="filters" id="filters"><button class="filter active" data-filter="all">Todas</button><button class="filter" data-filter="Cosmos">Cosmos</button><button class="filter" data-filter="Tecnología">Tecnología</button><button class="filter" data-filter="Magia">Magia</button></div>
+        <div id="girl-list" class="girl-list"><div class="loading">Preparando fichas…</div></div>
+        <p class="side-note">Selecciona una chica para conocer su ficha o menciónala en el chat con <b>@nombre</b>.</p>
+      </aside>
+      <section class="chat panel">
+        <div class="chat-heading"><div class="chat-orb">✿</div><div><span class="eyebrow">CHAT MULTIPERSONAJE</span><h1>Un chat, cien amigas.</h1><p>Emochi reúne a todas las chicas de ElemGirls.</p></div></div>
+        <div class="quick-prompts"><button data-prompt="¡Hola @Todas! Preséntense, por favor.">✦ Conocer a todas</button><button data-prompt="Cuéntame quién es @Hacki.">⌕ Conocer a Hacki</button><button data-prompt="Quiero descubrir personajes de tecnología.">⌘ Explorar personajes</button></div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="chat-form" class="composer">
+          <textarea id="message-input" rows="1" placeholder="Escribe un mensaje… usa @nombre o @Todas" maxlength="1200"></textarea>
+          <button class="send-btn" type="submit" aria-label="Enviar mensaje">➤</button>
+        </form>
+        <div class="composer-hint">Prueba <b>@Hacki</b>, <b>@Lúmina-7</b> o <b>@Todas</b></div>
+      </section>
+      <aside class="profile panel" id="profile-panel">
+        <div class="profile-empty"><div class="empty-star">✧</div><h2>Conoce a tus amigas</h2><p>Elige una chica de la enciclopedia para ver su ficha oficial.</p></div>
+      </aside>
+    </main>
+    <footer>Emochi es una experiencia conversacional de ElemGirls · Datos cargados desde el catálogo del juego.</footer>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
