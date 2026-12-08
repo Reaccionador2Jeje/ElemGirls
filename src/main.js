@@ -1,4 +1,3 @@
-import './style.css';
 import catalog from './catalog.json';
 const $=q=>document.querySelector(q), KEY='elemgirls-save-v2';
 const fresh=()=>({pet:null,pets:{},hunger:80,energy:80,happiness:80,friendship:0,xp:0,level:1,day:1,chapter:0,last:Date.now()});
