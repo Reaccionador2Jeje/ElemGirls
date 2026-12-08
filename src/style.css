@@ -46,38 +46,56 @@ section h2{font:800 23px Nunito,sans-serif;margin:8px 0 12px}
 .plant{position:absolute;bottom:35px;left:23px;font-size:47px;color:#8ed5ad;text-shadow:0 5px 8px #0004}.plant.right{left:auto;right:25px;color:#e6a8d6}
 .rug{position:absolute;bottom:-44px;left:15%;width:70%;height:95px;border-radius:50%;background:#d8b6ed33;border:2px solid #ffffff22}
 .petstage{position:absolute;inset:30px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.pet{--skin:#a9d8ff;--hair:#c9b2ff;--accent:#fff;position:relative;width:180px;height:220px;filter:drop-shadow(0 12px 9px #17132966);animation:bob 3s ease-in-out infinite}
+.petstage-avatar{position:absolute;inset:12px 0 0;display:flex;justify-content:center;align-items:center}
+.pet{position:relative;width:180px;height:220px;filter:drop-shadow(0 12px 9px #17132966);animation:bob 3s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.pet .backhair{position:absolute;z-index:1;left:38px;top:17px;width:104px;height:116px;border-radius:48% 48% 35% 35%;background:var(--hair);box-shadow:-12px 34px 0 -3px var(--hair),12px 37px 0 -2px var(--hair)}
-.pet .body{position:absolute;z-index:2;left:45px;bottom:4px;width:90px;height:91px;border-radius:48% 48% 12% 12%;background:linear-gradient(110deg,#fff8,var(--accent) 38%,#71618f);border:2px solid #ffffffa8;box-shadow:inset -8px -4px #0002}
-.pet .body:after{content:'';position:absolute;left:25px;top:0;width:36px;height:25px;background:#ffe3d9;clip-path:polygon(0 0,100% 0,50% 100%)}
-.pet .neck{position:absolute;z-index:2;left:78px;top:117px;width:24px;height:24px;background:#f7cdbd;border-radius:0 0 9px 9px}
-.pet .face{position:absolute;z-index:5;left:5px;top:-54px;width:80px;height:88px;border-radius:46% 46% 48% 48%;background:linear-gradient(120deg,#ffe9df,#f3c1b4);border:2px solid #fff9;box-shadow:inset -5px -3px #d88f8730}
-.pet .ear{position:absolute;z-index:1;top:28px;width:19px;height:25px;background:#f3c1b4;border:2px solid #fff9;border-radius:50% 50% 35% 35%}
-.pet .ear.left{left:-11px;transform:rotate(-18deg)}.pet .ear.right{right:-11px;transform:rotate(18deg)}
-.pet .face .eye{position:absolute;top:35px;width:8px;height:13px;border-radius:50%;background:linear-gradient(#392743 45%,#a66b91);box-shadow:0 0 0 2px #fff8}
-.pet .face .eye.left{left:20px}.pet .face .eye.right{right:20px}
-.pet .face .mouth{position:absolute;left:36px;top:58px;width:9px;height:6px;border-bottom:2px solid #b66b78;border-radius:50%}
-.pet .blush{position:absolute;top:55px;width:13px;height:6px;border-radius:50%;background:#ef9b9c88;filter:blur(2px)}
-.pet .blush.left{left:8px}.pet .blush.right{right:8px}
-.pet .hair{position:absolute;z-index:6;left:38px;top:10px;width:104px;height:56px;border-radius:55% 48% 32% 28%;background:var(--hair);border:2px solid #ffffff9c;box-shadow:inset -7px -4px #0002}
-.pet .hair:before{content:'';position:absolute;left:28px;top:25px;width:29px;height:39px;border-radius:0 0 90% 15%;background:var(--hair);transform:rotate(12deg)}
-.pet .hair:after{content:'';position:absolute;right:-9px;top:36px;width:27px;height:83px;border-radius:0 80% 70% 40%;background:var(--hair);transform:rotate(-8deg)}
-.pet .frontlock{position:absolute;z-index:7;left:57px;top:21px;width:35px;height:42px;background:var(--hair);border-radius:0 0 80% 20%;clip-path:polygon(0 0,100% 0,82% 58%,48% 100%,38% 57%)}
-.pet .ornament{position:absolute;z-index:8;right:25px;top:1px;font-size:27px;filter:drop-shadow(0 2px 3px #0008)}
-.pet .arm{position:absolute;z-index:1;top:145px;width:24px;height:64px;border-radius:20px;background:linear-gradient(90deg,#f7cdbd,#ffe9df);border:2px solid #fff8}
-.pet .arm.left{left:35px;transform:rotate(14deg)}.pet .arm.right{right:35px;transform:rotate(-14deg)}
-.pet .outfit{position:absolute;z-index:4;left:52px;bottom:0;width:76px;height:78px;background:linear-gradient(90deg,var(--accent),#fff9,var(--accent));clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-top:4px solid #fff9}
-.pet .outfit i{position:absolute;left:32px;top:10px;width:12px;height:18px;background:#fff9;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.pet.look-1 .hair,.pet.look-1 .backhair{border-radius:18% 18% 48% 48%}
-.pet.look-2 .hair{width:116px;left:32px;border-radius:65% 35% 30% 20%}.pet.look-2 .frontlock{left:78px;transform:rotate(20deg)}
-.pet.look-3 .hair{height:69px;top:1px;border-radius:50% 50% 30% 30%}.pet.look-3 .backhair{height:132px}
-.pet.look-4 .hair{height:42px;top:22px;border-radius:50% 50% 20% 20%}.pet.look-4 .ornament{right:17px;top:13px}
-.pet.look-5 .hair{width:84px;left:48px;border-radius:50% 50% 10% 10%}.pet.look-5 .backhair{width:90px;left:45px}
-.pet.look-6 .hair{height:64px;top:5px;border-radius:20% 20% 50% 50%}.pet.look-6 .body{border-radius:22% 22% 10% 10%}
-.pet.look-7 .hair{width:120px;left:30px;height:53px;border-radius:60% 20% 45% 20%}.pet.look-7 .frontlock{left:92px}
-.pet.look-8 .hair{height:76px;top:-3px;border-radius:50% 50% 15% 15%}.pet.look-8 .body{width:82px;left:49px}
-.pet.look-9 .hair{width:112px;left:34px;height:64px;top:8px}
+.pet .backhair{position:absolute;z-index:1;left:35px;top:13px;width:110px;height:125px;border-radius:50% 50% 30% 30%;background:var(--hair);box-shadow:-13px 35px 0 -3px var(--hair),13px 35px 0 -3px var(--hair)}
+.pet .body{position:absolute;z-index:2;left:43px;bottom:3px;width:94px;height:93px;border-radius:48% 48% 12% 12%;background:linear-gradient(100deg,#fff8,var(--outfit) 38%,#51465f);border:2px solid #ffffffa8}
+.pet .neck{position:absolute;z-index:3;left:78px;top:112px;width:24px;height:26px;background:var(--skin);border-radius:0 0 9px 9px}
+.pet .face{position:absolute;z-index:5;left:48px;top:47px;width:84px;height:91px;border-radius:46% 46% 48% 48%;background:linear-gradient(120deg,#fff5,var(--skin));border:2px solid #fff9;box-shadow:inset -5px -3px #8e536330}
+.pet .eye{position:absolute;top:36px;width:9px;height:15px;border-radius:50%;background:linear-gradient(var(--eyes) 55%,#fff);box-shadow:0 0 0 2px #fff9}
+.pet .eye.left{left:19px}.pet .eye.right{right:19px}
+.pet .mouth{position:absolute;left:37px;top:64px;width:10px;height:6px;border-bottom:2px solid #a95770;border-radius:50%}
+.pet .blush{position:absolute;top:59px;width:14px;height:7px;border-radius:50%;background:#ec8c9b88;filter:blur(2px)}
+.pet .blush.left{left:6px}.pet .blush.right{right:6px}
+.pet .hair{position:absolute;z-index:6;left:34px;top:7px;width:112px;height:65px;border-radius:58% 48% 30% 25%;background:var(--hair);border:2px solid #ffffff9c;box-shadow:inset -7px -4px #0002}
+.pet .fringe{position:absolute;z-index:7;left:65px;top:36px;width:45px;height:48px;background:var(--hair-accent);clip-path:polygon(0 0,100% 0,82% 55%,52% 100%,38% 56%)}
+.pet .accessory{position:absolute;z-index:9;right:20px;top:8px;font-size:25px;color:var(--outfit);filter:drop-shadow(0 2px 3px #0008)}
+.pet .outfit{position:absolute;z-index:4;left:49px;bottom:0;width:82px;height:83px;background:linear-gradient(90deg,var(--outfit),#fff9,var(--outfit));clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-top:4px solid #fff9}
+.pet .backhair.hair-twin-tails,.pet.hair-twin-tails .backhair{box-shadow:-32px 30px 0 -5px var(--hair),32px 30px 0 -5px var(--hair)}
+.pet.hair-bob-cut .backhair,.pet.hair-asym-bob .backhair,.pet.hair-wavy-bob .backhair{height:91px;border-radius:48% 48% 55% 45%}
+.pet.hair-high-ponytail .backhair:before,.pet.hair-long-ponytail .backhair:before{content:'';position:absolute;right:0;top:-18px;width:38px;height:105px;background:var(--hair);border-radius:70% 20% 80% 20%;transform:rotate(-25deg)}
+.pet.hair-side-braid .backhair:after,.pet.hair-twin-braids .backhair:after{content:'';position:absolute;right:-10px;top:50px;width:22px;height:100px;background:repeating-linear-gradient(0deg,var(--hair) 0 12px,var(--hair-accent) 13px 17px);border-radius:40%}
+.pet.hair-double-bun .backhair:before,.pet.hair-double-bun .backhair:after{content:'';position:absolute;top:-15px;width:38px;height:38px;border-radius:50%;background:var(--hair);box-shadow:inset -5px -4px #0002}
+.pet.hair-double-bun .backhair:before{left:-8px}.pet.hair-double-bun .backhair:after{right:-8px}
+.pet.hair-drill-curls .backhair{border-radius:50% 50% 35% 35%;box-shadow:-25px 20px 0 -7px var(--hair),25px 20px 0 -7px var(--hair)}
+.pet.hair-pixie .backhair{width:94px;height:82px;left:43px;border-radius:55% 55% 30% 30%}
+.pet.hair-braided-crown .hair:after{content:'';position:absolute;inset:-5px;border:7px dotted var(--hair-accent);border-radius:50%}
+.pet.hair-fluffy .hair{height:78px;border-radius:60% 60% 25% 25%;box-shadow:0 -8px 0 -2px var(--hair),-10px 8px 0 -2px var(--hair),10px 8px 0 -2px var(--hair)}
+.pet.hair-hime-cut .hair:before{content:'';position:absolute;left:-3px;top:45px;width:20px;height:67px;background:var(--hair);border-radius:0 0 10px 10px}
+.pet.hair-hime-cut .hair:after{content:'';position:absolute;right:-3px;top:45px;width:20px;height:67px;background:var(--hair);border-radius:0 0 10px 10px}
+.pet.hair-short-layer .backhair{height:85px}
+.pet.hair-low-tails .backhair:before,.pet.hair-low-tails .backhair:after{content:'';position:absolute;top:65px;width:26px;height:66px;background:var(--hair);border-radius:50%}
+.pet.hair-low-tails .backhair:before{left:-13px}.pet.hair-low-tails .backhair:after{right:-13px}
+.pet.hair-side-ponytail .backhair:after{content:'';position:absolute;right:-20px;top:4px;width:28px;height:115px;background:var(--hair);border-radius:50%}
+.pet.hair-curly .hair{border-radius:50%;box-shadow:0 -7px 0 2px var(--hair),-12px 5px 0 -1px var(--hair),12px 5px 0 -1px var(--hair)}
+.pet.style-1 .fringe{clip-path:polygon(0 0,100% 0,100% 75%,0 45%)}
+.pet.style-2 .fringe{left:90px;transform:rotate(22deg)}
+.pet.style-3 .fringe{width:25px;left:78px}
+.pet.style-4 .fringe{height:35px;transform:rotate(-12deg)}
+.mini{height:86px;border-radius:10px;background:radial-gradient(circle at 50% 55%,var(--skin),transparent 65%),linear-gradient(135deg,#ffffff12,#ffffff03);position:relative;overflow:hidden}
+.mini-girl{position:absolute;left:calc(50% - 32px);top:-3px;transform:scale(.36);transform-origin:top center;width:180px;height:220px}
+.mini-girl .backhair{position:absolute;z-index:1;left:35px;top:13px;width:110px;height:125px;border-radius:50% 50% 30% 30%;background:var(--hair);box-shadow:-13px 35px 0 -3px var(--hair),13px 35px 0 -3px var(--hair)}
+.mini-girl .body{position:absolute;z-index:2;left:43px;bottom:3px;width:94px;height:93px;border-radius:48% 48% 12% 12%;background:var(--outfit)}
+.mini-girl .face{position:absolute;z-index:5;left:48px;top:47px;width:84px;height:91px;border-radius:46%;background:var(--skin);border:2px solid #fff9}
+.mini-girl .eye{position:absolute;top:36px;width:9px;height:15px;border-radius:50%;background:var(--eyes)}
+.mini-girl .eye.left{left:19px}.mini-girl .eye.right{right:19px}
+.mini-girl .mouth{position:absolute;left:37px;top:64px;width:10px;height:6px;border-bottom:2px solid #a95770;border-radius:50%}
+.mini-girl .hair{position:absolute;z-index:6;left:34px;top:7px;width:112px;height:65px;border-radius:58% 48% 30% 25%;background:var(--hair)}
+.mini-girl .fringe{position:absolute;z-index:7;left:65px;top:36px;width:45px;height:48px;background:var(--hair-accent);clip-path:polygon(0 0,100% 0,82% 55%,52% 100%,38% 56%)}
+.mini-girl .accessory{position:absolute;z-index:9;right:20px;top:8px;font-size:25px;color:var(--outfit)}
+.mini-girl .outfit{position:absolute;z-index:4;left:49px;bottom:0;width:82px;height:83px;background:var(--outfit);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%)}
+.mini-symbol{position:absolute;z-index:10;right:5px;bottom:3px;font-size:17px}
 .petlabel{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:4px;text-shadow:0 2px 4px #0008}.petlabel b{font:900 17px Nunito}.petlabel span{font-size:10px;color:#f3dfff}
 .roomfoot{display:flex;justify-content:space-between;gap:8px;padding:12px 16px;font-size:10px;color:#c9bfdc}
 .actions{padding:17px}.actions h2{font:800 21px Nunito;margin:7px 0 14px}
@@ -101,16 +119,6 @@ section h2{font:800 23px Nunito,sans-serif;margin:8px 0 12px}
 .storycard button{background:linear-gradient(90deg,#9c7acb,#7788d6);border:0;border-radius:10px;padding:11px 16px;color:white;font-weight:800}.storytext{min-height:20px;color:#efd9f0!important}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#30274b;border:1px solid #ffffff30;border-radius:12px;padding:11px 16px;font-size:12px;transition:.2s;z-index:20;box-shadow:0 8px 30px #0008}#toast.show{opacity:1;transform:translate(-50%,0)}
 footer{text-align:center;border-top:1px solid #ffffff18;padding:22px;color:#8d86a4;font-size:10px}
-.pet.look-1 .hair{border-radius:15% 15% 50% 50%;height:58px;top:24px}.pet.look-1 .body{width:95px;left:27px;border-radius:20% 20% 35% 35%}
-.pet.look-2 .hair{width:104px;left:23px;border-radius:50% 50% 15% 15%;height:65px}.pet.look-2 .hair:before{content:'';position:absolute;left:-15px;top:10px;width:28px;height:55px;background:var(--hair);border-radius:70%}
-.pet.look-3 .hair{height:94px;top:3px;border-radius:50% 50% 30% 30%}.pet.look-3 .hair:before,.pet.look-3 .hair:after{content:'';position:absolute;top:-17px;left:12px;width:20px;height:35px;background:var(--hair);border-radius:80% 10%;transform:rotate(-25deg)}
-.pet.look-4 .body{width:105px;left:22px;border-radius:50% 50% 20% 20%}.pet.look-4 .hair{height:48px;top:31px;border-radius:50% 50% 20% 20%}
-.pet.look-5 .hair{width:74px;left:38px;border-radius:50% 50% 10% 10%}.pet.look-5 .ear{width:35px;height:43px;top:35px}
-.pet.look-6 .hair{height:72px;top:12px;border-radius:20% 20% 50% 50%}.pet.look-6 .body{border-radius:18% 18% 32% 32%}
-.pet.look-7 .hair{width:96px;left:27px;height:66px;border-radius:60% 20% 45% 20%}.pet.look-7 .hair:before{content:'';position:absolute;right:3px;top:-18px;width:25px;height:30px;background:var(--hair);border-radius:50%}
-.pet.look-8 .hair{height:82px;top:7px;border-radius:50% 50% 15% 15%}.pet.look-8 .body{width:74px;left:38px}
-.pet.look-9 .hair{width:110px;left:20px;height:62px;top:18px;border-radius:50% 50% 45% 45%}.pet.look-9 .ear{border-radius:50% 50% 5% 5%;height:42px}
-.pet.look-1:after,.pet.look-4:after,.pet.look-7:after{content:var(--ornament);position:absolute;z-index:8;top:2px;right:9px;font-size:27px;filter:drop-shadow(0 2px 3px #0008)}
 @media(max-width:850px){#app{padding:0 17px}.choices{grid-template-columns:repeat(4,minmax(0,1fr))}.game{grid-template-columns:minmax(0,1.3fr) minmax(220px,.8fr)}}
 @media(max-width:620px){#app{padding:0 13px}header{height:62px}.brand{font-size:22px}.intro{padding:24px 0 30px;align-items:flex-start}.day{font-size:11px;padding:9px}.choices{grid-template-columns:repeat(3,minmax(0,1fr));max-height:470px}.choice{padding:7px}.mini{height:70px}.game{grid-template-columns:1fr}.scene{height:285px}.maincol,aside{gap:12px}.roomfoot{font-size:9px}.chapter{align-items:flex-start}.chapter strong{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
