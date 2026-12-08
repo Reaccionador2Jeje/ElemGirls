@@ -99,6 +99,7 @@ function freshState(starterId = 'EG-001', playerName = 'Exploradora', difficulty
       farm: null,
       forge: null
     },
+    hackiRecovery: { team: [], phase: 0, started: false, completed: false },
     day: 1,
     chapter: 0,
     story: {
@@ -176,6 +177,11 @@ try {
       armyChetoMode,
       inventory: { ...base.inventory, ...(saved.inventory || {}) },
       baseWorkers: { ...base.baseWorkers, ...(saved.baseWorkers || {}) },
+      hackiRecovery: {
+        ...base.hackiRecovery,
+        ...(saved.hackiRecovery || {}),
+        team: Array.isArray(saved.hackiRecovery?.team) ? saved.hackiRecovery.team.slice(0, 3) : []
+      },
       story: { ...base.story, ...(saved.story || {}) },
       stats: mergedStats,
       photoZones: Array.isArray(saved.photoZones) ? saved.photoZones : [],
@@ -304,6 +310,13 @@ function recruitChetoArmy() {
 }
 const getAssignedWorkerCount = () => Object.values(s.baseWorkers || {}).filter(Boolean).length;
 const portraitSrc = (c) => c.image || `./characters/${c.id}.svg`;
+
+const HACKI_RECOVERY_PHASES = [
+  { title: '1. Diagnóstico del núcleo', system: 'Núcleo de energía inestable', task: 'Localizar el origen de los pulsos que interrumpen el sistema.', line: (name) => `${name}: Estoy leyendo las señales... ¡Encontré el patrón! El núcleo está recibiendo pulsos desordenados.` },
+  { title: '2. Reparación del código', system: 'Secuencia de código corrupta', task: 'Reconstruir la secuencia de instrucciones de Hacki.', line: (name) => `${name}: Ya aislé la secuencia defectuosa. Voy a reconstruirla sin tocar los recuerdos de Hacki.` },
+  { title: '3. Recuperación de memoria', system: 'Índice de recuerdos fragmentado', task: 'Restaurar las conexiones entre recuerdos y registros.', line: (name) => `${name}: ¡Los recuerdos siguen aquí! Solo estaban desconectados. Estoy ordenando sus referencias.` },
+  { title: '4. Verificación final', system: 'Puente de conexión fuera de sincronía', task: 'Comprobar que todos los módulos vuelvan a comunicarse.', line: (name) => `${name}: Prueba completada. Los módulos responden y Hacki vuelve a estar estable.` }
+];
 const rewardMultiplier = () => (DIFFICULTIES[s.difficulty]?.mult || 1.0);
 const dmgTakenMult = () => (DIFFICULTIES[s.difficulty]?.dmgTaken || 1.0);
 
@@ -1256,6 +1269,7 @@ const world = new ElemWorld3D(worldMount, {
     $('#workshop-view-challenges').classList.add('hidden');
     $('#workshop-view-upgrades').classList.add('hidden');
     $('#workshop-view-achievements').classList.add('hidden');
+    $('#workshop-view-recovery').classList.add('hidden');
     updateHUD();
     renderWorkshop();
     $('#modal-workshop').classList.remove('hidden');
@@ -1584,6 +1598,102 @@ function updateChallengeReadyBadge() {
   badge.classList.toggle('hidden', ready === 0);
 }
 
+function renderHackiRecovery() {
+  const panel = $('#workshop-view-recovery');
+  if (!panel) return;
+  const hackiOwned = Boolean(s.pets?.['EG-007']);
+  const experts = getOwnedCharacters().filter((c) => c.id !== 'EG-007');
+  const recovery = s.hackiRecovery || (s.hackiRecovery = { team: [], phase: 0, started: false, completed: false });
+  const team = Array.isArray(recovery.team) ? recovery.team : [];
+  const phase = Math.min(recovery.phase || 0, HACKI_RECOVERY_PHASES.length);
+  const done = Boolean(recovery.completed);
+
+  if (!hackiOwned) {
+    panel.innerHTML = `<section class="hacki-recovery-hero"><span class="hacki-recovery-kicker">PROTOCOLO ESPECIAL · LUMINA</span><h3>🤖 Hacki necesita ayuda</h3><p>Hacki todavía no forma parte de tu colección. Cuando la adoptes, podrás reunir a las expertas ElemGirls para iniciar su recuperación.</p><strong>Objetivo: adoptar a Hacki (EG-007).</strong></section>`;
+    return;
+  }
+  if (experts.length < 3) {
+    panel.innerHTML = `<section class="hacki-recovery-hero"><span class="hacki-recovery-kicker">PROTOCOLO ESPECIAL · LUMINA</span><h3>🤖 Hacki: «Creo que algo no funciona...»</h3><p>Para iniciar el protocolo necesitas a Hacki y tres ElemGirls más en tu colección. Las especialistas de Tecnología pueden aportar experiencia adicional.</p><strong>Expertas disponibles: ${experts.length} / 3</strong></section>`;
+    return;
+  }
+
+  const roles = [
+    { label: 'Analista de diagnóstico', hint: 'Investiga las señales y localiza el origen.' },
+    { label: 'Especialista de reparación', hint: 'Reconstruye los módulos dañados.' },
+    { label: 'Verificadora del sistema', hint: 'Comprueba que Hacki vuelva a funcionar.' }
+  ];
+  const options = (selected) => ['<option value="">— Elegir ElemGirl —</option>', ...experts.map((c) => `<option value="${c.id}" ${selected === c.id ? 'selected' : ''}>${c.emoji} ${c.name} · ${c.group}</option>`)].join('');
+  const teamReady = roles.every((_, i) => Boolean(team[i] && experts.some((c) => c.id === team[i]))) && new Set(team.slice(0, 3)).size === 3;
+  const active = done ? null : HACKI_RECOVERY_PHASES[phase];
+
+  panel.innerHTML = `
+    <section class="hacki-recovery-hero">
+      <span class="hacki-recovery-kicker">PROTOCOLO ESPECIAL · LUMINA</span>
+      <h3>🤖 Hacki Recovery Protocol</h3>
+      <p>«No quiero desconectarme... ¿pueden revisar qué me está pasando?» — Hacki</p>
+      <div class="hacki-recovery-status ${done ? 'is-done' : ''}"><span>${done ? 'SISTEMA ESTABLE' : recovery.started ? 'RECUPERACIÓN EN CURSO' : 'ESPERANDO EQUIPO'}</span><strong>${done ? '100%' : `${Math.round((phase / HACKI_RECOVERY_PHASES.length) * 100)}%`}</strong></div>
+      <div class="challenge-bar"><span style="width:${done ? 100 : Math.round((phase / HACKI_RECOVERY_PHASES.length) * 100)}%"></span></div>
+    </section>
+    <h3 class="workshop-section-title">Forma el equipo de especialistas</h3>
+    <div class="hacki-team-grid">
+      ${roles.map((role, i) => `<label class="hacki-role-card"><span class="hacki-role-number">0${i + 1}</span><strong>${role.label}</strong><small>${role.hint}</small><select class="station-select" data-hacki-team="${i}" ${recovery.started || done ? 'disabled' : ''}>${options(team[i] || '')}</select></label>`).join('')}
+    </div>
+    <h3 class="workshop-section-title">Registro de recuperación</h3>
+    <div class="hacki-phase-list">
+      ${HACKI_RECOVERY_PHASES.map((item, i) => `<div class="hacki-phase-row ${i < phase || done ? 'is-complete' : i === phase && recovery.started ? 'is-active' : ''}"><span>${i < phase || done ? '✓' : i + 1}</span><div><strong>${item.title}</strong><small>${item.system}</small></div><em>${i < phase || done ? 'Completado' : i === phase && recovery.started ? 'En curso' : 'Pendiente'}</em></div>`).join('')}
+    </div>
+    <div class="hacki-current-task">
+      <strong>${done ? '¡Hacki está recuperada!' : recovery.started ? active.title : 'Preparada para comenzar'}</strong>
+      <p>${done ? 'Las expertas lograron estabilizar el núcleo, recuperar los recuerdos y restablecer todas las conexiones.' : recovery.started ? active.task : 'Selecciona tres ElemGirls diferentes para comenzar el diagnóstico colaborativo.'}</p>
+      <button class="workshop-btn claim-ready" id="btn-hacki-recovery" type="button" ${done || (!recovery.started && !teamReady) ? 'disabled' : ''}>${done ? 'Protocolo completado ✓' : recovery.started ? (phase === HACKI_RECOVERY_PHASES.length - 1 ? 'Verificar y finalizar reparación' : 'Ejecutar siguiente fase') : 'Iniciar Hacki Recovery Protocol'}</button>
+    </div>`;
+}
+
+function advanceHackiRecovery() {
+  const recovery = s.hackiRecovery || (s.hackiRecovery = { team: [], phase: 0, started: false, completed: false });
+  if (recovery.completed || !s.pets?.['EG-007']) return;
+  if (!recovery.started) {
+    const selected = [...document.querySelectorAll('[data-hacki-team]')].sort((a, b) => Number(a.dataset.hackiTeam) - Number(b.dataset.hackiTeam)).map((el) => el.value);
+    const owned = new Set(getOwnedCharacters().map((c) => c.id));
+    if (selected.length !== 3 || selected.some((id) => !owned.has(id) || id === 'EG-007') || new Set(selected).size !== 3) {
+      notify('Selecciona tres ElemGirls diferentes de tu colección.');
+      sfx.error();
+      return;
+    }
+    recovery.team = selected;
+    recovery.started = true;
+    recovery.phase = 0;
+    say(`Hacki: ¡Gracias por venir! ${selected.map((id) => getPet(id).name).join(', ')}, ¿pueden revisar mi núcleo?`, 'Hacki');
+    notify('¡Equipo reunido! Comienza el diagnóstico de Hacki.');
+    sfx.action();
+    save();
+    renderWorkshop();
+    return;
+  }
+
+  const index = Math.min(recovery.phase || 0, HACKI_RECOVERY_PHASES.length - 1);
+  const expert = getPet(recovery.team[index % recovery.team.length]);
+  const phase = HACKI_RECOVERY_PHASES[index];
+  say(phase.line(expert.name), expert.name);
+  recovery.phase = index + 1;
+  sfx.craft();
+
+  if (recovery.phase >= HACKI_RECOVERY_PHASES.length) {
+    recovery.completed = true;
+    s.lumis += 200;
+    awardXp(150);
+    sfx.achievement();
+    showCelebration('PROTOCOLO COMPLETADO', '¡Hacki está recuperada!', '+200 Lumis · +150 XP');
+    say('¡Estoy funcionando otra vez! Y no fue gracias a una sola persona: ¡lo conseguimos en equipo! 🤖💙', 'Hacki');
+    notify('¡Hacki Recovery Protocol completado!');
+  } else {
+    notify(`Fase ${recovery.phase}/${HACKI_RECOVERY_PHASES.length} completada.`);
+  }
+  save();
+  updateHUD();
+  renderWorkshop();
+}
+
 function renderWorkshop() {
   const resStrip = $('#resources-strip');
   const stationsGrid = $('#base-stations-grid');
@@ -1736,6 +1846,8 @@ function renderWorkshop() {
       </div>
     `;
   }).join('');
+
+  renderHackiRecovery();
 }
 
 function claimChallenge(id) {
@@ -1952,6 +2064,7 @@ function openWorkshopModal(tab = 'base') {
   $('#workshop-view-challenges').classList.toggle('hidden', workshopTab !== 'challenges');
   $('#workshop-view-upgrades').classList.toggle('hidden', workshopTab !== 'upgrades');
   $('#workshop-view-achievements').classList.toggle('hidden', workshopTab !== 'achievements');
+  $('#workshop-view-recovery').classList.toggle('hidden', workshopTab !== 'recovery');
   updateHUD();
   renderWorkshop();
   $('#modal-workshop').classList.remove('hidden');
@@ -2163,6 +2276,19 @@ $('#workshop-view-base').addEventListener('change', (e) => {
 $('#workshop-view-base').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-craft]');
   if (btn) craftRecipe(btn.dataset.craft);
+});
+
+$('#workshop-view-recovery').addEventListener('change', (e) => {
+  const select = e.target.closest('[data-hacki-team]');
+  if (!select || s.hackiRecovery?.started) return;
+  const index = Number(select.dataset.hackiTeam);
+  if (!Array.isArray(s.hackiRecovery.team)) s.hackiRecovery.team = [];
+  s.hackiRecovery.team[index] = select.value || null;
+  save();
+  renderHackiRecovery();
+});
+$('#workshop-view-recovery').addEventListener('click', (e) => {
+  if (e.target.closest('#btn-hacki-recovery')) advanceHackiRecovery();
 });
 
 $('#workshop-view-challenges').addEventListener('click', (e) => {
