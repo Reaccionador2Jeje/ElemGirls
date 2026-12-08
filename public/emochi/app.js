@@ -61,7 +61,7 @@ function sendText(text) {
   const value=String(text||"").trim(); if(!value)return;
   addMessage({text:value,kind:"user"});
   const lower=normalize(value);
-  if(/@todas|@todos|@all\b/.test(lower)){
+  if(/@\s*(todas|todos|all)\b/i.test(value)){
     const group=state.girls.slice(state.allCursor,state.allCursor+4);
     state.allCursor=(state.allCursor+4)%state.girls.length;
     addMessage({speaker:"Emochi",text:"¡Reunión de amigas! Voy a dar la palabra a algunas chicas para que el chat siga siendo fácil de leer. Puedes pedir otra ronda con @Todas."});
