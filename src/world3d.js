@@ -72,6 +72,31 @@ export class ElemWorld3D {
     this.portraitMesh = null;
     this.portraitTexCache = new Map();
     this.hudTickTimer = 0;
+    this.storyObjective = null;
+    this.storyTargetPos = null;
+    this.storyAnimated = [];
+
+    this.menuMode = Boolean(callbacks.startInMenu);
+    this.pointerNDC = { x: 0, y: 0 };
+    this.menuParticles = [];
+    this.ambientMotes = [];
+    this.colliders = [];
+    this.menuCheerTimer = 2.5;
+    this.cameraShake = 0;
+    this.stepAudioTimer = 0;
+    this.trailTimer = 0;
+    this.fireplaceLight = null;
+    this.upgradeStats = {
+      pickupRadius: 1.4,
+      speedMult: 1.0,
+      jumpVel: 7.8,
+      dashCooldown: 1.4
+    };
+    this.userSettings = {
+      quality: 'high',
+      cameraSens: 1.0,
+      cameraDist: 10.2
+    };
 
     this.initRenderer();
     this.initScene();
@@ -79,7 +104,9 @@ export class ElemWorld3D {
     this.initControls();
     this.buildPlayerAvatar();
     this.initInput();
-    this.loadZone('house');
+    if (!this.menuMode) {
+      this.loadZone('house');
+    }
 
     if (!this.isSoftwareGl) {
       this.renderer.compile(this.scene, this.camera);
@@ -136,6 +163,9 @@ export class ElemWorld3D {
 
     this.residentsGroup = new THREE.Group();
     this.scene.add(this.residentsGroup);
+
+    this.storyGroup = new THREE.Group();
+    this.scene.add(this.storyGroup);
 
     this.contactShadowTex = createContactShadowTexture();
     this.textures = {
@@ -336,6 +366,266 @@ export class ElemWorld3D {
     }
   }
 
+  setMenuMode(active, showcaseChar = null, supportChars = []) {
+    this.menuMode = Boolean(active);
+    this.storyGroup.visible = !this.menuMode;
+
+    if (this.menuMode) {
+      this.controls.enabled = false;
+      this.walkTarget = null;
+      this.waypointMesh.visible = false;
+      this.keys = {};
+      if (showcaseChar) this.activeCharacter = showcaseChar;
+      if (supportChars.length > 0) this.ownedCharacters = supportChars;
+      this.buildMenuStage(showcaseChar || this.activeCharacter, supportChars);
+    } else {
+      this.controls.enabled = true;
+      this.menuParticles = [];
+      this.camera.fov = 48;
+      this.camera.updateProjectionMatrix();
+    }
+  }
+
+  setMenuPreviewCharacter(character) {
+    if (!character) return;
+    this.activeCharacter = character;
+    while (this.companionGroup.children.length > 0) {
+      const child = this.companionGroup.children.pop();
+      this.disposeObject(child);
+    }
+    this.activeCompanion = {
+      character,
+      rig: this.createElemGirl3DMesh(character),
+      wanderTarget: null,
+      wanderTimer: 2,
+      yaw: -0.25
+    };
+    this.companionGroup.add(this.activeCompanion.rig.root);
+    this.companionGroup.position.set(3.25, 0.34, 0.95);
+    this.activeCompanion.rig.root.rotation.y = -0.35;
+    this.activeCompanion.rig.actionTimer = 0.85;
+    this.accentLight.color.set(character.color || '#9be7ff');
+    this.spawnBurst(this.companionGroup.position.clone().setY(1.6), new THREE.Color(character.color || '#d7aaff').getHex());
+  }
+
+  applySettings(nextSettings = {}) {
+    this.userSettings = { ...this.userSettings, ...nextSettings };
+    const { quality, cameraSens, cameraDist } = this.userSettings;
+
+    if (this.renderer) {
+      const maxDpr = quality === 'high' ? 2 : quality === 'medium' ? 1.4 : 1;
+      this.renderer.setPixelRatio(this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, maxDpr));
+      const shadowsOn = !this.isSoftwareGl && quality === 'high';
+      this.renderer.shadowMap.enabled = shadowsOn;
+      if (this.keyLight) this.keyLight.castShadow = shadowsOn;
+    }
+    if (this.controls) {
+      const sens = Math.max(0.4, Math.min(2.2, Number(cameraSens) || 1.0));
+      this.controls.rotateSpeed = sens;
+      this.controls.zoomSpeed = sens;
+      const dist = Math.max(6, Math.min(18, Number(cameraDist) || 10.2));
+      this.controls.minDistance = Math.max(4.0, dist * 0.45);
+      this.controls.maxDistance = Math.max(16, dist * 2.4);
+      if (!this.menuMode) {
+        const dir = this.camera.position.clone().sub(this.controls.target);
+        if (dir.lengthSq() > 0.01) {
+          dir.setLength(dist);
+          this.camera.position.copy(this.controls.target).add(dir);
+        }
+      }
+    }
+  }
+
+  buildMenuStage(showcaseChar, supportChars = []) {
+    this.currentZone = 'menu';
+    this.walkTarget = null;
+    this.waypointMesh.visible = false;
+    this.coins = [];
+    this.interactables = [];
+    this.animatedProps = [];
+    this.menuParticles = [];
+    this.portraitMesh = null;
+
+    while (this.worldGroup.children.length > 0) {
+      const obj = this.worldGroup.children.pop();
+      this.disposeObject(obj);
+    }
+    while (this.residentsGroup.children.length > 0) {
+      const child = this.residentsGroup.children.pop();
+      this.disposeObject(child);
+    }
+    this.residentCompanions = [];
+
+    this.scene.background = new THREE.Color(0x0d091f);
+    this.scene.fog = new THREE.FogExp2(0x0d091f, 0.021);
+    this.hemiLight.color.set(0xbfb5ff);
+    this.hemiLight.groundColor.set(0x281c45);
+    this.keyLight.color.set(0xffe6d0);
+
+    // Night ocean reflection plane around sanctuary island
+    const sea = new THREE.Mesh(
+      new THREE.CircleGeometry(42, 48),
+      new THREE.MeshStandardMaterial({ color: 0x101432, roughness: 0.16, metalness: 0.65 })
+    );
+    sea.rotation.x = -Math.PI / 2;
+    sea.position.y = -0.22;
+    this.worldGroup.add(sea);
+
+    // Hero Sanctuary Dais offset right so left HUD menu never occludes models
+    const stageCenter = new THREE.Vector3(2.35, 0, -0.45);
+    const daisGroup = new THREE.Group();
+    daisGroup.position.copy(stageCenter);
+
+    const obsidianMat = new THREE.MeshStandardMaterial({ color: 0x1a1533, roughness: 0.28, metalness: 0.35 });
+    const marbleMat = new THREE.MeshStandardMaterial({ map: this.textures.marble, color: 0xede6ff, roughness: 0.35, metalness: 0.15 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xffd46b, emissive: 0xff9f2e, emissiveIntensity: 0.25, roughness: 0.22, metalness: 0.88 });
+
+    const outerStep = new THREE.Mesh(new THREE.CylinderGeometry(6.2, 6.7, 0.36, 48), obsidianMat);
+    outerStep.position.y = -0.04;
+    outerStep.receiveShadow = true;
+
+    const innerDais = new THREE.Mesh(new THREE.CylinderGeometry(4.8, 5.1, 0.28, 48), marbleMat);
+    innerDais.position.y = 0.2;
+    innerDais.receiveShadow = true;
+
+    const goldTrim = new THREE.Mesh(new THREE.TorusGeometry(4.82, 0.06, 12, 56), goldMat);
+    goldTrim.rotation.x = Math.PI / 2;
+    goldTrim.position.y = 0.34;
+
+    const innerInlay = new THREE.Mesh(new THREE.RingGeometry(2.4, 2.52, 48), goldMat);
+    innerInlay.rotation.x = -Math.PI / 2;
+    innerInlay.position.y = 0.35;
+
+    daisGroup.add(outerStep, innerDais, goldTrim, innerInlay);
+
+    // Radiant Arch & Double Gyroscopic Elemental Rings at rear of dais
+    const archGroup = new THREE.Group();
+    archGroup.position.set(0, 0.34, -2.6);
+    const archRing = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.14, 16, 48, Math.PI * 1.2), obsidianMat);
+    archRing.rotation.z = -Math.PI * 0.1;
+    archRing.position.y = 2.05;
+    archRing.castShadow = true;
+
+    const portalDisc = new THREE.Mesh(
+      new THREE.CircleGeometry(2.05, 40),
+      new THREE.MeshBasicMaterial({ color: 0x8d63e6, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false })
+    );
+    portalDisc.position.y = 2.05;
+
+    const gyroOuter = new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.045, 10, 48), goldMat);
+    gyroOuter.position.y = 2.05;
+    const gyroInner = new THREE.Mesh(
+      new THREE.TorusGeometry(2.2, 0.04, 10, 44),
+      new THREE.MeshStandardMaterial({ color: 0x7be3ff, emissive: 0x4cc9ff, emissiveIntensity: 0.85, roughness: 0.15, metalness: 0.6 })
+    );
+    gyroInner.position.y = 2.05;
+    archGroup.add(archRing, portalDisc, gyroOuter, gyroInner);
+    daisGroup.add(archGroup);
+    this.animatedProps.push({ mesh: gyroOuter, type: 'spin', speed: 0.42 });
+    this.animatedProps.push({ mesh: gyroInner, type: 'spinY', speed: -0.75 });
+
+    // Orbiting Elemental Pillars & Floating Crystals
+    const crystalColors = [0xff7eb9, 0x7be3ff, 0xffd46b, 0x8de0ad, 0xc39bff];
+    crystalColors.forEach((hex, idx) => {
+      const ang = (idx / crystalColors.length) * Math.PI * 2 + 0.4;
+      const r = 5.45;
+      const cx = Math.cos(ang) * r;
+      const cz = Math.sin(ang) * r;
+      const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 0.72, 12), obsidianMat);
+      plinth.position.set(cx, 0.36, cz);
+      plinth.castShadow = true;
+      const crystal = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.36, 0),
+        new THREE.MeshPhysicalMaterial({ color: hex, emissive: hex, emissiveIntensity: 0.5, roughness: 0.12, metalness: 0.2, clearcoat: 1.0 })
+      );
+      crystal.scale.set(0.75, 1.45, 0.75);
+      crystal.position.set(cx, 1.38, cz);
+      daisGroup.add(plinth, crystal);
+      this.animatedProps.push({ mesh: crystal, type: 'bobSpin', speed: 1.1 + idx * 0.15, baseY: 1.38 + (idx % 2) * 0.15 });
+    });
+
+    // Instanced Sky Starfield Dome
+    const starCount = 110;
+    const starGeo = new THREE.OctahedronGeometry(0.08, 0);
+    const starMat = new THREE.MeshBasicMaterial({ color: 0xf4eeff });
+    const stars = new THREE.InstancedMesh(starGeo, starMat, starCount);
+    const sDummy = new THREE.Object3D();
+    for (let i = 0; i < starCount; i++) {
+      const theta = (i * 2.39996) % (Math.PI * 2);
+      const dist = 14 + (i % 18);
+      const y = 3.5 + ((i * 7) % 14);
+      sDummy.position.set(Math.cos(theta) * dist, y, Math.sin(theta) * dist - 4);
+      sDummy.scale.setScalar(0.6 + (i % 4) * 0.35);
+      sDummy.updateMatrix();
+      stars.setMatrixAt(i, sDummy.matrix);
+    }
+    stars.computeBoundingSphere();
+    this.worldGroup.add(stars);
+    this.animatedProps.push({ mesh: stars, type: 'spinY', speed: 0.03 });
+
+    // Rising Firefly Lumis Motes
+    const moteGeo = new THREE.SphereGeometry(0.065, 8, 8);
+    const moteColors = [0xffd46b, 0x7be3ff, 0xff86d4];
+    for (let i = 0; i < 24; i++) {
+      const mMat = new THREE.MeshBasicMaterial({ color: moteColors[i % moteColors.length], transparent: true, opacity: 0.85 });
+      const mote = new THREE.Mesh(moteGeo, mMat);
+      const ang = Math.random() * Math.PI * 2;
+      const rad = 1.2 + Math.random() * 5.2;
+      const y = 0.4 + Math.random() * 4.2;
+      mote.position.set(stageCenter.x + Math.cos(ang) * rad, y, stageCenter.z + Math.sin(ang) * rad);
+      this.worldGroup.add(mote);
+      this.menuParticles.push({
+        mesh: mote,
+        baseX: stageCenter.x,
+        baseZ: stageCenter.z,
+        radius: rad,
+        angle: ang,
+        speed: 0.25 + Math.random() * 0.35,
+        riseSpeed: 0.4 + Math.random() * 0.55
+      });
+    }
+
+    this.worldGroup.add(daisGroup);
+
+    // Position Player + Showcase Companion heroically on the dais
+    this.playerGroup.position.set(1.55, 0.34, 0.72);
+    this.playerYaw = -0.22;
+    this.playerRig.root.rotation.y = -0.22;
+    this.playerVelY = 0;
+    this.isGrounded = true;
+
+    if (showcaseChar) {
+      this.setMenuPreviewCharacter(showcaseChar);
+    }
+
+    // Add 2 flanking showcase ElemGirls so the title stage feels alive
+    const extras = supportChars.filter(c => !showcaseChar || c.id !== showcaseChar.id).slice(0, 2);
+    const flankSpots = [
+      [4.55, 0.34, -0.95, -0.55],
+      [0.35, 0.34, -1.65, 0.35]
+    ];
+    extras.forEach((char, i) => {
+      const [fx, fy, fz, fyaw] = flankSpots[i];
+      const rig = this.createElemGirl3DMesh(char);
+      rig.root.position.set(fx, fy, fz);
+      rig.root.rotation.y = fyaw;
+      this.residentsGroup.add(rig.root);
+      this.residentCompanions.push({
+        character: char,
+        rig,
+        homeX: fx,
+        homeZ: fz,
+        targetX: fx,
+        targetZ: fz,
+        waitTimer: 99,
+        yaw: fyaw
+      });
+    });
+
+    this.camera.position.set(2.8, 3.2, 8.6);
+    this.camera.lookAt(0.7, 1.4, -0.4);
+  }
+
   populateLivingResidents() {
     while (this.residentsGroup.children.length > 0) {
       const child = this.residentsGroup.children.pop();
@@ -395,6 +685,7 @@ export class ElemWorld3D {
 
   initInput() {
     this.onKeyDown = (e) => {
+      if (this.menuMode) return;
       if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
       this.keys[e.code] = true;
       if (e.code === 'Space') {
@@ -420,6 +711,7 @@ export class ElemWorld3D {
       this.pointerDownPos = { x: e.clientX, y: e.clientY };
     };
     this.onPointerUp = (e) => {
+      if (this.menuMode) return;
       const dx = e.clientX - this.pointerDownPos.x;
       const dy = e.clientY - this.pointerDownPos.y;
       if (Math.hypot(dx, dy) > 8) return;
@@ -429,6 +721,12 @@ export class ElemWorld3D {
       const rect = this.renderer.domElement.getBoundingClientRect();
       _rayOrigin.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       _rayOrigin.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      this.pointerNDC.x = _rayOrigin.x;
+      this.pointerNDC.y = _rayOrigin.y;
+      if (this.menuMode) {
+        this.renderer.domElement.style.cursor = 'default';
+        return;
+      }
       this.raycaster.setFromCamera(_rayOrigin, this.camera);
       const targets = [
         ...this.coins.filter(c => c.active).map(c => c.hitMesh),
@@ -446,13 +744,104 @@ export class ElemWorld3D {
     this.renderer.domElement.addEventListener('pointermove', this.onPointerMove);
   }
 
+  setUpgradeStats(stats = {}) {
+    this.upgradeStats = { ...this.upgradeStats, ...stats };
+  }
+
+  addCameraShake(amount = 0.14) {
+    this.cameraShake = Math.min(0.45, this.cameraShake + amount);
+  }
+
+  emitWorldPopup(worldPos, text, color = '#ffd46b') {
+    if (!this.callbacks.onWorldPopup || !this.camera) return;
+    _hitPoint.copy(worldPos).project(this.camera);
+    if (_hitPoint.z > 1) return;
+    const w = this.mountEl.clientWidth || window.innerWidth;
+    const h = this.mountEl.clientHeight || window.innerHeight;
+    const sx = (_hitPoint.x * 0.5 + 0.5) * w;
+    const sy = (-_hitPoint.y * 0.5 + 0.5) * h;
+    this.callbacks.onWorldPopup(text, sx, sy, color);
+  }
+
+  capturePhoto() {
+    this.renderer.render(this.scene, this.camera);
+    return this.renderer.domElement.toDataURL('image/png');
+  }
+
+  addCircleCollider(x, z, r) {
+    this.colliders.push({ type: 'circle', x, z, r });
+  }
+
+  addBoxCollider(x, z, hw, hd) {
+    this.colliders.push({ type: 'box', x, z, hw, hd });
+  }
+
+  resolveCollisions(pos, actorRadius = 0.45) {
+    const b = this.zoneBounds;
+    pos.x = THREE.MathUtils.clamp(pos.x, -b, b);
+    pos.z = THREE.MathUtils.clamp(pos.z, -b, b);
+
+    for (const col of this.colliders) {
+      if (col.type === 'circle') {
+        const dx = pos.x - col.x;
+        const dz = pos.z - col.z;
+        const minDist = col.r + actorRadius;
+        const dist = Math.hypot(dx, dz);
+        if (dist < minDist) {
+          if (dist > 0.0001) {
+            pos.x = col.x + (dx / dist) * minDist;
+            pos.z = col.z + (dz / dist) * minDist;
+          } else {
+            pos.z = col.z + minDist;
+          }
+        }
+      } else if (col.type === 'box') {
+        const ex = col.hw + actorRadius;
+        const ez = col.hd + actorRadius;
+        const dx = pos.x - col.x;
+        const dz = pos.z - col.z;
+        if (Math.abs(dx) < ex && Math.abs(dz) < ez) {
+          const penX = ex - Math.abs(dx);
+          const penZ = ez - Math.abs(dz);
+          if (penX < penZ) {
+            pos.x += dx >= 0 ? penX : -penX;
+          } else {
+            pos.z += dz >= 0 ? penZ : -penZ;
+          }
+        }
+      }
+    }
+    pos.x = THREE.MathUtils.clamp(pos.x, -b, b);
+    pos.z = THREE.MathUtils.clamp(pos.z, -b, b);
+  }
+
+  groundHeightAt(x, z) {
+    if (this.currentZone === 'menu') return 0.34;
+    if (this.currentZone === 'cafe') {
+      if (x > 9.45 && Math.abs(z) < 11.1) return 0.24;
+      return 0;
+    }
+    if (this.currentZone === 'park') {
+      if ((Math.abs(x - 8.5) < 1.85 || Math.abs(x + 8.5) < 1.85) && Math.abs(z - 1.8) < 2.35) {
+        const t = 1 - Math.abs(z - 1.8) / 2.35;
+        return Math.max(0, Math.sin(t * Math.PI * 0.5) * 0.62);
+      }
+      if (Math.hypot(x, z + 8.5) < 6.4) return 0.06;
+      if (Math.hypot(x + 11.5, z - 10.5) < 2.8) return 0.12;
+      return 0;
+    }
+    if (this.currentZone === 'observatory') {
+      return 0.02;
+    }
+    return 0;
+  }
+
   jump() {
     if (!this.isGrounded) return;
     this.isGrounded = false;
-    this.playerVelY = 7.8;
-    this.spawnBurst(this.playerGroup.position.clone().setY(0.15), 0xffffff);
+    this.playerVelY = this.upgradeStats.jumpVel || 7.8;
+    this.spawnBurst(this.playerGroup.position.clone().setY(this.playerGroup.position.y + 0.15), 0xffffff);
     this.callbacks.onJump?.();
-    // Living pet hops excitedly with you!
     if (this.activeCompanion) {
       this.activeCompanion.rig.actionTimer = 0.55;
     }
@@ -461,8 +850,9 @@ export class ElemWorld3D {
   dash() {
     if (this.dashCooldown > 0) return;
     this.dashTimer = 0.22;
-    this.dashCooldown = 1.4;
-    this.spawnBurst(this.playerGroup.position.clone().setY(0.8), 0x8ae3ff);
+    this.dashCooldown = this.upgradeStats.dashCooldown || 1.4;
+    this.addCameraShake(0.12);
+    this.spawnBurst(this.playerGroup.position.clone().setY(this.playerGroup.position.y + 0.8), 0x8ae3ff);
     this.callbacks.onDash?.();
   }
 
@@ -481,7 +871,20 @@ export class ElemWorld3D {
         best = item;
       }
     }
-    if (best) best.onInteract?.();
+    if (best) {
+      best.onInteract?.();
+      return;
+    }
+    // Pet active companion if close
+    if (this.activeCompanion) {
+      const dc = Math.hypot(this.companionGroup.position.x - px, this.companionGroup.position.z - pz);
+      if (dc < 2.5) {
+        this.activeCompanion.rig.actionTimer = 0.9;
+        this.spawnBurst(this.companionGroup.position.clone().setY(1.4), 0xff86d4);
+        this.emitWorldPopup(this.companionGroup.position.clone().setY(1.9), '♡ +Amistad', '#ff9ad5');
+        this.callbacks.onCompanionPet?.();
+      }
+    }
   }
 
   handleWorldClick(clientX, clientY) {
@@ -560,6 +963,9 @@ export class ElemWorld3D {
     this.coins = [];
     this.interactables = [];
     this.animatedProps = [];
+    this.ambientMotes = [];
+    this.colliders = [];
+    this.fireplaceLight = null;
     this.portraitMesh = null;
 
     while (this.worldGroup.children.length > 0) {
@@ -568,19 +974,161 @@ export class ElemWorld3D {
     }
 
     const spawnZ = zoneId === 'park' ? 5.8 : 2.4;
-    this.playerGroup.position.set(0, 0, spawnZ);
+    const gY = this.groundHeightAt(0, spawnZ);
+    this.playerGroup.position.set(0, gY, spawnZ);
     this.playerVelY = 0;
     this.isGrounded = true;
-    this.companionGroup.position.set(1.5, 0, spawnZ + 0.5);
+    this.companionGroup.position.set(1.5, this.groundHeightAt(1.5, spawnZ + 0.5), spawnZ + 0.5);
 
     if (zoneId === 'house') this.buildHouseZone();
     else if (zoneId === 'cafe') this.buildCafeZone();
     else if (zoneId === 'park') this.buildParkZone();
     else if (zoneId === 'observatory') this.buildObservatoryZone();
 
+    this.spawnAmbientMotes(zoneId);
     this.spawnCoinsForZone(zoneId);
     this.populateLivingResidents();
+    this.refreshStoryMarkers();
     if (this.activeCharacter) this.updatePortraitFrame(this.activeCharacter);
+  }
+
+  spawnAmbientMotes(zoneId) {
+    const colors = zoneId === 'house'
+      ? [0xffd89b, 0xd7aaff]
+      : zoneId === 'cafe'
+        ? [0x7be3ff, 0xffbe7b]
+        : zoneId === 'park'
+          ? [0xff9ad5, 0x8de0ad, 0x7be3ff]
+          : [0x9be7ff, 0xe8dcff];
+    const geo = new THREE.OctahedronGeometry(0.06, 0);
+    const count = 24;
+    const spread = this.zoneBounds * 0.92;
+    for (let i = 0; i < count; i++) {
+      const mat = new THREE.MeshBasicMaterial({ color: colors[i % colors.length], transparent: true, opacity: 0.65 });
+      const m = new THREE.Mesh(geo, mat);
+      const x = (Math.random() * 2 - 1) * spread;
+      const z = (Math.random() * 2 - 1) * spread;
+      const y = 0.6 + Math.random() * 4.2;
+      m.position.set(x, y, z);
+      this.worldGroup.add(m);
+      this.ambientMotes.push({
+        mesh: m,
+        baseX: x,
+        baseZ: z,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.35 + Math.random() * 0.45,
+        sway: 0.6 + Math.random() * 0.9
+      });
+    }
+  }
+
+  setStoryObjective(stepOrNull) {
+    this.storyObjective = stepOrNull;
+    this.refreshStoryMarkers();
+  }
+
+  refreshStoryMarkers() {
+    while (this.storyGroup.children.length > 0) {
+      const child = this.storyGroup.children.pop();
+      this.disposeObject(child);
+    }
+    this.storyAnimated = [];
+    this.interactables = this.interactables.filter(i => !i.isStoryBeacon);
+    this.storyTargetPos = null;
+
+    const obj = this.storyObjective;
+    if (!obj) return;
+
+    if (obj.zone === this.currentZone) {
+      if (obj.type === 'beacon' && obj.pos) {
+        const [bx, bz] = obj.pos;
+        const yOff = this.groundHeightAt(bx, bz);
+        const beacon = this.createStoryBeacon3D();
+        beacon.position.set(bx, yOff, bz);
+        this.storyGroup.add(beacon);
+
+        const hitMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.1, 1.1, 3.2, 10),
+          new THREE.MeshBasicMaterial({ visible: false })
+        );
+        hitMesh.position.y = 1.6;
+        beacon.add(hitMesh);
+        const propRef = {
+          id: obj.beaconId,
+          label: 'Activar Baliza de Historia',
+          isStoryBeacon: true,
+          group: beacon,
+          hitMesh,
+          approachX: bx,
+          approachZ: bz + 1.4,
+          onInteract: () => {
+            this.spawnBurst(beacon.position.clone().setY(1.8), 0xffd46b);
+            this.spawnBurst(beacon.position.clone().setY(2.4), 0xff70c8);
+            this.callbacks.onStoryBeacon?.(obj.beaconId);
+          }
+        };
+        hitMesh.userData.propRef = propRef;
+        this.interactables.push(propRef);
+        this.storyTargetPos = { x: bx, z: bz };
+      } else if (obj.type === 'interact' && obj.targetId) {
+        const target = this.interactables.find(i => i.id === obj.targetId);
+        if (target) {
+          const marker = this.createQuestMarker3D();
+          marker.position.set(target.group.position.x, 4.4, target.group.position.z);
+          this.storyGroup.add(marker);
+          this.storyTargetPos = {
+            x: target.approachX ?? target.group.position.x,
+            z: target.approachZ ?? target.group.position.z
+          };
+        }
+      }
+    } else if (obj.zone) {
+      const portalMap = { house: 'portal-home', cafe: 'portal-cafe', park: 'portal-park', observatory: 'portal-obs' };
+      const portalItem = this.interactables.find(i => i.id === portalMap[obj.zone]);
+      if (portalItem) {
+        const marker = this.createQuestMarker3D(0x7be3ff);
+        marker.position.set(portalItem.group.position.x, 3.6, portalItem.group.position.z);
+        this.storyGroup.add(marker);
+        this.storyTargetPos = {
+          x: portalItem.approachX ?? portalItem.group.position.x,
+          z: portalItem.approachZ ?? portalItem.group.position.z
+        };
+      }
+    }
+  }
+
+  createStoryBeacon3D() {
+    const g = new THREE.Group();
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xffd46b, emissive: 0xffa726, emissiveIntensity: 0.55, roughness: 0.2, metalness: 0.85 });
+    const crystalMat = new THREE.MeshPhysicalMaterial({ color: 0xff86d4, emissive: 0xff47b3, emissiveIntensity: 0.85, roughness: 0.1, clearcoat: 1.0 });
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.15, 0.26, 16), goldMat);
+    base.position.y = 0.13;
+    const beam = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.32, 0.52, 7.5, 16, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xffd46b, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false })
+    );
+    beam.position.y = 3.9;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.05, 10, 28), goldMat);
+    ring.position.y = 1.65;
+    const spire = new THREE.Mesh(new THREE.OctahedronGeometry(0.46, 0), crystalMat);
+    spire.position.y = 1.65;
+    spire.scale.set(0.85, 1.45, 0.85);
+    this.storyAnimated.push({ mesh: spire, baseY: 1.65, speed: 1.7 });
+    this.storyAnimated.push({ mesh: ring, baseY: 1.65, speed: -1.1, isRing: true });
+    g.add(base, beam, ring, spire);
+    return g;
+  }
+
+  createQuestMarker3D(hex = 0xffd46b) {
+    const g = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: 0.85, roughness: 0.18, metalness: 0.6 });
+    const diamond = new THREE.Mesh(new THREE.OctahedronGeometry(0.38, 0), mat);
+    diamond.scale.set(0.8, 1.35, 0.8);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.035, 8, 24), mat);
+    ring.rotation.x = Math.PI / 2;
+    g.add(diamond, ring);
+    this.storyAnimated.push({ mesh: g, baseY: 4.1, speed: 1.8 });
+    return g;
   }
 
   buildHouseZone() {
@@ -643,6 +1191,10 @@ export class ElemWorld3D {
     const hearth = this.createHearth3D();
     hearth.position.set(-2.5, 0, -12.8);
     this.worldGroup.add(hearth);
+    const fireGlow = new THREE.PointLight(0xff8e3c, 1.4, 12, 2);
+    fireGlow.position.set(-2.5, 1.2, -11.5);
+    this.worldGroup.add(fireGlow);
+    this.fireplaceLight = fireGlow;
 
     // Framed Character Portrait above Hearth / Easel
     const easel = new THREE.Group();
@@ -664,8 +1216,9 @@ export class ElemWorld3D {
     sofa.position.set(-8.8, 0, -6.2);
     sofa.rotation.y = Math.PI * 0.25;
     this.worldGroup.add(sofa);
-    this.registerInteractable(sofa, 'sofa', 'Descansar en sofá', -7.2, -4.6, () => {
-      this.callbacks.onPropInteract?.('rest', 'Descansaron juntas junto a la chimenea');
+    this.addCircleCollider(-8.8, -6.2, 1.35);
+    this.registerInteractable(sofa, 'sofa', 'Descansar en sofá', -7.0, -4.4, () => {
+      this.callbacks.onPropInteract?.('rest', 'Descansaron juntas junto a la chimenea', 'sofa');
     });
 
     // Cozy Elemental Canopy Bed (Left-South Alcove)
@@ -673,24 +1226,27 @@ export class ElemWorld3D {
     bed.position.set(-10.2, 0, 5.5);
     bed.rotation.y = Math.PI * 0.5;
     this.worldGroup.add(bed);
+    this.addBoxCollider(-10.2, 5.5, 1.3, 1.6);
     this.registerInteractable(bed, 'bed', 'Siesta reparadora', -7.8, 5.5, () => {
-      this.callbacks.onPropInteract?.('rest', '¡Energía al máximo tras descansar en la cama elemental!');
+      this.callbacks.onPropInteract?.('rest', '¡Energía al máximo tras descansar en la cama elemental!', 'bed');
     });
 
     // Snack Table & Kitchenette (North-East)
     const table = this.createSnackTable3D();
     table.position.set(8.2, 0, -7.2);
     this.worldGroup.add(table);
+    this.addCircleCollider(8.2, -7.2, 1.05);
     this.registerInteractable(table, 'table', 'Merendar juntas', 6.8, -5.8, () => {
-      this.callbacks.onPropInteract?.('feed', 'Compartieron una deliciosa merienda (+10 Lumis)');
+      this.callbacks.onPropInteract?.('feed', 'Compartieron una deliciosa merienda (+10 Lumis)', 'table');
     });
 
     // Music Synthesizer Corner (Play Bonus)
     const synth = this.createMusicSynth3D();
     synth.position.set(1.5, 0, -8.5);
     this.worldGroup.add(synth);
+    this.addBoxCollider(1.5, -8.5, 1.25, 0.75);
     this.registerInteractable(synth, 'synth', 'Tocar melodía', 1.5, -6.6, () => {
-      this.callbacks.onPropInteract?.('play', '¡Tocaron una melodía luminosa juntas! (+25 Lumis)');
+      this.callbacks.onPropInteract?.('play', '¡Tocaron una melodía luminosa juntas! (+25 Lumis)', 'synth');
     });
 
     // Potted Plants around corners
@@ -698,6 +1254,7 @@ export class ElemWorld3D {
       const plant = this.createPottedPlant3D(col);
       plant.position.set(px, 0, pz);
       this.worldGroup.add(plant);
+      this.addCircleCollider(px, pz, 0.65);
     });
 
     // Two Home Portals (Café Estelar & Parque Elemental)
@@ -739,8 +1296,9 @@ export class ElemWorld3D {
     const cafeBuilding = this.createCafeBuilding3D();
     cafeBuilding.position.set(-2, 0, -14.2);
     this.worldGroup.add(cafeBuilding);
+    this.addBoxCollider(-2, -15.2, 6.2, 2.4);
     this.registerInteractable(cafeBuilding, 'cafe-counter', 'Barra Café Estelar', -2, -10.5, () => {
-      this.callbacks.onPropInteract?.('feed', 'Disfrutaron café y pastelería estelar (+25 Lumis)');
+      this.callbacks.onPropInteract?.('feed', 'Disfrutaron café y pastelería estelar (+25 Lumis)', 'cafe-counter');
     });
 
     // Waterfront Canal & Wooden Pier along East Edge
@@ -751,6 +1309,7 @@ export class ElemWorld3D {
     canal.rotation.x = -Math.PI / 2;
     canal.position.set(17.5, 0.02, 0);
     this.worldGroup.add(canal);
+    this.addBoxCollider(19.5, 0, 4.6, 26);
 
     const pier = new THREE.Mesh(
       new THREE.BoxGeometry(5.5, 0.25, 22),
@@ -765,8 +1324,9 @@ export class ElemWorld3D {
     jukebox.position.set(12.4, 0.24, -4.5);
     jukebox.rotation.y = -Math.PI * 0.5;
     this.worldGroup.add(jukebox);
+    this.addCircleCollider(12.4, -4.5, 0.75);
     this.registerInteractable(jukebox, 'jukebox', 'Escenario Musical del Muelle', 10.2, -4.5, () => {
-      this.callbacks.onPropInteract?.('play', '¡Bailaron música estelar junto al canal! (+25 Lumis)');
+      this.callbacks.onPropInteract?.('play', '¡Bailaron música estelar junto al canal! (+25 Lumis)', 'jukebox');
     });
 
     // 6 Bistro Sets spread across Terrace
@@ -774,6 +1334,7 @@ export class ElemWorld3D {
       const bistro = this.createBistroSet3D();
       bistro.position.set(x, 0, z);
       this.worldGroup.add(bistro);
+      this.addCircleCollider(x, z, 0.85);
     });
 
     // Warm Iron Streetlamps
@@ -781,6 +1342,7 @@ export class ElemWorld3D {
       const lamp = this.createStreetLamp3D();
       lamp.position.set(lx, 0, lz);
       this.worldGroup.add(lamp);
+      this.addCircleCollider(lx, lz, 0.45);
     });
 
     this.placeTreeRing(23, 28, 0x3f8f7c);
@@ -827,7 +1389,7 @@ export class ElemWorld3D {
     meadow.receiveShadow = true;
     this.worldGroup.add(meadow);
 
-    // Winding Shimmering Elemental Stream
+    // Winding Shimmering Elemental Stream (3 collider segments leaving x = ±8.5 bridges open)
     const stream = new THREE.Mesh(
       new THREE.PlaneGeometry(52, 3.6),
       new THREE.MeshPhysicalMaterial({ color: 0x56d8f5, roughness: 0.08, clearcoat: 1.0, transparent: true, opacity: 0.84 })
@@ -835,6 +1397,9 @@ export class ElemWorld3D {
     stream.rotation.x = -Math.PI / 2;
     stream.position.set(0, 0.025, 1.8);
     this.worldGroup.add(stream);
+    this.addBoxCollider(-17.8, 1.8, 7.2, 1.1);
+    this.addBoxCollider(0, 1.8, 6.4, 1.1);
+    this.addBoxCollider(17.8, 1.8, 7.2, 1.1);
 
     // Two Wooden Arched Bridges spanning the Stream
     [-8.5, 8.5].forEach(bx => {
@@ -855,8 +1420,9 @@ export class ElemWorld3D {
     const fountain = this.createFountain3D();
     fountain.position.set(0, 0, -8.5);
     this.worldGroup.add(fountain);
+    this.addCircleCollider(0, -8.5, 2.35);
     this.registerInteractable(fountain, 'fountain', 'Fuente Elemental', 0, -5.0, () => {
-      this.callbacks.onPropInteract?.('park', 'Pidieron un deseo en la Fuente Elemental (+25 Lumis)');
+      this.callbacks.onPropInteract?.('park', 'Pidieron un deseo en la Fuente Elemental (+25 Lumis)', 'fountain');
     });
 
     // Botanical Gazebo Pavilion (South-West Sanctuary)
@@ -864,7 +1430,7 @@ export class ElemWorld3D {
     gazebo.position.set(-11.5, 0, 10.5);
     this.worldGroup.add(gazebo);
     this.registerInteractable(gazebo, 'gazebo', 'Descansar en Glorieta', -9.0, 9.5, () => {
-      this.callbacks.onPropInteract?.('rest', 'Disfrutaron de la brisa en la glorieta botánica');
+      this.callbacks.onPropInteract?.('rest', 'Disfrutaron de la brisa en la glorieta botánica', 'gazebo');
     });
 
     // 4 Park Benches
@@ -873,6 +1439,7 @@ export class ElemWorld3D {
       bench.position.set(x, 0, z);
       bench.rotation.y = rot;
       this.worldGroup.add(bench);
+      this.addCircleCollider(x, z, 0.9);
     });
 
     // Instanced Luminous Flora & Glowing Mushrooms
@@ -963,8 +1530,9 @@ export class ElemWorld3D {
     armillary.scale.setScalar(1.35);
     armillary.position.set(0, 0, -4.5);
     this.worldGroup.add(armillary);
+    this.addCircleCollider(0, -4.5, 1.85);
     this.registerInteractable(armillary, 'armillary', 'Esfera Armilar Central', 0, -0.5, () => {
-      this.callbacks.onPropInteract?.('observatory', 'Sintonizaron la Esfera Armilar (+25 Lumis)');
+      this.callbacks.onPropInteract?.('observatory', 'Sintonizaron la Esfera Armilar (+25 Lumis)', 'armillary');
     });
 
     // Twin Flanking Astronomical Dome Pavilions + Telescopes
@@ -973,12 +1541,14 @@ export class ElemWorld3D {
       dome.position.set(dx, 0, dz);
       dome.rotation.y = rot;
       this.worldGroup.add(dome);
+      this.addCircleCollider(dx, dz, 2.75);
       const scope = this.createTelescope3D();
       scope.position.set(dx * 0.68, 0, dz + 3.2);
       scope.rotation.y = rot;
       this.worldGroup.add(scope);
+      this.addCircleCollider(dx * 0.68, dz + 3.2, 0.85);
       this.registerInteractable(scope, `scope-${idx}`, 'Observar las Estrellas', dx * 0.68, dz + 5.2, () => {
-        this.callbacks.onPropInteract?.('observatory', '¡Descubrieron una constelación de Lumina! (+25 Lumis)');
+        this.callbacks.onPropInteract?.('observatory', '¡Descubrieron una constelación de Lumina! (+25 Lumis)', `scope-${idx}`);
       });
     });
 
@@ -1433,7 +2003,7 @@ export class ElemWorld3D {
 
   spawnCoinsForZone(zoneId) {
     const spots = zoneId === 'house'
-      ? [[-6.5, -2.5], [5.2, -3.6], [0, -5.5], [-8.5, 4.5], [8.5, 3.8], [-3.2, 7.2], [4.5, 8.2], [-9.2, -9.2], [1.2, 2.2], [9.8, -8.5], [-1.5, -10.2]]
+      ? [[-6.5, -2.5], [5.2, -3.6], [0, -5.5], [-8.5, 4.5], [8.5, 3.8], [-3.2, 7.2], [4.5, 8.2], [-9.2, -9.2], [2.8, 3.4], [9.8, -8.5], [-1.5, -10.2]]
       : zoneId === 'cafe'
         ? [[-10.5, -9.5], [8.5, -9.5], [-12.5, 0], [12.4, 2.5], [12.4, -8.5], [-7.2, 8.2], [6.5, 8.2], [0, -7.2], [0, 12.2], [-15.5, 6.2], [7.2, -2.5], [-4.5, 13.5], [12.4, 6.2]]
         : zoneId === 'park'
@@ -1476,7 +2046,7 @@ export class ElemWorld3D {
     if (this.activeCompanion) {
       this.activeCompanion.rig.actionTimer = 0.55;
     }
-    this.callbacks.onCoinCollect?.(coin.isRare);
+    this.callbacks.onCoinCollect?.(coin.isRare, coin.group.position.clone());
   }
 
   spawnBurst(origin, hexColor) {
@@ -1554,6 +2124,65 @@ export class ElemWorld3D {
   }
 
   update(dt, elapsed) {
+    if (this.menuMode) {
+      // Animated 3D Title Showcase Loop
+      this.animateCharacterRig(this.playerRig, false, 1.0, dt, elapsed);
+      if (this.activeCompanion) {
+        this.menuCheerTimer -= dt;
+        if (this.menuCheerTimer <= 0) {
+          this.activeCompanion.rig.actionTimer = 0.85;
+          this.menuCheerTimer = 4.6;
+        }
+        this.animateCharacterRig(this.activeCompanion.rig, false, 1.0, dt, elapsed + 0.7);
+      }
+      for (const res of this.residentCompanions) {
+        this.animateCharacterRig(res.rig, false, 0.9, dt, elapsed + res.homeX);
+      }
+      for (const ap of this.animatedProps) {
+        if (ap.type === 'spin') ap.mesh.rotation.z += dt * ap.speed;
+        else if (ap.type === 'spinY') ap.mesh.rotation.y += dt * ap.speed;
+        else if (ap.type === 'bobSpin') {
+          ap.mesh.rotation.y += dt * ap.speed;
+          ap.mesh.position.y = ap.baseY + Math.sin(elapsed * 2.1 + ap.speed) * 0.18;
+        }
+      }
+      for (const mp of this.menuParticles) {
+        mp.angle += dt * mp.speed;
+        mp.mesh.position.x = mp.baseX + Math.cos(mp.angle) * mp.radius;
+        mp.mesh.position.z = mp.baseZ + Math.sin(mp.angle) * mp.radius;
+        mp.mesh.position.y += dt * mp.riseSpeed;
+        if (mp.mesh.position.y > 4.8) mp.mesh.position.y = 0.35;
+      }
+      for (let i = this.particles.length - 1; i >= 0; i--) {
+        const pt = this.particles[i];
+        pt.life -= dt;
+        if (pt.life <= 0) {
+          this.worldGroup.remove(pt.mesh);
+          this.particles.splice(i, 1);
+        } else {
+          pt.vy -= 7.5 * dt;
+          pt.mesh.position.x += pt.vx * dt;
+          pt.mesh.position.y += pt.vy * dt;
+          pt.mesh.position.z += pt.vz * dt;
+          pt.mesh.scale.setScalar(pt.life / 0.6);
+        }
+      }
+      // Smooth Cinematic Camera Sweep + Subtle Pointer Parallax
+      const targetCamX = 2.7 + Math.sin(elapsed * 0.24) * 1.45 + this.pointerNDC.x * 0.95;
+      const targetCamY = 3.15 + Math.sin(elapsed * 0.36) * 0.28 - this.pointerNDC.y * 0.45;
+      const targetCamZ = 8.4 + Math.cos(elapsed * 0.2) * 0.55;
+      this.camera.position.x = THREE.MathUtils.damp(this.camera.position.x, targetCamX, 3.2, dt);
+      this.camera.position.y = THREE.MathUtils.damp(this.camera.position.y, targetCamY, 3.2, dt);
+      this.camera.position.z = THREE.MathUtils.damp(this.camera.position.z, targetCamZ, 3.2, dt);
+      this.camera.lookAt(0.75, 1.38, -0.45);
+      this.accentLight.position.set(
+        2.35 + Math.cos(elapsed * 0.8) * 1.8,
+        2.8,
+        -0.45 + Math.sin(elapsed * 0.8) * 1.8
+      );
+      return;
+    }
+
     if (this.dashCooldown > 0) this.dashCooldown = Math.max(0, this.dashCooldown - dt);
 
     // 1. Player Movement (WASD + Sprint + Dash + Jump + Click-to-walk)
@@ -1564,12 +2193,13 @@ export class ElemWorld3D {
     if (this.keys['KeyD'] || this.keys['ArrowRight']) _moveVec.x += 1;
 
     this.isSprinting = Boolean(this.keys['ShiftLeft'] || this.keys['ShiftRight']);
-    const baseSpeed = this.isSprinting ? 9.0 : 5.5;
+    const speedMult = this.upgradeStats.speedMult || 1.0;
+    const baseSpeed = (this.isSprinting ? 9.0 : 5.5) * speedMult;
     let playerMoving = false;
 
     if (this.dashTimer > 0) {
       this.dashTimer -= dt;
-      const dashSpeed = 16.5;
+      const dashSpeed = 16.5 * speedMult;
       this.playerGroup.position.x += Math.sin(this.playerYaw) * dashSpeed * dt;
       this.playerGroup.position.z += Math.cos(this.playerYaw) * dashSpeed * dt;
       playerMoving = true;
@@ -1604,19 +2234,49 @@ export class ElemWorld3D {
       }
     }
 
-    // Jump vertical physics
+    // Solid obstacle resolution + elevation over bridges & piers
+    this.resolveCollisions(this.playerGroup.position, 0.48);
+    const floorY = this.groundHeightAt(this.playerGroup.position.x, this.playerGroup.position.z);
+
     if (!this.isGrounded) {
       this.playerVelY -= 22 * dt;
       this.playerGroup.position.y += this.playerVelY * dt;
-      if (this.playerGroup.position.y <= 0) {
-        this.playerGroup.position.y = 0;
+      if (this.playerGroup.position.y <= floorY) {
+        this.playerGroup.position.y = floorY;
         this.playerVelY = 0;
         this.isGrounded = true;
+        this.addCameraShake(0.06);
+        this.spawnBurst(this.playerGroup.position.clone().setY(floorY + 0.08), 0xe6dcff);
+        this.callbacks.onLand?.();
+      }
+    } else {
+      this.playerGroup.position.y = THREE.MathUtils.damp(this.playerGroup.position.y, floorY, 16, dt);
+    }
+
+    this.playerShadow.position.y = floorY - this.playerGroup.position.y + 0.02;
+    this.idleTime = playerMoving ? 0 : this.idleTime + dt;
+
+    // Footstep sound & Sprint/Dash Particle Trails
+    if (playerMoving && this.isGrounded) {
+      this.stepAudioTimer -= dt;
+      if (this.stepAudioTimer <= 0) {
+        this.stepAudioTimer = this.isSprinting || this.dashTimer > 0 ? 0.23 : 0.36;
+        this.callbacks.onStep?.(this.isSprinting || this.dashTimer > 0);
+      }
+      if (this.isSprinting || this.dashTimer > 0) {
+        this.trailTimer -= dt;
+        if (this.trailTimer <= 0) {
+          this.trailTimer = 0.07;
+          const m = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.065, 0),
+            new THREE.MeshBasicMaterial({ color: this.dashTimer > 0 ? 0x7be3ff : 0xe9ddff })
+          );
+          m.position.set(this.playerGroup.position.x, floorY + 0.14, this.playerGroup.position.z);
+          this.worldGroup.add(m);
+          this.particles.push({ mesh: m, vx: (Math.random() - 0.5) * 0.8, vy: 0.9, vz: (Math.random() - 0.5) * 0.8, life: 0.35 });
+        }
       }
     }
-    this.playerShadow.position.y = -this.playerGroup.position.y + 0.02;
-    this.clampTarget(this.playerGroup.position);
-    this.idleTime = playerMoving ? 0 : this.idleTime + dt;
 
     // Player rig turning & animation
     let pDiff = this.playerYaw - this.playerRig.root.rotation.y;
@@ -1632,7 +2292,7 @@ export class ElemWorld3D {
       this.camera.updateProjectionMatrix();
     }
 
-    // 2. Living Active Companion AI (Follows player, orbits curiously when idle!)
+    // 2. Living Active Companion AI (Follows player smoothly + respects elevation & colliders)
     if (this.activeCompanion) {
       const comp = this.activeCompanion;
       let goalX = this.playerGroup.position.x - Math.sin(this.playerYaw) * 1.4 + Math.cos(this.playerYaw) * 1.0;
@@ -1659,19 +2319,22 @@ export class ElemWorld3D {
       const dist = Math.hypot(dx, dz);
       let petMoving = false;
       if (dist > 0.22) {
-        const petSpeed = Math.min(8.2, Math.max(3.6, dist * 2.8));
+        const petSpeed = Math.min(8.8, Math.max(3.6, dist * 2.8));
         const step = Math.min(dist, petSpeed * dt);
         this.companionGroup.position.x += (dx / dist) * step;
         this.companionGroup.position.z += (dz / dist) * step;
         comp.yaw = Math.atan2(dx, dz);
         petMoving = true;
       } else {
-        // Face player gently when idle near player
         comp.yaw = Math.atan2(
           this.playerGroup.position.x - this.companionGroup.position.x,
           this.playerGroup.position.z - this.companionGroup.position.z
         );
       }
+
+      this.resolveCollisions(this.companionGroup.position, 0.36);
+      const petFloorY = this.groundHeightAt(this.companionGroup.position.x, this.companionGroup.position.z);
+      this.companionGroup.position.y = THREE.MathUtils.damp(this.companionGroup.position.y, petFloorY, 14, dt);
 
       let cDiff = comp.yaw - comp.rig.root.rotation.y;
       while (cDiff > Math.PI) cDiff -= Math.PI * 2;
@@ -1702,6 +2365,8 @@ export class ElemWorld3D {
           res.waitTimer = 2.5 + Math.random() * 3.5;
         }
       }
+      this.resolveCollisions(res.rig.root.position, 0.36);
+      res.rig.root.position.y = this.groundHeightAt(res.rig.root.position.x, res.rig.root.position.z);
       let rDiff = res.yaw - res.rig.root.rotation.y;
       while (rDiff > Math.PI) rDiff -= Math.PI * 2;
       while (rDiff < -Math.PI) rDiff += Math.PI * 2;
@@ -1709,20 +2374,28 @@ export class ElemWorld3D {
       this.animateCharacterRig(res.rig, moving, 0.85, dt, elapsed + res.homeX);
     }
 
-    // 4. Camera Follow & Accent Light
-    _targetFollow.set(this.playerGroup.position.x, 1.15 + this.playerGroup.position.y * 0.4, this.playerGroup.position.z);
+    // 4. Camera Follow, Camera Shake & Fireplace Flicker
+    if (this.cameraShake > 0) this.cameraShake = Math.max(0, this.cameraShake - dt * 1.4);
+    const shakeX = this.cameraShake > 0 ? (Math.random() - 0.5) * this.cameraShake : 0;
+    const shakeY = this.cameraShake > 0 ? (Math.random() - 0.5) * this.cameraShake : 0;
+    _targetFollow.set(this.playerGroup.position.x + shakeX, 1.15 + this.playerGroup.position.y * 0.45 + shakeY, this.playerGroup.position.z);
     this.controls.target.lerp(_targetFollow, Math.min(1, dt * 7));
     this.controls.update();
-    this.accentLight.position.set(this.companionGroup.position.x, 3.0, this.companionGroup.position.z);
+    this.accentLight.position.set(this.companionGroup.position.x, this.companionGroup.position.y + 3.0, this.companionGroup.position.z);
+    if (this.fireplaceLight) {
+      this.fireplaceLight.intensity = 1.25 + Math.sin(elapsed * 10.5) * 0.22 + Math.cos(elapsed * 6.3) * 0.15;
+    }
 
-    // 5. Coins Spin & Proximity Pickup
+    // 5. Coins Spin & Magnetic Pickup Radius
+    const pickupRad = this.upgradeStats.pickupRadius || 1.4;
     for (const coin of this.coins) {
       if (coin.active) {
         coin.group.rotation.y = elapsed * 2.4 + coin.phase;
-        coin.group.position.y = 0.85 + Math.sin(elapsed * 3.2 + coin.phase) * 0.12;
+        const baseY = this.groundHeightAt(coin.group.position.x, coin.group.position.z) + 0.85;
+        coin.group.position.y = baseY + Math.sin(elapsed * 3.2 + coin.phase) * 0.12;
         const dPlayer = Math.hypot(coin.group.position.x - this.playerGroup.position.x, coin.group.position.z - this.playerGroup.position.z);
         const dPet = Math.hypot(coin.group.position.x - this.companionGroup.position.x, coin.group.position.z - this.companionGroup.position.z);
-        if (dPlayer < 1.35 || dPet < 1.15) {
+        if (dPlayer < pickupRad || dPet < Math.max(1.15, pickupRad * 0.82)) {
           this.collectCoin(coin);
         }
       } else {
@@ -1734,13 +2407,31 @@ export class ElemWorld3D {
       }
     }
 
-    // 6. Animated Props & Particles
+    // 6. Animated Props, Ambient Motes & Particles
     for (const ap of this.animatedProps) {
       if (ap.type === 'spin') ap.mesh.rotation.z += dt * ap.speed;
       else if (ap.type === 'spinY') ap.mesh.rotation.y += dt * ap.speed;
       else if (ap.type === 'bobSpin') {
         ap.mesh.rotation.y += dt * ap.speed;
         ap.mesh.position.y = ap.baseY + Math.sin(elapsed * 2.2) * 0.14;
+      }
+    }
+
+    for (const am of this.ambientMotes) {
+      am.mesh.position.x = am.baseX + Math.sin(elapsed * am.speed + am.phase) * am.sway;
+      am.mesh.position.z = am.baseZ + Math.cos(elapsed * am.speed * 0.8 + am.phase) * am.sway;
+      am.mesh.position.y += dt * 0.28;
+      am.mesh.rotation.y += dt * 1.4;
+      if (am.mesh.position.y > 5.0) am.mesh.position.y = 0.45;
+    }
+
+    for (const sa of this.storyAnimated) {
+      if (sa.isRing) {
+        sa.mesh.rotation.x = Math.sin(elapsed * 1.4) * 0.55;
+        sa.mesh.rotation.y += dt * sa.speed;
+      } else {
+        sa.mesh.rotation.y += dt * sa.speed;
+        sa.mesh.position.y = sa.baseY + Math.sin(elapsed * 3.0) * 0.22;
       }
     }
 
@@ -1759,7 +2450,7 @@ export class ElemWorld3D {
       }
     }
 
-    // 7. Throttled HUD State Callback (nearest prompt + radar + dash readiness)
+    // 7. Throttled HUD State Callback (nearest prompt + objective distance + radar + dash)
     this.hudTickTimer += dt;
     if (this.hudTickTimer >= 0.08) {
       this.hudTickTimer = 0;
@@ -1776,15 +2467,27 @@ export class ElemWorld3D {
           nearestLabel = item.label;
         }
       }
+      if (!nearestLabel && this.activeCompanion && this.activeCharacter) {
+        const dc = Math.hypot(this.companionGroup.position.x - px, this.companionGroup.position.z - pz);
+        if (dc < 2.4) {
+          nearestLabel = `Acariciar a ${this.activeCharacter.name}`;
+        }
+      }
+      const storyDist = this.storyTargetPos
+        ? Math.round(Math.hypot(this.storyTargetPos.x - px, this.storyTargetPos.z - pz))
+        : null;
+      const dashMax = this.upgradeStats.dashCooldown || 1.4;
       this.callbacks.onFrameState?.({
         nearestPrompt: nearestLabel,
         dashReady: this.dashCooldown <= 0,
-        dashRatio: 1 - this.dashCooldown / 1.4,
+        dashRatio: 1 - this.dashCooldown / dashMax,
         bounds: this.zoneBounds,
         player: { x: px, z: pz, yaw: this.playerYaw },
         companion: { x: this.companionGroup.position.x, z: this.companionGroup.position.z },
         coins: this.coins.filter(c => c.active).map(c => ({ x: c.group.position.x, z: c.group.position.z, rare: c.isRare })),
-        residents: this.residentCompanions.map(r => ({ x: r.rig.root.position.x, z: r.rig.root.position.z }))
+        residents: this.residentCompanions.map(r => ({ x: r.rig.root.position.x, z: r.rig.root.position.z })),
+        storyTarget: this.storyTargetPos,
+        storyDistance: storyDist
       });
     }
   }

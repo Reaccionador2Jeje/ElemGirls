@@ -18,94 +18,258 @@
     <p>El contexto WebGL se ha suspendido temporalmente.</p>
   </div>
 
-  <!-- Compact Top HUD Bar -->
-  <header class="hud-topbar">
-    <a class="brand" href="#">Elem<span>Girls</span></a>
+  <!-- Animated 3D Start Menu Overlay (Left Flank, 3D Showcase Clear on Right) -->
+  <section id="start-menu" class="start-menu" aria-label="Menú principal">
+    <div class="start-scrim" aria-hidden="true"></div>
+    <div class="start-panel">
+      <div class="menu-header">
+        <p class="menu-kicker">Ciudad de Lumina · Campaña 3D</p>
+        <h1 class="menu-title">Elem<span>Girls</span></h1>
+        <p class="menu-subtitle">Explora cuatro distritos, cumple misiones en 3D y forma vínculos con las 100 compañeras.</p>
+      </div>
 
-    <div class="hud-companion" id="hud-companion">
-      <img id="hud-portrait" class="hud-portrait" src="./characters/EG-001.svg" alt="Lúmina-7" referrerpolicy="no-referrer">
-      <div class="hud-meta">
-        <div class="hud-title-row">
-          <strong id="hud-name">Lúmina-7</strong>
-          <span class="hud-sep" aria-hidden="true">·</span>
-          <span id="hud-level" class="tabular">Nivel 1</span>
-          <span class="hud-sep" aria-hidden="true">·</span>
-          <span id="hud-xp" class="tabular">0/100 XP</span>
+      <!-- View 1: Main Start Menu -->
+      <div id="menu-view-home" class="menu-view">
+        <div class="menu-actions">
+          <button class="menu-btn primary" id="btn-menu-continue" type="button">
+            <span class="menu-btn-label">Continuar</span>
+            <span class="menu-btn-meta tabular" id="continue-meta">Sin partida guardada</span>
+          </button>
+          <button class="menu-btn" id="btn-menu-create" type="button">
+            <span class="menu-btn-label">Crear nueva partida</span>
+            <span class="menu-btn-meta">Personaliza exploradora, compañera y ritmo</span>
+          </button>
+          <button class="menu-btn" id="btn-menu-settings" type="button">
+            <span class="menu-btn-label">Configurar juego</span>
+            <span class="menu-btn-meta">Audio, gráficos 3D, cámara e interfaz</span>
+          </button>
         </div>
-        <div class="hud-stats-line tabular" id="hud-stats">
-          <span>Hambre 85%</span>
-          <span>Energía 85%</span>
-          <span>Felicidad 85%</span>
-          <span>Amistad 15%</span>
+
+        <div class="menu-foot">
+          <button class="menu-foot-btn" id="btn-menu-audio" type="button">Sonido activo</button>
+          <span class="menu-foot-sep" aria-hidden="true">·</span>
+          <span class="menu-foot-hint">Controles: WASD · Shift · Espacio · Q · E</span>
+        </div>
+      </div>
+
+      <!-- View 2: Create New Game -->
+      <div id="menu-view-create" class="menu-view hidden">
+        <h2 class="menu-subhead">Crear nueva partida</h2>
+
+        <label class="field-group" for="create-player-name">
+          <span class="field-label">Nombre de exploradora</span>
+          <input id="create-player-name" class="field-input" type="text" maxlength="20" placeholder="Exploradora" value="Exploradora">
+        </label>
+
+        <div class="field-group">
+          <span class="field-label">Elige tu mascota inicial (vista previa en vivo 3D)</span>
+          <div id="create-starter-grid" class="starter-grid"></div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Ritmo de aventura</span>
+          <div class="seg-group" id="create-difficulty-group">
+            <button class="seg-btn" data-diff="relaxed" type="button">Relajado</button>
+            <button class="seg-btn active" data-diff="standard" type="button">Estándar</button>
+            <button class="seg-btn" data-diff="challenge" type="button">Desafío</button>
+          </div>
+          <p class="field-hint" id="create-diff-desc">Empiezas desde cero (0 Lumis, Nivel 1) con progresión clásica.</p>
+        </div>
+
+        <p class="menu-warn hidden" id="create-overwrite-note">Ya existe una partida guardada; al comenzar se iniciará una nueva.</p>
+
+        <div class="menu-row-actions">
+          <button class="menu-cta" id="btn-create-start" type="button">Comenzar aventura</button>
+          <button class="menu-back" id="btn-create-back" type="button">Volver</button>
+        </div>
+      </div>
+
+      <!-- View 3: Configure Game -->
+      <div id="menu-view-settings" class="menu-view hidden">
+        <h2 class="menu-subhead">Configurar juego</h2>
+
+        <div class="field-group">
+          <div class="field-row">
+            <span class="field-label">Audio y volumen</span>
+            <button class="mini-toggle" id="set-audio-mute" type="button">Sonido activo</button>
+          </div>
+          <div class="slider-row">
+            <input id="set-audio-volume" type="range" min="0" max="100" step="5" value="75" aria-label="Volumen general">
+            <span class="slider-val tabular" id="set-audio-val">75%</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Calidad gráfica 3D</span>
+          <div class="seg-group" id="set-quality-group">
+            <button class="seg-btn active" data-quality="high" type="button">Alta</button>
+            <button class="seg-btn" data-quality="medium" type="button">Media</button>
+            <button class="seg-btn" data-quality="low" type="button">Fluida</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-row">
+            <span class="field-label">Distancia de cámara</span>
+            <span class="slider-val tabular" id="set-cam-dist-val">10.2 m</span>
+          </div>
+          <input id="set-cam-dist" type="range" min="7" max="15" step="0.4" value="10.2" aria-label="Distancia de cámara">
+        </div>
+
+        <div class="field-group">
+          <div class="field-row">
+            <span class="field-label">Sensibilidad de giro</span>
+            <span class="slider-val tabular" id="set-cam-sens-val">1.0x</span>
+          </div>
+          <input id="set-cam-sens" type="range" min="0.5" max="2.0" step="0.1" value="1.0" aria-label="Sensibilidad de cámara">
+        </div>
+
+        <div class="field-group check-list">
+          <label class="check-item">
+            <input id="set-music-enabled" type="checkbox" checked>
+            <span>Música ambiental</span>
+          </label>
+          <label class="check-item">
+            <input id="set-show-radar" type="checkbox" checked>
+            <span>Mostrar radar de distrito</span>
+          </label>
+          <label class="check-item">
+            <input id="set-show-hints" type="checkbox" checked>
+            <span>Mostrar guía rápida de controles</span>
+          </label>
+        </div>
+
+        <div class="menu-row-actions">
+          <button class="menu-cta" id="btn-settings-save" type="button">Guardar y volver</button>
+          <button class="menu-back" id="btn-settings-reset" type="button">Restablecer</button>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="hud-actions">
-      <!-- Compact Dropdown Zone Switcher (Never blocks center 3D scene) -->
-      <div class="zone-picker" id="zone-picker">
-        <button class="hud-btn zone-toggle" id="btn-zone-toggle" type="button" aria-expanded="false" aria-controls="zone-menu">
-          <span id="current-zone-label">Casa Elemental</span>
-          <span aria-hidden="true">▾</span>
-        </button>
-        <div class="zone-menu hidden" id="zone-menu" role="menu">
-          <button class="zone-option active" data-zone="house" type="button" role="menuitem">Casa Elemental</button>
-          <button class="zone-option" data-zone="cafe" type="button" role="menuitem">Café Estelar</button>
-          <button class="zone-option" data-zone="park" type="button" role="menuitem">Parque Elemental</button>
-          <button class="zone-option" data-zone="observatory" type="button" role="menuitem">Observatorio Lumínico</button>
+  <!-- Active Gameplay HUD Wrapper (Hidden during 3D Start Menu) -->
+  <div id="game-hud" class="hidden">
+    <!-- Compact Top HUD Bar -->
+    <header class="hud-topbar">
+      <a class="brand" href="#">Elem<span>Girls</span></a>
+
+      <div class="hud-companion" id="hud-companion">
+        <img id="hud-portrait" class="hud-portrait" src="./characters/EG-001.svg" alt="Lúmina-7" referrerpolicy="no-referrer">
+        <div class="hud-meta">
+          <div class="hud-title-row">
+            <strong id="hud-name">Lúmina-7</strong>
+            <span class="hud-sep" aria-hidden="true">·</span>
+            <span id="hud-level" class="tabular">Nivel 1</span>
+            <span class="hud-sep" aria-hidden="true">·</span>
+            <span id="hud-xp" class="tabular">0/100 XP</span>
+          </div>
+          <div class="hud-stats-line tabular" id="hud-stats">
+            <span>Hambre 85%</span>
+            <span>Energía 85%</span>
+            <span>Felicidad 85%</span>
+            <span>Amistad 15%</span>
+          </div>
         </div>
       </div>
 
-      <div class="currency-readout tabular" title="Monedas Lumis disponibles">
-        <strong id="lumis-balance">350</strong>
-        <span class="currency-unit">Lumis</span>
-        <span class="combo-badge hidden tabular" id="combo-badge">x2</span>
+      <div class="hud-actions">
+        <!-- Compact Dropdown Zone Switcher (Never blocks center 3D scene) -->
+        <div class="zone-picker" id="zone-picker">
+          <button class="hud-btn zone-toggle" id="btn-zone-toggle" type="button" aria-expanded="false" aria-controls="zone-menu">
+            <span id="current-zone-label">Casa Elemental</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="zone-menu hidden" id="zone-menu" role="menu">
+            <button class="zone-option active" data-zone="house" type="button" role="menuitem">Casa Elemental</button>
+            <button class="zone-option" data-zone="cafe" type="button" role="menuitem">Café Estelar</button>
+            <button class="zone-option" data-zone="park" type="button" role="menuitem">Parque Elemental</button>
+            <button class="zone-option" data-zone="observatory" type="button" role="menuitem">Observatorio Lumínico</button>
+          </div>
+        </div>
+
+        <div class="currency-readout tabular" title="Monedas Lumis disponibles">
+          <strong id="lumis-balance">0</strong>
+          <span class="currency-unit">Lumis</span>
+          <span class="combo-badge hidden tabular" id="combo-badge">x2</span>
+        </div>
+        <span class="day-readout tabular" id="day">Día 1</span>
+        <button class="hud-btn primary" id="btn-open-catalog" type="button">Enciclopedia</button>
+        <button class="hud-btn" id="btn-open-story" type="button">Historia</button>
+        <button class="hud-btn" id="btn-toggle-audio" type="button" aria-label="Alternar sonido">Sonido</button>
+        <button class="hud-btn" id="btn-open-menu" type="button">Menú</button>
       </div>
-      <span class="day-readout tabular" id="day">Día 1</span>
-      <button class="hud-btn primary" id="btn-open-catalog" type="button">Enciclopedia</button>
-      <button class="hud-btn" id="btn-open-story" type="button">Historia</button>
-      <button class="hud-btn" id="btn-toggle-audio" type="button" aria-label="Alternar sonido">Sonido</button>
-    </div>
-  </header>
+    </header>
 
-  <!-- Compact Non-Blocking Dialogue Strip -->
-  <div class="dialogue-strip" id="dialogue-strip" aria-live="polite">
-    <strong id="dialogue-speaker">Lúmina-7</strong>
-    <span class="hud-sep" aria-hidden="true">·</span>
-    <span id="dialogue">¡Bienvenida a Lumina 3D! Explora para recoger Lumis y conocer a todas.</span>
-  </div>
-
-  <!-- Contextual Proximity [E] Prompt -->
-  <button class="interact-prompt hidden" id="interact-prompt" type="button">
-    <kbd>E</kbd>
-    <span id="interact-label">Interactuar</span>
-  </button>
-
-  <!-- Corner Pro Radar (Non-blocking) -->
-  <aside class="radar-widget" id="radar-widget" aria-label="Radar del distrito">
-    <canvas id="radar-canvas" width="112" height="112"></canvas>
-    <div class="radar-meta">
-      <span>Radar</span>
+    <!-- Compact Non-Blocking Dialogue Strip -->
+    <div class="dialogue-strip" id="dialogue-strip" aria-live="polite">
+      <strong id="dialogue-speaker">Lúmina-7</strong>
       <span class="hud-sep" aria-hidden="true">·</span>
-      <span id="dash-status" class="tabular">Dash listo</span>
+      <span id="dialogue">¡Bienvenida a Lumina 3D! Explora para recoger Lumis y conocer a todas.</span>
     </div>
-  </aside>
 
-  <!-- Ultra-Slim Single-Row Collapsible Action Bar -->
-  <div class="bottom-dock-wrap" id="bottom-dock-wrap">
-    <button class="dock-toggle" id="btn-toggle-dock" type="button">Ocultar barra (H)</button>
-    <div class="bottom-dock" id="bottom-dock">
-      <button class="dock-btn action" data-do="feed" type="button">Alimentar +10</button>
-      <button class="dock-btn action" data-do="play" type="button">Jugar +18</button>
-      <button class="dock-btn action" data-do="talk" type="button">Conversar +14</button>
-      <button class="dock-btn action" data-do="rest" type="button">Descansar +8</button>
-      <span class="dock-sep" aria-hidden="true"></span>
-      <button class="dock-btn pro" id="btn-jump" type="button" title="Espacio">Saltar</button>
-      <button class="dock-btn pro dash-btn" id="btn-dash" type="button" title="Tecla Q">
-        <span class="dash-fill" id="dash-fill"></span>
-        <span class="dash-text">Dash (Q)</span>
-      </button>
-      <span class="dock-hint" title="Controles">WASD · Shift Correr · Espacio Saltar · Q Dash · E Portal/NPC</span>
+    <!-- Floating World-Space Popups -->
+    <div id="world-popups" class="world-popups" aria-hidden="true"></div>
+
+    <!-- Celebration Banner (Achievements, Chapter Clears, Level Ups) -->
+    <div id="celebration-banner" class="celebration-banner hidden" role="status" aria-live="polite">
+      <span class="celeb-kicker" id="celeb-kicker">LOGRO DESBLOQUEADO</span>
+      <strong class="celeb-title" id="celeb-title">Primer Destello</strong>
+      <span class="celeb-reward tabular" id="celeb-reward">+30 Lumis</span>
+    </div>
+
+    <!-- Compact Live 3D Quest Tracker (Top-Left, non-blocking) -->
+    <aside class="quest-tracker" id="quest-tracker" aria-label="Misión de historia actual">
+      <div class="quest-head">
+        <span class="quest-kicker tabular" id="quest-kicker">MISIÓN · CAP. 1/6</span>
+        <button class="quest-min-btn" id="btn-quest-collapse" type="button" aria-label="Minimizar misión">−</button>
+      </div>
+      <div class="quest-body" id="quest-body">
+        <strong class="quest-title" id="quest-title">Primeros Pasos en Casa</strong>
+        <p class="quest-step" id="quest-step-label">Recoge tus primeros 3 orbes de Lumis (0/3)</p>
+        <div class="quest-bar"><span id="quest-bar-fill"></span></div>
+        <div class="quest-footer">
+          <button class="quest-link" id="quest-open-journal" type="button">Ver diario</button>
+          <span class="quest-dist tabular hidden" id="quest-distance">0 m</span>
+          <button class="quest-link hidden" id="quest-goto-zone" type="button">Ir al distrito</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contextual Proximity [E] Prompt -->
+    <button class="interact-prompt hidden" id="interact-prompt" type="button">
+      <kbd>E</kbd>
+      <span id="interact-label">Interactuar</span>
+    </button>
+
+    <!-- Corner Pro Radar (Non-blocking) -->
+    <aside class="radar-widget" id="radar-widget" aria-label="Radar del distrito">
+      <canvas id="radar-canvas" width="112" height="112"></canvas>
+      <div class="radar-meta">
+        <span>Radar</span>
+        <span class="hud-sep" aria-hidden="true">·</span>
+        <span id="dash-status" class="tabular">Dash listo</span>
+      </div>
+    </aside>
+
+    <!-- Ultra-Slim Single-Row Collapsible Action Bar -->
+    <div class="bottom-dock-wrap" id="bottom-dock-wrap">
+      <button class="dock-toggle" id="btn-toggle-dock" type="button">Ocultar barra (H)</button>
+      <div class="bottom-dock" id="bottom-dock">
+        <button class="dock-btn action" data-do="feed" type="button">Alimentar +10</button>
+        <button class="dock-btn action" data-do="play" type="button">Jugar +18</button>
+        <button class="dock-btn action" data-do="talk" type="button">Conversar +14</button>
+        <button class="dock-btn action" data-do="rest" type="button">Descansar +8</button>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <button class="dock-btn pro" id="btn-jump" type="button" title="Espacio">Saltar</button>
+        <button class="dock-btn pro dash-btn" id="btn-dash" type="button" title="Tecla Q">
+          <span class="dash-fill" id="dash-fill"></span>
+          <span class="dash-text">Dash (Q)</span>
+        </button>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <button class="dock-btn pro" id="btn-open-workshop" type="button" title="Desafíos, mejoras y logros">Desafíos y Taller <span class="dock-badge hidden tabular" id="challenge-ready-badge">0</span></button>
+        <button class="dock-btn pro" id="btn-photo" type="button" title="Capturar postal 3D (Tecla P)">Foto (P)</button>
+        <span class="dock-hint" id="dock-hint" title="Controles">WASD · Shift · Espacio · Q · E · P</span>
+      </div>
     </div>
   </div>
 
@@ -147,23 +311,33 @@
       <div class="modal-head">
         <div>
           <h2 id="story-modal-title">La ciudad de los cien vínculos</h2>
-          <p class="modal-sub">Campaña principal en Lumina · Recompensa de +60 Lumis por capítulo</p>
+          <p class="modal-sub">Campaña 3D jugable · Completa objetivos y balizas en cada distrito</p>
         </div>
         <button class="modal-close" id="btn-close-story" type="button" aria-label="Cerrar historia">Cerrar</button>
       </div>
 
-      <p class="story-intro">En la ciudad contemporánea de Lumina, las 100 ElemGirls conviven en distritos conectados por portales luminosos. Avanza en los capítulos junto a tu compañera para desvelar el secreto de los portales y ganar Lumis.</p>
+      <p class="story-intro">Explora los distritos de Lumina, interactúa con sus monumentos y activa las Balizas de Historia doradas en el mundo 3D para completar cada capítulo.</p>
 
       <div class="story-chapter-box">
         <span class="chapter-num tabular" id="chapter-num">01</span>
         <div class="chapter-info">
-          <strong id="chapter-title">Un día nuevo en Lumina</strong>
-          <small id="chapter-state">Disponible</small>
+          <strong id="chapter-title">El Despertar de Lumina</strong>
+          <small id="chapter-state">En curso · 0 / 3 objetivos</small>
         </div>
-        <button class="hud-btn primary" id="story-button" type="button">Avanzar capítulo (+60 Lumis)</button>
+        <button class="hud-btn primary" id="story-button" type="button">Jugar en el mundo 3D</button>
       </div>
 
-      <p id="story-text" class="story-output" aria-live="polite">Pulsa avanzar capítulo para continuar la historia con tu compañera actual.</p>
+      <p id="story-text" class="story-output" aria-live="polite"></p>
+
+      <div class="story-checklist">
+        <h3>Objetivos del capítulo</h3>
+        <div id="story-steps-list" class="steps-list"></div>
+      </div>
+
+      <div class="story-chapters-overview">
+        <h3>Capítulos de la campaña</h3>
+        <div id="story-chapters-list" class="chapters-list"></div>
+      </div>
 
       <div class="story-collection">
         <h3>Compañeras adoptadas</h3>
@@ -171,6 +345,43 @@
       </div>
     </div>
   </div>
+
+  <!-- MODAL: Desafíos, Taller de Mejoras & Logros -->
+  <div class="modal-backdrop hidden" id="modal-workshop" role="dialog" aria-modal="true" aria-labelledby="workshop-modal-title">
+    <div class="modal-panel workshop-panel">
+      <div class="modal-head">
+        <div>
+          <h2 id="workshop-modal-title">Desafíos, Taller y Logros</h2>
+          <p class="modal-sub">
+            <span id="challenges-progress" class="tabular">0 / 18 desafíos</span>
+            <span class="hud-sep" aria-hidden="true">·</span>
+            <span id="achievements-progress" class="tabular">0 / 24 logros</span>
+            <span class="hud-sep" aria-hidden="true">·</span>
+            <span class="tabular">Saldo: <strong id="workshop-lumis">0</strong> Lumis</span>
+          </p>
+        </div>
+        <button class="modal-close" id="btn-close-workshop" type="button" aria-label="Cerrar taller">Cerrar</button>
+      </div>
+
+      <div class="workshop-tabs" id="workshop-tabs">
+        <button class="filter-tab active" data-wtab="challenges" type="button">Desafíos</button>
+        <button class="filter-tab" data-wtab="upgrades" type="button">Mejoras de Exploradora</button>
+        <button class="filter-tab" data-wtab="achievements" type="button">Logros de Lumina</button>
+      </div>
+
+      <div id="workshop-view-challenges" class="challenges-scroll">
+        <h3 class="workshop-section-title">Retos Relámpago · Ronda <span id="bounty-round" class="tabular">1</span></h3>
+        <div id="bounties-grid" class="workshop-grid three-cols"></div>
+        <h3 class="workshop-section-title">Desafíos de Maestría</h3>
+        <div id="challenges-grid" class="workshop-grid"></div>
+      </div>
+      <div id="workshop-view-upgrades" class="workshop-grid hidden"></div>
+      <div id="workshop-view-achievements" class="workshop-grid hidden"></div>
+    </div>
+  </div>
+
+  <!-- Photo Shutter Flash -->
+  <div id="photo-flash" class="photo-flash" aria-hidden="true"></div>
 
   <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite"></div>
