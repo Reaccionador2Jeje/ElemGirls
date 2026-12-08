@@ -2081,3 +2081,41 @@ html, body {
 .btn-dex-recruit-army strong { color: #ffd700; font-size: 14px; }
 .btn-dex-recruit-army small { color: #e9ddff; font-size: 11px; }
 
+
+
+/* Hacki Recovery Protocol */
+.hacki-tab { border-color: rgba(123,227,255,.42) !important; color: #9ceaff !important; }
+.hacki-recovery-hero {
+  padding: 20px; margin-bottom: 18px; border: 1px solid rgba(123,227,255,.3); border-radius: 18px;
+  background: radial-gradient(circle at 90% 10%,rgba(123,227,255,.16),transparent 38%),linear-gradient(135deg,rgba(34,46,78,.92),rgba(22,17,48,.96));
+}
+.hacki-recovery-kicker { color:#8be5ff; font-size:10px; font-weight:900; letter-spacing:.16em; }
+.hacki-recovery-hero h3 { margin:8px 0; color:#fff; font-size:clamp(20px,4vw,27px); }
+.hacki-recovery-hero p { color:#d5d9ed; line-height:1.55; margin:8px 0 14px; }
+.hacki-recovery-hero>strong { color:#a6eaff; font-size:13px; }
+.hacki-recovery-status { display:flex; align-items:center; justify-content:space-between; margin-top:16px; color:#8be5ff; font-size:11px; font-weight:900; letter-spacing:.1em; }
+.hacki-recovery-status strong { font-size:18px; }
+.hacki-recovery-status.is-done { color:#8df0bd; }
+.hacki-team-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:20px; }
+.hacki-role-card { display:flex; flex-direction:column; gap:7px; padding:14px; border:1px solid rgba(255,255,255,.12); border-radius:13px; background:rgba(255,255,255,.045); min-width:0; }
+.hacki-role-number { color:#83dfff; font-size:11px; font-weight:900; }
+.hacki-role-card strong { color:#fff; font-size:13px; }
+.hacki-role-card small { min-height:34px; color:#a9a3c2; line-height:1.4; }
+.hacki-role-card select { width:100%; min-width:0; }
+.hacki-phase-list { display:grid; gap:8px; margin-bottom:18px; }
+.hacki-phase-row { display:flex; align-items:center; gap:12px; padding:11px 13px; border:1px solid rgba(255,255,255,.09); border-radius:11px; background:rgba(255,255,255,.035); }
+.hacki-phase-row>span { display:grid; place-items:center; width:28px; height:28px; flex:0 0 28px; border-radius:50%; background:rgba(255,255,255,.08); color:#d8d4e8; font-weight:900; }
+.hacki-phase-row>div { display:grid; gap:3px; flex:1; min-width:0; }
+.hacki-phase-row strong { color:#eeeaff; font-size:12px; }
+.hacki-phase-row small { color:#a9a3c2; font-size:11px; }
+.hacki-phase-row em { color:#8d87a7; font-size:10px; font-style:normal; }
+.hacki-phase-row.is-active { border-color:rgba(123,227,255,.45); background:rgba(123,227,255,.08); }
+.hacki-phase-row.is-active>span { background:#4bb9df; color:#10182b; }
+.hacki-phase-row.is-complete { border-color:rgba(109,225,164,.24); }
+.hacki-phase-row.is-complete>span { background:#54c88e; color:#10251b; }
+.hacki-phase-row.is-complete em { color:#8df0bd; }
+.hacki-current-task { padding:16px; border:1px solid rgba(185,151,255,.24); border-radius:14px; background:rgba(122,83,180,.09); }
+.hacki-current-task>strong { color:#fff; }
+.hacki-current-task p { color:#c5bfdc; line-height:1.5; font-size:13px; }
+.hacki-current-task .workshop-btn { width:100%; min-height:44px; }
+@media(max-width:700px) { .hacki-team-grid { grid-template-columns:1fr; } .hacki-role-card small { min-height:0; } .hacki-phase-row em { display:none; } }
