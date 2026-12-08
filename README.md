@@ -1,29 +1,21 @@
 # ElemGirls
 
-**ElemGirls** is a 2D browser-based virtual pet game. Adopt an elemental companion, care for her needs, play together, chat, and grow your friendship.
+Juego web 2D de mascotas virtuales con **100 personajes** y modo historia contemporáneo.
 
-## Current prototype
+## Características
+- Catálogo EG-001 a EG-100 con búsqueda y filtros por grupo.
+- Adopción y cambio de personaje activo.
+- Habitación 2D, personaje CSS animado y necesidades.
+- Alimentar, jugar, conversar y descansar.
+- Amistad, XP, niveles y guardado local.
+- Modo historia: **La ciudad de los cien vínculos**. Las 100 personajes viven en la época actual en la ciudad moderna de Lumina; sus orígenes antiguos pueden formar parte del trasfondo, pero no están atrapadas en el pasado.
 
-- Five adoptable characters: Aquelia, Voltia, Florielle, Glacielle, and Magmara.
-- 2D CSS character sprites with idle animation.
-- Hunger, energy, happiness, friendship, XP, and levels.
-- Feed, play, talk, and rest actions.
-- Local save using `localStorage`.
-- Responsive layout for desktop and mobile.
-- GitHub Actions build workflow.
-
-## Run locally
-
-```bash
+## Desarrollo
+```sh
 npm install
 npm run dev
-```
-
-## Production build
-
-```bash
 npm run build
-npm run preview
 ```
 
-The prototype is client-side and does not require an account or backend.
+Cloudflare Pages: build command `npm run build`, output directory `dist`.
+Los IDs son permanentes; futuras incorporaciones comienzan en EG-101.
