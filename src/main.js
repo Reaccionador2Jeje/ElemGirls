@@ -240,7 +240,7 @@ const syncArmySquadToWorld = () => {
   for (let i = 0; i < 5; i++) {
     const charId = s.party[i];
     if (charId && s.pets[charId]) {
-      const char = getPet(charId);
+      const char = { ...getPet(charId), activeVariant: s.activeVariants?.[charId] || 'normal' };
       const lvl = getPetStats(charId).level;
       const hp = getPetHp(charId);
       const maxHp = getPetMaxHp(charId);
@@ -255,7 +255,7 @@ const syncArmySquadToWorld = () => {
     }
   }
   if (squad.length === 0) {
-    const fallbackChar = getPet();
+    const fallbackChar = { ...getPet(), activeVariant: s.activeVariants?.[s.pet] || 'normal' };
     squad.push({
       slotIndex: 0,
       character: fallbackChar,
