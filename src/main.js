@@ -1,3 +1,4 @@
+import { VARIANT_RARITIES, getVariant, getVariantCollection, unlockVariant } from './variants.js';
 import catalog from './catalog.json';
 import { ElemWorld3D } from './world3d.js';
 import { sfx } from './audio.js';
@@ -83,6 +84,8 @@ function freshState(starterId = 'EG-001', playerName = 'Exploradora', difficulty
     pets: {
       [starterId]: { xp: 0, level: 1 }
     },
+    variantFragments: 0,
+    variantCollection: {},
     inventory: {
       sphere_basic: diff.spheres,
       sphere_super: 0,
@@ -201,6 +204,8 @@ try {
   s = freshState();
 }
 
+if (!Number.isFinite(s.variantFragments)) s.variantFragments = 0;
+if (!s.variantCollection || typeof s.variantCollection !== 'object') s.variantCollection = {};
 const getPet = (id = s.pet) => catalog.find((x) => x.id === id) || catalog[0];
 const getOwnedCharacters = () => catalog.filter((x) => Boolean(s.pets[x.id]));
 const getPetStats = (id = s.pet) => {
@@ -1192,6 +1197,8 @@ const world = new ElemWorld3D(worldMount, {
       if (emptySlot !== -1) s.party[emptySlot] = c.id;
     }
     const lumisBonus = isNew ? 65 : 35;
+    const fragmentGain = wild.isAlpha ? 3 : 1;
+    s.variantFragments = (s.variantFragments || 0) + fragmentGain;
     s.lumis += lumisBonus;
     s.stats.captures = (s.stats.captures || 0) + 1;
     if (wild.isAlpha) s.stats.alphasCleared = (s.stats.alphasCleared || 0) + 1;
@@ -1202,7 +1209,7 @@ const world = new ElemWorld3D(worldMount, {
 
     awardXp(wild.isAlpha ? 55 : 32);
     sfx.captureSuccess();
-    showCelebration(isNew ? '¡NUEVA ELEMGIRL CAPTURADA!' : 'CAPTURA COMPLETADA', `${c.name} (Nv.${wild.level})`, `+${lumisBonus} Lumis`);
+    showCelebration(isNew ? '¡NUEVA ELEMGIRL CAPTURADA!' : 'CAPTURA COMPLETADA', `${c.name} (Nv.${wild.level})`, `+${lumisBonus} Lumis · +${fragmentGain} Fragmento de Aura`);
     say(`¡${c.name} se unió a nuestra ElemDex!`, c.name);
 
     checkAchievements();
@@ -2032,6 +2039,22 @@ function renderCatalog() {
         `).join('')}
       </div>
     ` : '';
+    const variants = owned ? getVariantCollection(s.variantCollection, c.id) : [];
+    const variantPanel = owned ? `
+      <div class="variant-collection">
+        <div class="variant-collection-head"><span>Variantes</span><small>${variants.length}/5 · ${s.variantFragments || 0} Fragmentos</small></div>
+        <div class="variant-chip-list">
+          ${VARIANT_RARITIES.map((rarity) => {
+            const variant = getVariant(rarity.id);
+            const unlocked = variants.includes(rarity.id);
+            const affordable = (s.variantFragments || 0) >= variant.fragmentCost;
+            return `<button class="variant-chip rarity-${rarity.id} ${unlocked ? 'unlocked' : ''}" data-unlock-variant="${rarity.id}" data-char-id="${c.id}" type="button" ${unlocked || !affordable ? 'disabled' : ''} title="${variant.description}">
+              <span>${rarity.icon} ${rarity.label}</span><small>${unlocked ? 'Desbloqueada' : affordable ? 'Desbloquear' : variant.fragmentCost + ' frag.'}</small>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>
+    ` : '';
 
     return `
       <div class="char-card ${isActive ? 'active-pet' : ''}">
@@ -2041,6 +2064,7 @@ function renderCatalog() {
         <strong>${c.name}</strong>
         <div class="char-meta-line">${typeMeta.label} · ATK ${cStats.atk} · ${rarity}</div>
         ${slotBtns}
+        ${variantPanel}
         <button class="char-action-btn ${btnClass}" data-pick="${c.id}" type="button">${btnLabel}</button>
       </div>
     `;
@@ -2373,6 +2397,20 @@ $('#ownership-tabs').addEventListener('click', (e) => {
 });
 
 $('#choices').addEventListener('click', (e) => {
+  const variantBtn = e.target.closest('[data-unlock-variant]');
+  if (variantBtn) {
+    const characterId = variantBtn.dataset.charId;
+    const rarityId = variantBtn.dataset.unlockVariant;
+    const result = unlockVariant(s.variantCollection, s.variantFragments || 0, characterId, rarityId);
+    if (!result.ok) { notify(result.reason); return; }
+    s.variantCollection = result.collection;
+    s.variantFragments = result.fragments;
+    sfx.captureSuccess();
+    notify('¡Variante ' + getPet(characterId).name + ' ' + getVariant(rarityId).label + ' desbloqueada!');
+    save();
+    renderCatalog();
+    return;
+  }
   const slotBtn = e.target.closest('[data-assign-slot]');
   if (slotBtn) {
     assignToPartySlot(slotBtn.dataset.charId, Number(slotBtn.dataset.assignSlot));
