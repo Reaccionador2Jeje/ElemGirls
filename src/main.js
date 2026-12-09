@@ -1,4 +1,4 @@
-import { VARIANT_RARITIES, getVariant, getVariantCollection, unlockVariant } from './variants.js';
+import { VARIANT_RARITIES, getVariant, getVariantCollection, unlockVariant, getVariantPortraitStyle } from './variants.js';
 import catalog from './catalog.json';
 import { ElemWorld3D } from './world3d.js';
 import { sfx } from './audio.js';
@@ -86,6 +86,7 @@ function freshState(starterId = 'EG-001', playerName = 'Exploradora', difficulty
     },
     variantFragments: 0,
     variantCollection: {},
+    activeVariants: {},
     inventory: {
       sphere_basic: diff.spheres,
       sphere_super: 0,
@@ -206,6 +207,7 @@ try {
 
 if (!Number.isFinite(s.variantFragments)) s.variantFragments = 0;
 if (!s.variantCollection || typeof s.variantCollection !== 'object') s.variantCollection = {};
+if (!s.activeVariants || typeof s.activeVariants !== 'object') s.activeVariants = {};
 const getPet = (id = s.pet) => catalog.find((x) => x.id === id) || catalog[0];
 const getOwnedCharacters = () => catalog.filter((x) => Boolean(s.pets[x.id]));
 const getPetStats = (id = s.pet) => {
@@ -2040,6 +2042,8 @@ function renderCatalog() {
       </div>
     ` : '';
     const variants = owned ? getVariantCollection(s.variantCollection, c.id) : [];
+    const activeVariant = s.activeVariants?.[c.id] || 'normal';
+    const portraitFilter = getVariantPortraitStyle(activeVariant);
     const variantPanel = owned ? `
       <div class="variant-collection">
         <div class="variant-collection-head"><span>Variantes</span><small>${variants.length}/5 · ${s.variantFragments || 0} Fragmentos</small></div>
@@ -2059,7 +2063,7 @@ function renderCatalog() {
     return `
       <div class="char-card ${isActive ? 'active-pet' : ''}">
         <div class="char-thumb-box">
-          <img class="char-thumb" src="${portraitSrc(c)}" alt="${c.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          <img class="char-thumb" style="filter:${portraitFilter}" src="${portraitSrc(c)}" alt="${c.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         </div>
         <strong>${c.name}</strong>
         <div class="char-meta-line">${typeMeta.label} · ATK ${cStats.atk} · ${rarity}</div>
@@ -2397,6 +2401,16 @@ $('#ownership-tabs').addEventListener('click', (e) => {
 });
 
 $('#choices').addEventListener('click', (e) => {
+  const selectVariantBtn = e.target.closest('[data-select-variant]');
+  if (selectVariantBtn) {
+    const characterId = selectVariantBtn.dataset.charId;
+    const rarityId = selectVariantBtn.dataset.selectVariant;
+    if (!getVariantCollection(s.variantCollection, characterId).includes(rarityId)) return;
+    s.activeVariants[characterId] = rarityId;
+    save();
+    renderCatalog();
+    return;
+  }
   const variantBtn = e.target.closest('[data-unlock-variant]');
   if (variantBtn) {
     const characterId = variantBtn.dataset.charId;
