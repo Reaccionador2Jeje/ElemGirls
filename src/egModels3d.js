@@ -24,6 +24,8 @@ export function createElemGirl3DMesh(character, contactShadowTex, isSoftwareGl =
   const c = character || { id: 'EG-001', name: 'Lúmina-7', color: '#b8d8ff', species: 'Cosmos', group: 'Cosmos', emoji: '✨' };
   const seed = hashStr(c.id);
   const archetype = resolveArchetype(c);
+  const variantId = c.activeVariant || 'normal';
+  const variantAccent = ({ rare: '#63b8ff', epic: '#bd83ff', legendary: '#ffd36a', celestial: '#ff9edb' })[variantId] || null;
 
   const root = new THREE.Group();
   const rig = {
@@ -37,7 +39,7 @@ export function createElemGirl3DMesh(character, contactShadowTex, isSoftwareGl =
 
   const primary = new THREE.Color(c.color || '#b8d8ff');
   const outfitCol = primary.clone().offsetHSL(0.03, 0.16, -0.16);
-  const trimCol = primary.clone().offsetHSL(0.12, 0.2, 0.16);
+  const trimCol = variantAccent ? new THREE.Color(variantAccent) : primary.clone().offsetHSL(0.12, 0.2, 0.16);
   const hairHue = ((seed % 360) / 360);
   const hairCol = new THREE.Color().setHSL(hairHue, 0.54, 0.42);
   const hairTipCol = new THREE.Color().setHSL((hairHue + 0.08) % 1, 0.65, 0.62);
@@ -496,6 +498,33 @@ export function createElemGirl3DMesh(character, contactShadowTex, isSoftwareGl =
   gem.position.set(0.52, 1.48, 0.08);
   rig.gem = gem;
   bodyPivot.add(gem);
+
+  // Collectible rarity presentation: same character identity, upgraded 3D styling.
+  if (variantId !== 'normal') {
+    const rarityMat = new THREE.MeshStandardMaterial({ color: variantAccent || primary, emissive: variantAccent || primary, emissiveIntensity: variantId === 'celestial' ? 1.15 : 0.62, metalness: 0.72, roughness: 0.22 });
+    const rarityHalo = new THREE.Mesh(new THREE.TorusGeometry(variantId === 'celestial' ? 0.56 : 0.49, variantId === 'rare' ? 0.018 : 0.027, 8, 32), rarityMat);
+    rarityHalo.position.set(0, variantId === 'celestial' ? 1.52 : 1.42, -0.34);
+    rarityHalo.rotation.x = Math.PI * 0.22;
+    bodyPivot.add(rarityHalo);
+    rig.rarityHalo = rarityHalo;
+    if (variantId === 'epic' || variantId === 'legendary' || variantId === 'celestial') {
+      const crown = new THREE.Group();
+      for (let i = -2; i <= 2; i++) {
+        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(variantId === 'celestial' ? 0.075 : 0.06, 0), rarityMat);
+        gem.position.set(i * 0.115, 0.36 + (2 - Math.abs(i)) * 0.045, 0.08);
+        crown.add(gem);
+      }
+      headGroup.add(crown);
+    }
+    if (variantId === 'legendary' || variantId === 'celestial') {
+      for (let i = 0; i < 4; i++) {
+        const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.055, 0), rarityMat);
+        const angle = (i / 4) * Math.PI * 2;
+        star.position.set(Math.cos(angle) * 0.62, 1.0 + Math.sin(angle) * 0.22, -0.28);
+        bodyPivot.add(star);
+      }
+    }
+  }
 
   bodyPivot.add(headGroup);
   root.add(bodyPivot);
