@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-label="Sigilia (EG-145)">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#534c54"/>
+      <stop offset="100%" stop-color="#342d3a"/>
+    </linearGradient>
+    <radialGradient id="auraGrad" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#fff1cc" stop-opacity="0.75"/>
+      <stop offset="65%" stop-color="#ffe6a7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffe6a7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#a4766c"/>
+      <stop offset="55%" stop-color="#8a4f43"/>
+      <stop offset="100%" stop-color="#643b39"/>
+    </linearGradient>
+    <linearGradient id="outfitGrad" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#a794d4"/>
+      <stop offset="100%" stop-color="#8b72c7"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#eac2aa"/>
+      <stop offset="100%" stop-color="#e7b89c"/>
+    </linearGradient>
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="240" height="280" rx="22"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frameClip)">
+    <rect width="240" height="280" fill="url(#bgGrad)"/>
+    
+      <circle cx="120" cy="130" r="96" fill="url(#auraGrad)" opacity="0.55"/>
+      <ellipse cx="120" cy="136" rx="102" ry="34" transform="rotate(7 120 136)" fill="none" stroke="#ffedc0" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.65"/>
+      <ellipse cx="120" cy="136" rx="82" ry="26" transform="rotate(-5.6 120 136)" fill="none" stroke="#b9d7ed" stroke-width="1.2" opacity="0.55"/>
+      <g fill="#ffffff" opacity="0.85">
+        <circle cx="34" cy="46" r="2.2"/><circle cx="204" cy="54" r="2.5"/><circle cx="46" cy="212" r="1.8"/><circle cx="196" cy="198" r="2"/><circle cx="164" cy="34" r="1.6"/><circle cx="68" cy="30" r="1.4"/>
+      </g>
+    
+    <path d="M62 72 C46 112, 50 156, 74 166 L166 166 C190 156, 194 112, 178 72 Z" fill="url(#hairGrad)" stroke="#643b39" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Neck & Shoulders -->
+    <path d="M106 160 L106 188 Q120 196 134 188 L134 160 Z" fill="#e7b89c" stroke="#b28e7e" stroke-width="1.8"/>
+    <path d="M107 166 Q120 176 133 166 L133 175 Q120 184 107 175 Z" fill="#c59d89" opacity="0.55"/>
+    <!-- Torso Outfit -->
+    <path d="M62 278 C64 214, 78 186, 104 182 L136 182 C162 186, 176 214, 178 278 Z" fill="url(#outfitGrad)" stroke="#635090" stroke-width="2.4"/>
+    <path d="M88 184 L82 278 M152 184 L158 278" fill="none" stroke="#a895d5" stroke-width="2" opacity="0.5"/>
+    
+      <path d="M90 182 L120 202 L150 182 L144 198 L120 212 L96 198 Z" fill="#ffffff" opacity="0.92" stroke="#635090" stroke-width="1.6"/>
+      <path d="M104 202 L120 210 L104 218 Z M136 202 L120 210 L136 218 Z" fill="#b9d7ed" stroke="#635090" stroke-width="1.4"/>
+      <circle cx="120" cy="210" r="5" fill="#ffe6a7" stroke="#fff" stroke-width="1.2"/>
+    <!-- Ears -->
+    <ellipse cx="70" cy="126" rx="7" ry="11" fill="#e7b89c" stroke="#b48f7f" stroke-width="1.8"/>
+    <ellipse cx="170" cy="126" rx="7" ry="11" fill="#e7b89c" stroke="#b48f7f" stroke-width="1.8"/>
+    <!-- Face -->
+    <path d="M72 106 C72 68, 168 68, 168 106 C168 144, 146 168, 120 168 C94 168, 72 144, 72 106 Z" fill="url(#skinGrad)" stroke="#b48f7f" stroke-width="2"/>
+    <!-- Eyebrows -->
+    <path d="M88 106 Q98 102 108 106" fill="none" stroke="#4d324e" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+    <path d="M132 106 Q142 102 152 106" fill="none" stroke="#4d324e" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+    
+    <g transform="translate(98,124)">
+      <ellipse cx="0" cy="1" rx="11" ry="12.24" fill="#ffffff"/>
+      <ellipse cx="0" cy="1.5" rx="8.5" ry="11.22" fill="#49315f"/>
+      <ellipse cx="0" cy="3.5" rx="6.5" ry="7.14" fill="#9b8ea7" opacity="0.65"/>
+      <circle cx="0" cy="0.5" r="4.2" fill="#312244"/>
+      <circle cx="-3.6" cy="-3.8" r="3" fill="#ffffff"/>
+      <circle cx="3.2" cy="4.2" r="1.6" fill="#ffffff" opacity="0.9"/>
+      <path d="M-13,-4 Q0,-15 13,-4" fill="none" stroke="#321e38" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M-11,-3 L-14,-6 M11,-3 L14,-6" fill="none" stroke="#321e38" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    
+    <g transform="translate(142,124)">
+      <ellipse cx="0" cy="1" rx="11" ry="12.24" fill="#ffffff"/>
+      <ellipse cx="0" cy="1.5" rx="8.5" ry="11.22" fill="#49315f"/>
+      <ellipse cx="0" cy="3.5" rx="6.5" ry="7.14" fill="#9b8ea7" opacity="0.65"/>
+      <circle cx="0" cy="0.5" r="4.2" fill="#312244"/>
+      <circle cx="-3.6" cy="-3.8" r="3" fill="#ffffff"/>
+      <circle cx="3.2" cy="4.2" r="1.6" fill="#ffffff" opacity="0.9"/>
+      <path d="M-13,-4 Q0,-15 13,-4" fill="none" stroke="#321e38" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M-11,-3 L-14,-6 M11,-3 L14,-6" fill="none" stroke="#321e38" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <!-- Nose & Blush -->
+    <circle cx="120" cy="139" r="1.2" fill="#c9898b" opacity="0.7"/>
+    <ellipse cx="83" cy="139" rx="10" ry="5.5" fill="#f28fa2" opacity="0.42"/>
+    <ellipse cx="157" cy="139" rx="10" ry="5.5" fill="#f28fa2" opacity="0.42"/>
+    <path d="M114 152 Q120 155 126 152" fill="none" stroke="#b35c75" stroke-width="2" stroke-linecap="round"/>
+    <!-- Side Locks & Front Bangs -->
+    <path d="M69 78 C62 108, 64 140, 76 158 C78 134, 78 108, 78 88 Z" fill="url(#hairGrad)" stroke="#643b39" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M171 78 C178 108, 176 140, 164 158 C162 134, 162 108, 162 88 Z" fill="url(#hairGrad)" stroke="#643b39" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M68 86 C76 42, 164 42, 172 86 C154 96, 134 104, 114 96 C94 104, 78 96, 68 86 Z" fill="url(#hairGrad)" stroke="#643b39" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M84 74 Q102 64 114 70" fill="none" stroke="#cab0aa" stroke-width="3.2" stroke-linecap="round" opacity="0.6"/>
+    <path d="M132 68 Q148 64 158 75" fill="none" stroke="#cab0aa" stroke-width="2.6" stroke-linecap="round" opacity="0.5"/>
+    <path d="M134 62 Q144 82 140 102" fill="none" stroke="#b9d7ed" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+    <!-- Hair Accessory -->
+    <g transform="translate(158, 72)">
+      <circle cx="0" cy="0" r="13" fill="#7a6aa1" stroke="#ffffff" stroke-width="1.6" opacity="0.92"/>
+      <text x="0" y="5" text-anchor="middle" font-size="15" fill="#fff1cc" font-family="system-ui, sans-serif">♢</text>
+    </g>
+    <!-- Elemental Badge -->
+    <g transform="translate(206, 246)">
+      <circle cx="0" cy="0" r="18" fill="#17132b" fill-opacity="0.72" stroke="#ffedc0" stroke-width="1.5"/>
+      <text x="0" y="6" text-anchor="middle" font-size="18">🪐</text>
+    </g>
+    <!-- ID Tag -->
+    <rect x="14" y="14" width="60" height="22" rx="11" fill="#131026" fill-opacity="0.72" stroke="#ffedc0" stroke-width="1"/>
+    <text x="44" y="29" text-anchor="middle" font-size="10.5" font-weight="700" fill="#efe7ff" font-family="system-ui, sans-serif" letter-spacing="0.6">EG-145</text>
+  </g>
+</svg>

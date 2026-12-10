@@ -12,20 +12,27 @@ function hashStr(str = 'EG-001') {
 function resolveArchetype(c) {
   const g = `${c.group || ''} ${c.species || ''}`.toLowerCase();
   const em = c.emoji || '';
-  if (g.includes('tecnolog') || '🤖👾🎮⚙️💾🔌🎧⚛️🔬💿'.includes(em)) return 'tech';
-  if (g.includes('criatura') || '🐉🦊🧜‍♀️🪽🪶🦌🫧🦁🕸️🐲'.includes(em)) return 'creature';
-  if (g.includes('magia') || '🪄🔮🔯⚗️🔣💎💠'.includes(em)) return 'magic';
-  if (g.includes('naturaleza') || '🌸🍄🦋🪸❄️🌋💧🌊🍃🌱🌺☁️⛈️🌩️'.includes(em)) return 'nature';
-  if (g.includes('cosmos') || '🪐🌌✨☀️🌙🛰️♾️🪼🌑'.includes(em)) return 'cosmos';
+  if (g.includes('tecnolog') || g.includes('abismo') || '🤖👾🎮⚙️💾🔌🎧⚛️🔬💿⚡'.includes(em)) return 'tech';
+  if (g.includes('criatura') || g.includes('cielos') || '🐉🦊🧜‍♀️🪽🪶🦌🫧🦁🕸️🐲'.includes(em)) return 'creature';
+  if (g.includes('magia') || g.includes('dimensi') || '🪄🔮🔯⚗️🔣💎💠💖'.includes(em)) return 'magic';
+  if (g.includes('naturaleza') || g.includes('pradera') || g.includes('costa') || g.includes('jard') || g.includes('cráter') || '🌸🍄🦋🪸❄️🌋💧🌊🍃🌱🌺☁️⛈️🌩️🔥'.includes(em)) return 'nature';
+  if (g.includes('cosmos') || g.includes('estrell') || g.includes('santuar') || '🪐🌌✨☀️🌙🛰️♾️🪼🌑🌟⭐🌀'.includes(em)) return 'cosmos';
   return 'art';
 }
 
-export function createElemGirl3DMesh(character, contactShadowTex, isSoftwareGl = false) {
+const RARITY_STYLES = {
+  normal: { hueShift: 0, satBoost: 0, emissive: 0.78, accent: null, scale: 1.0 },
+  rare: { hueShift: 0.05, satBoost: 0.14, emissive: 1.05, accent: 0xb46aff, scale: 1.03 },
+  epic: { hueShift: 0.12, satBoost: 0.22, emissive: 1.35, accent: 0xff4db8, scale: 1.06 },
+  legendary: { hueShift: 0.08, satBoost: 0.28, emissive: 1.65, accent: 0xffd46b, scale: 1.1 },
+  celestial: { hueShift: 0.18, satBoost: 0.35, emissive: 2.1, accent: 0x00e5ff, scale: 1.15 }
+};
+
+export function createElemGirl3DMesh(character, contactShadowTex, isSoftwareGl = false, rarity = 'normal') {
   const c = character || { id: 'EG-001', name: 'Lúmina-7', color: '#b8d8ff', species: 'Cosmos', group: 'Cosmos', emoji: '✨' };
   const seed = hashStr(c.id);
   const archetype = resolveArchetype(c);
-  const variantId = c.activeVariant || 'normal';
-  const variantAccent = ({ rare: '#63b8ff', epic: '#bd83ff', legendary: '#ffd36a', celestial: '#ff9edb' })[variantId] || null;
+  const rStyle = RARITY_STYLES[rarity] || RARITY_STYLES.normal;
 
   const root = new THREE.Group();
   const rig = {
@@ -34,15 +41,21 @@ export function createElemGirl3DMesh(character, contactShadowTex, isSoftwareGl =
     headGroup: new THREE.Group(),
     orbitGroup: new THREE.Group(),
     actionTimer: 0,
-    archetype
+    archetype,
+    rarity
   };
 
   const primary = new THREE.Color(c.color || '#b8d8ff');
-  const outfitCol = primary.clone().offsetHSL(0.03, 0.16, -0.16);
-  const trimCol = variantAccent ? new THREE.Color(variantAccent) : primary.clone().offsetHSL(0.12, 0.2, 0.16);
-  const hairHue = ((seed % 360) / 360);
-  const hairCol = new THREE.Color().setHSL(hairHue, 0.54, 0.42);
-  const hairTipCol = new THREE.Color().setHSL((hairHue + 0.08) % 1, 0.65, 0.62);
+  if (rStyle.accent !== null) {
+    primary.lerp(new THREE.Color(rStyle.accent), rarity === 'celestial' ? 0.52 : rarity === 'legendary' ? 0.44 : 0.32);
+  }
+  const outfitCol = primary.clone().offsetHSL(0.03 + rStyle.hueShift, 0.16 + rStyle.satBoost, -0.14);
+  const trimCol = primary.clone().offsetHSL(0.12 + rStyle.hueShift, 0.22 + rStyle.satBoost, 0.16);
+  const hairHue = (((seed % 360) / 360) + rStyle.hueShift) % 1;
+  const hairCol = new THREE.Color().setHSL(hairHue, Math.min(0.95, 0.54 + rStyle.satBoost * 0.5), 0.42);
+  const hairTipCol = rStyle.accent !== null
+    ? new THREE.Color().setHSL((hairHue + 0.08) % 1, 0.72, 0.65).lerp(new THREE.Color(rStyle.accent), 0.45)
+    : new THREE.Color().setHSL((hairHue + 0.08) % 1, 0.65, 0.62);
   const skinCol = new THREE.Color(seed % 7 === 0 ? 0xf2ccb4 : 0xf9ded0);
 
   // Ground contact shadow + soft elemental aura ring
@@ -55,8 +68,13 @@ export function createElemGirl3DMesh(character, contactShadowTex, isSoftwareGl =
   root.add(shadow);
 
   const auraRing = new THREE.Mesh(
-    new THREE.RingGeometry(0.46, 0.56, 28),
-    new THREE.MeshBasicMaterial({ color: primary, transparent: true, opacity: 0.42, side: THREE.DoubleSide })
+    new THREE.RingGeometry(0.46, rarity === 'celestial' || rarity === 'legendary' ? 0.64 : 0.56, 28),
+    new THREE.MeshBasicMaterial({
+      color: rStyle.accent !== null ? rStyle.accent : primary,
+      transparent: true,
+      opacity: rarity === 'normal' ? 0.42 : 0.75,
+      side: THREE.DoubleSide
+    })
   );
   auraRing.rotation.x = -Math.PI / 2;
   auraRing.position.y = 0.03;
@@ -64,7 +82,7 @@ export function createElemGirl3DMesh(character, contactShadowTex, isSoftwareGl =
   root.add(auraRing);
 
   const bodyPivot = rig.body;
-  bodyPivot.scale.setScalar(0.92);
+  bodyPivot.scale.setScalar(0.92 * rStyle.scale);
 
   // Materials
   const skinMat = new THREE.MeshStandardMaterial({ color: skinCol, roughness: 0.52, metalness: 0.02 });
@@ -73,16 +91,16 @@ export function createElemGirl3DMesh(character, contactShadowTex, isSoftwareGl =
   const dressMat = new THREE.MeshStandardMaterial({ color: outfitCol, roughness: 0.58, metalness: 0.1 });
   const trimMat = new THREE.MeshStandardMaterial({ color: trimCol, roughness: 0.32, metalness: 0.45 });
   const glowMat = new THREE.MeshStandardMaterial({
-    color: primary,
-    emissive: primary,
-    emissiveIntensity: 0.78,
+    color: rStyle.accent !== null ? rStyle.accent : primary,
+    emissive: rStyle.accent !== null ? rStyle.accent : primary,
+    emissiveIntensity: rStyle.emissive,
     roughness: 0.18,
     metalness: 0.75
   });
   const crystalMat = new THREE.MeshPhysicalMaterial({
-    color: primary,
-    emissive: primary,
-    emissiveIntensity: 0.45,
+    color: rStyle.accent !== null ? rStyle.accent : primary,
+    emissive: rStyle.accent !== null ? rStyle.accent : primary,
+    emissiveIntensity: rStyle.emissive * 0.65,
     roughness: 0.12,
     metalness: 0.1,
     clearcoat: 1.0,
@@ -488,7 +506,7 @@ export function createElemGirl3DMesh(character, contactShadowTex, isSoftwareGl =
     headGroup.add(beret, stem);
   }
 
-  // Floating Elemental Halo & Companion Crystal Gem (common signature silhouette across all 100 EGs)
+  // Floating Elemental Halo & Companion Crystal Gem (common signature silhouette across all 250 EGs)
   const halo = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.02, 8, 28), glowMat);
   halo.position.set(0, 1.34, -0.32);
   rig.halo = halo;
@@ -499,31 +517,36 @@ export function createElemGirl3DMesh(character, contactShadowTex, isSoftwareGl =
   rig.gem = gem;
   bodyPivot.add(gem);
 
-  // Collectible rarity presentation: same character identity, upgraded 3D styling.
-  if (variantId !== 'normal') {
-    const rarityMat = new THREE.MeshStandardMaterial({ color: variantAccent || primary, emissive: variantAccent || primary, emissiveIntensity: variantId === 'celestial' ? 1.15 : 0.62, metalness: 0.72, roughness: 0.22 });
-    const rarityHalo = new THREE.Mesh(new THREE.TorusGeometry(variantId === 'celestial' ? 0.56 : 0.49, variantId === 'rare' ? 0.018 : 0.027, 8, 32), rarityMat);
-    rarityHalo.position.set(0, variantId === 'celestial' ? 1.52 : 1.42, -0.34);
-    rarityHalo.rotation.x = Math.PI * 0.22;
-    bodyPivot.add(rarityHalo);
-    rig.rarityHalo = rarityHalo;
-    if (variantId === 'epic' || variantId === 'legendary' || variantId === 'celestial') {
-      const crown = new THREE.Group();
-      for (let i = -2; i <= 2; i++) {
-        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(variantId === 'celestial' ? 0.075 : 0.06, 0), rarityMat);
-        gem.position.set(i * 0.115, 0.36 + (2 - Math.abs(i)) * 0.045, 0.08);
-        crown.add(gem);
-      }
-      headGroup.add(crown);
-    }
-    if (variantId === 'legendary' || variantId === 'celestial') {
-      for (let i = 0; i < 4; i++) {
-        const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.055, 0), rarityMat);
-        const angle = (i / 4) * Math.PI * 2;
-        star.position.set(Math.cos(angle) * 0.62, 1.0 + Math.sin(angle) * 0.22, -0.28);
-        bodyPivot.add(star);
-      }
-    }
+  // Rarity Tier Visual Evolution Enhancements (Rara -> Épica -> Legendaria -> Celestial)
+  if (rarity === 'rare' || rarity === 'epic' || rarity === 'legendary' || rarity === 'celestial') {
+    const gem2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.095, 0), crystalMat);
+    gem2.position.set(-0.52, 1.48, 0.08);
+    bodyPivot.add(gem2);
+  }
+  if (rarity === 'epic' || rarity === 'legendary' || rarity === 'celestial') {
+    const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.016, 8, 32), glowMat);
+    innerRing.position.set(0, 1.34, -0.34);
+    bodyPivot.add(innerRing);
+  }
+  if (rarity === 'legendary' || rarity === 'celestial') {
+    const tiara = new THREE.Mesh(new THREE.OctahedronGeometry(0.08, 0), glowMat);
+    tiara.position.set(0, 0.41, 0.14);
+    tiara.scale.set(1.2, 1.4, 0.5);
+    headGroup.add(tiara);
+  }
+  if (rarity === 'celestial') {
+    [-1, 1].forEach((side) => {
+      const cWing = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.68, 6), crystalMat);
+      cWing.position.set(side * 0.36, 1.04, -0.26);
+      cWing.rotation.z = side * -1.12;
+      cWing.rotation.y = side * -0.22;
+      bodyPivot.add(cWing);
+    });
+    const celestialRing = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.02, 8, 36), glowMat);
+    celestialRing.rotation.x = Math.PI * 0.45;
+    celestialRing.position.y = 1.72;
+    rig.orbitGroup.add(celestialRing);
+    if (!rig.orbitGroup.parent) bodyPivot.add(rig.orbitGroup);
   }
 
   bodyPivot.add(headGroup);

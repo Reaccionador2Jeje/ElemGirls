@@ -393,8 +393,8 @@ export class ElemWorld3D {
     this.playerGroup.add(root);
   }
 
-  createElemGirl3DMesh(character) {
-    return createElemGirl3DMesh(character, this.contactShadowTex, this.isSoftwareGl);
+  createElemGirl3DMesh(character, rarity = 'normal') {
+    return createElemGirl3DMesh(character, this.contactShadowTex, this.isSoftwareGl, rarity);
   }
 
   setVirtualMove(x, z) {
@@ -450,7 +450,7 @@ export class ElemWorld3D {
 
     validMembers.forEach((member, idx) => {
       const compGroup = new THREE.Group();
-      const rig = this.createElemGirl3DMesh(member.character);
+      const rig = this.createElemGirl3DMesh(member.character, member.rarity || member.character?.rarity || 'normal');
       compGroup.add(rig.root);
 
       // Gold Cheto Crown & Aura

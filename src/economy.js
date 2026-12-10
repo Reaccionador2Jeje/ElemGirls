@@ -14,11 +14,11 @@ export const TYPE_META = {
 export function resolveElementType(c) {
   const g = `${c?.group || ''} ${c?.species || ''}`.toLowerCase();
   const em = c?.emoji || '';
-  if (g.includes('tecnolog') || '🤖👾🎮⚙️💾🔌🎧⚛️🔬💿'.includes(em)) return 'tech';
-  if (g.includes('criatura') || '🐉🦊🧜‍♀️🪽🪶🦌🫧🦁🕸️🐲'.includes(em)) return 'creature';
-  if (g.includes('magia') || '🪄🔮🔯⚗️🔣💎💠'.includes(em)) return 'magic';
-  if (g.includes('naturaleza') || '🌸🍄🦋🪸❄️🌋💧🌊🍃🌱🌺☁️⛈️🌩️'.includes(em)) return 'nature';
-  if (g.includes('cosmos') || '🪐🌌✨☀️🌙🛰️♾️🪼🌑⏳'.includes(em)) return 'cosmos';
+  if (g.includes('tecnolog') || g.includes('abismo') || '🤖👾🎮⚙️💾🔌🎧⚛️🔬💿⚡'.includes(em)) return 'tech';
+  if (g.includes('criatura') || g.includes('cielos') || '🐉🦊🧜‍♀️🪽🪶🦌🫧🦁🕸️🐲'.includes(em)) return 'creature';
+  if (g.includes('magia') || g.includes('dimensi') || '🪄🔮🔯⚗️🔣💎💠💖'.includes(em)) return 'magic';
+  if (g.includes('naturaleza') || g.includes('pradera') || g.includes('costa') || g.includes('jard') || g.includes('cráter') || '🌸🍄🦋🪸❄️🌋💧🌊🍃🌱🌺☁️⛈️🌩️🔥'.includes(em)) return 'nature';
+  if (g.includes('cosmos') || g.includes('estrell') || g.includes('santuar') || '🪐🌌✨☀️🌙🛰️♾️🪼🌑⏳🌟⭐🌀'.includes(em)) return 'cosmos';
   return 'art';
 }
 
@@ -30,13 +30,14 @@ export function getTypeEffectiveness(attackerType, defenderType) {
   return 1.0;
 }
 
-export function getCharacterCombatStats(character, level = 1, isAlpha = false) {
+export function getCharacterCombatStats(character, level = 1, isAlpha = false, rarity = 'normal') {
   const num = parseInt(String(character?.id || '1').replace(/\D+/g, ''), 10) || 1;
   const ch = character?.chapter || 1;
   const type = resolveElementType(character);
-  const mult = isAlpha ? 2.15 : 1.0;
-  const maxHp = Math.round((90 + ch * 15 + (num % 5) * 6 + (level - 1) * 20) * mult);
-  const atk = Math.round((16 + ch * 2.8 + (num % 4) * 2 + (level - 1) * 3.8) * (isAlpha ? 1.4 : 1));
+  const alphaMult = isAlpha ? 2.15 : 1.0;
+  const rMult = RARITIES[rarity]?.mult || 1.0;
+  const maxHp = Math.round((90 + ch * 15 + (num % 5) * 6 + (level - 1) * 20) * alphaMult * rMult);
+  const atk = Math.round((16 + ch * 2.8 + (num % 4) * 2 + (level - 1) * 3.8) * (isAlpha ? 1.4 : 1) * rMult);
   const spd = 1.0 + ((num % 6) * 0.04);
   return { type, maxHp, atk, spd };
 }
@@ -280,3 +281,19 @@ export function generateBountyTrio(round = 1, baselineStats = {}) {
   }
   return trio;
 }
+
+export const RARITIES = {
+  normal: { id: 'normal', name: 'Normal', mult: 1.0, color: '#b8d8ff', badgeColor: '#7be3ff' },
+  rare: { id: 'rare', name: 'Rara', mult: 1.25, color: '#c48aff', badgeColor: '#b46aff' },
+  epic: { id: 'epic', name: 'Épica', mult: 1.55, color: '#ff8cf8', badgeColor: '#ff4db8' },
+  legendary: { id: 'legendary', name: 'Legendaria', mult: 1.95, color: '#ffd46b', badgeColor: '#ffb300' },
+  celestial: { id: 'celestial', name: 'Celestial', mult: 2.5, color: '#7befff', badgeColor: '#00e5ff' }
+};
+
+export const RARITY_ORDER = ['normal', 'rare', 'epic', 'legendary', 'celestial'];
+export const RARITY_FRAGMENTS_REQ = {
+  rare: 5,
+  epic: 15,
+  legendary: 35,
+  celestial: 75
+};

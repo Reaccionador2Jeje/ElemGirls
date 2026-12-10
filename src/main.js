@@ -1,4 +1,3 @@
-import { VARIANT_RARITIES, getVariant, getVariantCollection, unlockVariant, getVariantPortraitStyle } from './variants.js';
 import catalog from './catalog.json';
 import { ElemWorld3D } from './world3d.js';
 import { sfx } from './audio.js';
@@ -16,7 +15,10 @@ import {
   getCharacterPrice,
   getRarityLabel,
   getUpgradeEffects,
-  generateBountyTrio
+  generateBountyTrio,
+  RARITIES,
+  RARITY_ORDER,
+  RARITY_FRAGMENTS_REQ
 } from './economy.js';
 
 const $ = (q) => document.querySelector(q);
@@ -84,9 +86,6 @@ function freshState(starterId = 'EG-001', playerName = 'Exploradora', difficulty
     pets: {
       [starterId]: { xp: 0, level: 1 }
     },
-    variantFragments: 0,
-    variantCollection: {},
-    activeVariants: {},
     inventory: {
       sphere_basic: diff.spheres,
       sphere_super: 0,
@@ -103,7 +102,6 @@ function freshState(starterId = 'EG-001', playerName = 'Exploradora', difficulty
       farm: null,
       forge: null
     },
-    hackiRecovery: { team: [], phase: 0, started: false, completed: false },
     day: 1,
     chapter: 0,
     story: {
@@ -181,11 +179,6 @@ try {
       armyChetoMode,
       inventory: { ...base.inventory, ...(saved.inventory || {}) },
       baseWorkers: { ...base.baseWorkers, ...(saved.baseWorkers || {}) },
-      hackiRecovery: {
-        ...base.hackiRecovery,
-        ...(saved.hackiRecovery || {}),
-        team: Array.isArray(saved.hackiRecovery?.team) ? saved.hackiRecovery.team.slice(0, 3) : []
-      },
       story: { ...base.story, ...(saved.story || {}) },
       stats: mergedStats,
       photoZones: Array.isArray(saved.photoZones) ? saved.photoZones : [],
@@ -205,19 +198,52 @@ try {
   s = freshState();
 }
 
-if (!Number.isFinite(s.variantFragments)) s.variantFragments = 0;
-if (!s.variantCollection || typeof s.variantCollection !== 'object') s.variantCollection = {};
-if (!s.activeVariants || typeof s.activeVariants !== 'object') s.activeVariants = {};
 const getPet = (id = s.pet) => catalog.find((x) => x.id === id) || catalog[0];
 const getOwnedCharacters = () => catalog.filter((x) => Boolean(s.pets[x.id]));
 const getPetStats = (id = s.pet) => {
   if (!s.pets[id]) s.pets[id] = { xp: 0, level: 1 };
   return s.pets[id];
 };
+const getPetRarity = (id = s.pet) => {
+  const st = getPetStats(id);
+  return st.rarity || 'normal';
+};
+const getPetFragments = (id) => {
+  if (!s.fragments) s.fragments = {};
+  return s.fragments[id] || 0;
+};
+const addPetFragments = (id, count = 1) => {
+  if (!s.fragments) s.fragments = {};
+  s.fragments[id] = (s.fragments[id] || 0) + count;
+};
+const evolvePet = (id) => {
+  const st = getPetStats(id);
+  const curRarity = st.rarity || 'normal';
+  const curIdx = RARITY_ORDER.indexOf(curRarity);
+  if (curIdx === -1 || curIdx >= RARITY_ORDER.length - 1) return;
+  const nextRarity = RARITY_ORDER[curIdx + 1];
+  const req = RARITY_FRAGMENTS_REQ[nextRarity] || 999;
+  const have = getPetFragments(id);
+  if (have < req) {
+    sfx.error();
+    notify(`Faltan fragmentos (${have}/${req}) para evolucionar a ${RARITIES[nextRarity].name}.`);
+    return;
+  }
+  s.fragments[id] -= req;
+  st.rarity = nextRarity;
+  const c = getPet(id);
+  sfx.achievement();
+  showCelebration('¡EVOLUCIÓN CELESTIAL!', `${c.name} ascendió a ${RARITIES[nextRarity].name}`, `Estadísticas x${RARITIES[nextRarity].mult}`);
+  say(`¡Mi poder se multiplica! Ahora soy ${RARITIES[nextRarity].name}, ¡prepárate para la batalla!`, c.name);
+  syncArmySquadToWorld();
+  save();
+  updateHUD();
+  renderCatalog();
+};
 const getPetMaxHp = (id = s.pet) => {
   const c = getPet(id);
   const st = getPetStats(id);
-  const baseMax = getCharacterCombatStats(c, st.level || 1, false).maxHp;
+  const baseMax = getCharacterCombatStats(c, st.level || 1, false, st.rarity || 'normal').maxHp;
   return baseMax + (getUpgradeEffects(s.upgrades).bonusPlayerHp || 0);
 };
 const getPetHp = (id = s.pet) => {
@@ -240,7 +266,7 @@ const syncArmySquadToWorld = () => {
   for (let i = 0; i < 5; i++) {
     const charId = s.party[i];
     if (charId && s.pets[charId]) {
-      const char = { ...getPet(charId), activeVariant: s.activeVariants?.[charId] || 'normal' };
+      const char = getPet(charId);
       const lvl = getPetStats(charId).level;
       const hp = getPetHp(charId);
       const maxHp = getPetMaxHp(charId);
@@ -248,6 +274,7 @@ const syncArmySquadToWorld = () => {
         slotIndex: i,
         character: char,
         level: lvl,
+        rarity: getPetRarity(charId),
         currentHp: hp,
         maxHp: maxHp,
         isAlive: hp > 0
@@ -255,11 +282,12 @@ const syncArmySquadToWorld = () => {
     }
   }
   if (squad.length === 0) {
-    const fallbackChar = { ...getPet(), activeVariant: s.activeVariants?.[s.pet] || 'normal' };
+    const fallbackChar = getPet();
     squad.push({
       slotIndex: 0,
       character: fallbackChar,
       level: getPetStats().level,
+      rarity: getPetRarity(fallbackChar.id),
       currentHp: getPetHp(),
       maxHp: getPetMaxHp(),
       isAlive: getPetHp() > 0
@@ -317,13 +345,6 @@ function recruitChetoArmy() {
 }
 const getAssignedWorkerCount = () => Object.values(s.baseWorkers || {}).filter(Boolean).length;
 const portraitSrc = (c) => c.image || `./characters/${c.id}.svg`;
-
-const HACKI_RECOVERY_PHASES = [
-  { title: '1. Diagnóstico del núcleo', system: 'Núcleo de energía inestable', task: 'Localizar el origen de los pulsos que interrumpen el sistema.', line: (name) => `${name}: Estoy leyendo las señales... ¡Encontré el patrón! El núcleo está recibiendo pulsos desordenados.` },
-  { title: '2. Reparación del código', system: 'Secuencia de código corrupta', task: 'Reconstruir la secuencia de instrucciones de Hacki.', line: (name) => `${name}: Ya aislé la secuencia defectuosa. Voy a reconstruirla sin tocar los recuerdos de Hacki.` },
-  { title: '3. Recuperación de memoria', system: 'Índice de recuerdos fragmentado', task: 'Restaurar las conexiones entre recuerdos y registros.', line: (name) => `${name}: ¡Los recuerdos siguen aquí! Solo estaban desconectados. Estoy ordenando sus referencias.` },
-  { title: '4. Verificación final', system: 'Puente de conexión fuera de sincronía', task: 'Comprobar que todos los módulos vuelvan a comunicarse.', line: (name) => `${name}: Prueba completada. Los módulos responden y Hacki vuelve a estar estable.` }
-];
 const rewardMultiplier = () => (DIFFICULTIES[s.difficulty]?.mult || 1.0);
 const dmgTakenMult = () => (DIFFICULTIES[s.difficulty]?.dmgTaken || 1.0);
 
@@ -1193,14 +1214,15 @@ const world = new ElemWorld3D(worldMount, {
   onWildCaptured: (wild) => {
     const c = wild.character;
     const isNew = !s.pets[c.id];
+    const fragGain = wild.isAlpha ? 3 : 1;
     if (isNew) {
-      s.pets[c.id] = { xp: 0, level: Math.max(1, Math.min(wild.level, 5)) };
+      s.pets[c.id] = { xp: 0, level: Math.max(1, Math.min(wild.level, 5)), rarity: 'normal' };
       const emptySlot = s.party.findIndex((slot) => !slot);
       if (emptySlot !== -1) s.party[emptySlot] = c.id;
+    } else {
+      addPetFragments(c.id, fragGain);
     }
     const lumisBonus = isNew ? 65 : 35;
-    const fragmentGain = wild.isAlpha ? 3 : 1;
-    s.variantFragments = (s.variantFragments || 0) + fragmentGain;
     s.lumis += lumisBonus;
     s.stats.captures = (s.stats.captures || 0) + 1;
     if (wild.isAlpha) s.stats.alphasCleared = (s.stats.alphasCleared || 0) + 1;
@@ -1211,8 +1233,8 @@ const world = new ElemWorld3D(worldMount, {
 
     awardXp(wild.isAlpha ? 55 : 32);
     sfx.captureSuccess();
-    showCelebration(isNew ? '¡NUEVA ELEMGIRL CAPTURADA!' : 'CAPTURA COMPLETADA', `${c.name} (Nv.${wild.level})`, `+${lumisBonus} Lumis · +${fragmentGain} Fragmento de Aura`);
-    say(`¡${c.name} se unió a nuestra ElemDex!`, c.name);
+    showCelebration(isNew ? '¡NUEVA ELEMGIRL CAPTURADA!' : '¡FRAGMENTOS OBTENIDOS!', `${c.name} (Nv.${wild.level})`, isNew ? `+${lumisBonus} Lumis` : `+${fragGain} Fragmentos · +${lumisBonus} Lumis`);
+    say(isNew ? `¡${c.name} se unió a nuestra ElemDex!` : `¡Capturaste a ${c.name} de nuevo! +${fragGain} Fragmentos para evolucionar.`, c.name);
 
     checkAchievements();
     save();
@@ -1278,7 +1300,6 @@ const world = new ElemWorld3D(worldMount, {
     $('#workshop-view-challenges').classList.add('hidden');
     $('#workshop-view-upgrades').classList.add('hidden');
     $('#workshop-view-achievements').classList.add('hidden');
-    $('#workshop-view-recovery').classList.add('hidden');
     updateHUD();
     renderWorkshop();
     $('#modal-workshop').classList.remove('hidden');
@@ -1607,102 +1628,6 @@ function updateChallengeReadyBadge() {
   badge.classList.toggle('hidden', ready === 0);
 }
 
-function renderHackiRecovery() {
-  const panel = $('#workshop-view-recovery');
-  if (!panel) return;
-  const hackiOwned = Boolean(s.pets?.['EG-007']);
-  const experts = getOwnedCharacters().filter((c) => c.id !== 'EG-007');
-  const recovery = s.hackiRecovery || (s.hackiRecovery = { team: [], phase: 0, started: false, completed: false });
-  const team = Array.isArray(recovery.team) ? recovery.team : [];
-  const phase = Math.min(recovery.phase || 0, HACKI_RECOVERY_PHASES.length);
-  const done = Boolean(recovery.completed);
-
-  if (!hackiOwned) {
-    panel.innerHTML = `<section class="hacki-recovery-hero"><span class="hacki-recovery-kicker">PROTOCOLO ESPECIAL · LUMINA</span><h3>🤖 Hacki necesita ayuda</h3><p>Hacki todavía no forma parte de tu colección. Cuando la adoptes, podrás reunir a las expertas ElemGirls para iniciar su recuperación.</p><strong>Objetivo: adoptar a Hacki (EG-007).</strong></section>`;
-    return;
-  }
-  if (experts.length < 3) {
-    panel.innerHTML = `<section class="hacki-recovery-hero"><span class="hacki-recovery-kicker">PROTOCOLO ESPECIAL · LUMINA</span><h3>🤖 Hacki: «Creo que algo no funciona...»</h3><p>Para iniciar el protocolo necesitas a Hacki y tres ElemGirls más en tu colección. Las especialistas de Tecnología pueden aportar experiencia adicional.</p><strong>Expertas disponibles: ${experts.length} / 3</strong></section>`;
-    return;
-  }
-
-  const roles = [
-    { label: 'Analista de diagnóstico', hint: 'Investiga las señales y localiza el origen.' },
-    { label: 'Especialista de reparación', hint: 'Reconstruye los módulos dañados.' },
-    { label: 'Verificadora del sistema', hint: 'Comprueba que Hacki vuelva a funcionar.' }
-  ];
-  const options = (selected) => ['<option value="">— Elegir ElemGirl —</option>', ...experts.map((c) => `<option value="${c.id}" ${selected === c.id ? 'selected' : ''}>${c.emoji} ${c.name} · ${c.group}</option>`)].join('');
-  const teamReady = roles.every((_, i) => Boolean(team[i] && experts.some((c) => c.id === team[i]))) && new Set(team.slice(0, 3)).size === 3;
-  const active = done ? null : HACKI_RECOVERY_PHASES[phase];
-
-  panel.innerHTML = `
-    <section class="hacki-recovery-hero">
-      <span class="hacki-recovery-kicker">PROTOCOLO ESPECIAL · LUMINA</span>
-      <h3>🤖 Hacki Recovery Protocol</h3>
-      <p>«No quiero desconectarme... ¿pueden revisar qué me está pasando?» — Hacki</p>
-      <div class="hacki-recovery-status ${done ? 'is-done' : ''}"><span>${done ? 'SISTEMA ESTABLE' : recovery.started ? 'RECUPERACIÓN EN CURSO' : 'ESPERANDO EQUIPO'}</span><strong>${done ? '100%' : `${Math.round((phase / HACKI_RECOVERY_PHASES.length) * 100)}%`}</strong></div>
-      <div class="challenge-bar"><span style="width:${done ? 100 : Math.round((phase / HACKI_RECOVERY_PHASES.length) * 100)}%"></span></div>
-    </section>
-    <h3 class="workshop-section-title">Forma el equipo de especialistas</h3>
-    <div class="hacki-team-grid">
-      ${roles.map((role, i) => `<label class="hacki-role-card"><span class="hacki-role-number">0${i + 1}</span><strong>${role.label}</strong><small>${role.hint}</small><select class="station-select" data-hacki-team="${i}" ${recovery.started || done ? 'disabled' : ''}>${options(team[i] || '')}</select></label>`).join('')}
-    </div>
-    <h3 class="workshop-section-title">Registro de recuperación</h3>
-    <div class="hacki-phase-list">
-      ${HACKI_RECOVERY_PHASES.map((item, i) => `<div class="hacki-phase-row ${i < phase || done ? 'is-complete' : i === phase && recovery.started ? 'is-active' : ''}"><span>${i < phase || done ? '✓' : i + 1}</span><div><strong>${item.title}</strong><small>${item.system}</small></div><em>${i < phase || done ? 'Completado' : i === phase && recovery.started ? 'En curso' : 'Pendiente'}</em></div>`).join('')}
-    </div>
-    <div class="hacki-current-task">
-      <strong>${done ? '¡Hacki está recuperada!' : recovery.started ? active.title : 'Preparada para comenzar'}</strong>
-      <p>${done ? 'Las expertas lograron estabilizar el núcleo, recuperar los recuerdos y restablecer todas las conexiones.' : recovery.started ? active.task : 'Selecciona tres ElemGirls diferentes para comenzar el diagnóstico colaborativo.'}</p>
-      <button class="workshop-btn claim-ready" id="btn-hacki-recovery" type="button" ${done || (!recovery.started && !teamReady) ? 'disabled' : ''}>${done ? 'Protocolo completado ✓' : recovery.started ? (phase === HACKI_RECOVERY_PHASES.length - 1 ? 'Verificar y finalizar reparación' : 'Ejecutar siguiente fase') : 'Iniciar Hacki Recovery Protocol'}</button>
-    </div>`;
-}
-
-function advanceHackiRecovery() {
-  const recovery = s.hackiRecovery || (s.hackiRecovery = { team: [], phase: 0, started: false, completed: false });
-  if (recovery.completed || !s.pets?.['EG-007']) return;
-  if (!recovery.started) {
-    const selected = [...document.querySelectorAll('[data-hacki-team]')].sort((a, b) => Number(a.dataset.hackiTeam) - Number(b.dataset.hackiTeam)).map((el) => el.value);
-    const owned = new Set(getOwnedCharacters().map((c) => c.id));
-    if (selected.length !== 3 || selected.some((id) => !owned.has(id) || id === 'EG-007') || new Set(selected).size !== 3) {
-      notify('Selecciona tres ElemGirls diferentes de tu colección.');
-      sfx.error();
-      return;
-    }
-    recovery.team = selected;
-    recovery.started = true;
-    recovery.phase = 0;
-    say(`Hacki: ¡Gracias por venir! ${selected.map((id) => getPet(id).name).join(', ')}, ¿pueden revisar mi núcleo?`, 'Hacki');
-    notify('¡Equipo reunido! Comienza el diagnóstico de Hacki.');
-    sfx.action();
-    save();
-    renderWorkshop();
-    return;
-  }
-
-  const index = Math.min(recovery.phase || 0, HACKI_RECOVERY_PHASES.length - 1);
-  const expert = getPet(recovery.team[index % recovery.team.length]);
-  const phase = HACKI_RECOVERY_PHASES[index];
-  say(phase.line(expert.name), expert.name);
-  recovery.phase = index + 1;
-  sfx.craft();
-
-  if (recovery.phase >= HACKI_RECOVERY_PHASES.length) {
-    recovery.completed = true;
-    s.lumis += 200;
-    awardXp(150);
-    sfx.achievement();
-    showCelebration('PROTOCOLO COMPLETADO', '¡Hacki está recuperada!', '+200 Lumis · +150 XP');
-    say('¡Estoy funcionando otra vez! Y no fue gracias a una sola persona: ¡lo conseguimos en equipo! 🤖💙', 'Hacki');
-    notify('¡Hacki Recovery Protocol completado!');
-  } else {
-    notify(`Fase ${recovery.phase}/${HACKI_RECOVERY_PHASES.length} completada.`);
-  }
-  save();
-  updateHUD();
-  renderWorkshop();
-}
-
 function renderWorkshop() {
   const resStrip = $('#resources-strip');
   const stationsGrid = $('#base-stations-grid');
@@ -1855,8 +1780,6 @@ function renderWorkshop() {
       </div>
     `;
   }).join('');
-
-  renderHackiRecovery();
 }
 
 function claimChallenge(id) {
@@ -2017,9 +1940,16 @@ function renderCatalog() {
     const isActive = s.pet === c.id;
     const price = getCharacterPrice(c);
     const canAfford = s.lumis >= price;
-    const rarity = getRarityLabel(c);
+    const rarityKey = getPetRarity(c.id);
+    const rarityObj = RARITIES[rarityKey] || RARITIES.normal;
     const typeMeta = TYPE_META[resolveElementType(c)] || TYPE_META.art;
-    const cStats = getCharacterCombatStats(c, s.pets[c.id]?.level || 1, false);
+    const cStats = getCharacterCombatStats(c, s.pets[c.id]?.level || 1, false, rarityKey);
+
+    const fragCount = getPetFragments(c.id);
+    const curIdx = RARITY_ORDER.indexOf(rarityKey);
+    const nextRarityKey = curIdx < RARITY_ORDER.length - 1 ? RARITY_ORDER[curIdx + 1] : null;
+    const reqFrags = nextRarityKey ? (RARITY_FRAGMENTS_REQ[nextRarityKey] || 999) : 0;
+    const canEvolve = owned && nextRarityKey && fragCount >= reqFrags;
 
     let btnClass = 'buy-locked';
     let btnLabel = `Adoptar · ${price} Lumis`;
@@ -2041,34 +1971,36 @@ function renderCatalog() {
         `).join('')}
       </div>
     ` : '';
-    const variants = owned ? getVariantCollection(s.variantCollection, c.id) : [];
-    const activeVariant = s.activeVariants?.[c.id] || 'normal';
-    const portraitFilter = getVariantPortraitStyle(activeVariant);
-    const variantPanel = owned ? `
-      <div class="variant-collection">
-        <div class="variant-collection-head"><span>Variantes</span><small>${variants.length}/5 · ${s.variantFragments || 0} Fragmentos</small></div>
-        <div class="variant-chip-list">
-          ${VARIANT_RARITIES.map((rarity) => {
-            const variant = getVariant(rarity.id);
-            const unlocked = variants.includes(rarity.id);
-            const affordable = (s.variantFragments || 0) >= variant.fragmentCost;
-            return `<button class="variant-chip rarity-${rarity.id} ${unlocked ? 'unlocked' : ''}" data-unlock-variant="${rarity.id}" data-char-id="${c.id}" type="button" ${unlocked || !affordable ? 'disabled' : ''} title="${variant.description}">
-              <span>${rarity.icon} ${rarity.label}</span><small>${unlocked ? 'Desbloqueada' : affordable ? 'Desbloquear' : variant.fragmentCost + ' frag.'}</small>
-            </button>`;
-          }).join('')}
-        </div>
+
+    const evolveHtml = owned && nextRarityKey ? `
+      <div class="evolve-row" style="margin-top:6px; display:flex; flex-direction:column; gap:4px; align-items:center;">
+        <span class="frag-text" style="font-size:11px; color:${rarityObj.color}">Fragmentos: ${fragCount}/${reqFrags}</span>
+        <button class="evolve-btn ${canEvolve ? 'claim-ready' : ''}" data-evolve="${c.id}" type="button" style="width:100%; padding:5px 8px; font-size:11px; border-radius:6px; background:${canEvolve ? '#ffd46b' : 'rgba(255,255,255,0.08)'}; color:${canEvolve ? '#120f24' : '#bbb'}; border:none; cursor:${canEvolve ? 'pointer' : 'default'}; font-weight:600;" ${canEvolve ? '' : 'disabled'}>
+          ${canEvolve ? `⭐ Evolucionar a ${RARITIES[nextRarityKey].name}` : `Evolucionar (${fragCount}/${reqFrags})`}
+        </button>
       </div>
-    ` : '';
+    ` : (owned ? `<div class="evolve-row" style="margin-top:6px;"><span class="frag-text" style="font-size:11px; color:#00e5ff; font-weight:700;">★ Celestial Máximo</span></div>` : '');
+
+    const rarityFilterMap = {
+      normal: '',
+      rare: 'hue-rotate(16deg) saturate(1.18) brightness(1.04)',
+      epic: 'hue-rotate(-18deg) saturate(1.28) brightness(1.06)',
+      legendary: 'sepia(0.18) saturate(1.38) brightness(1.08)',
+      celestial: 'hue-rotate(28deg) saturate(1.45) contrast(1.06) brightness(1.12)'
+    };
+    const imgFilter = rarityFilterMap[rarityKey] || '';
+    const cardBorder = rarityKey === 'normal' ? '' : `border-color:${rarityObj.badgeColor}; box-shadow:0 0 18px ${rarityObj.badgeColor}44;`;
 
     return `
-      <div class="char-card ${isActive ? 'active-pet' : ''}">
-        <div class="char-thumb-box">
-          <img class="char-thumb" style="filter:${portraitFilter}" src="${portraitSrc(c)}" alt="${c.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      <div class="char-card ${isActive ? 'active-pet' : ''}" style="${cardBorder}">
+        <div class="char-thumb-box" style="position:relative; ${rarityKey !== 'normal' ? `box-shadow: inset 0 0 18px ${rarityObj.badgeColor}55;` : ''}">
+          <img class="char-thumb" src="${portraitSrc(c)}" alt="${c.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="${imgFilter ? `filter:${imgFilter};` : ''}">
+          <span class="rarity-badge" style="position:absolute; top:6px; right:6px; background:${rarityObj.badgeColor}; color:#120f24; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:700; box-shadow:0 2px 6px rgba(0,0,0,0.3);">${rarityObj.name}</span>
         </div>
         <strong>${c.name}</strong>
-        <div class="char-meta-line">${typeMeta.label} · ATK ${cStats.atk} · ${rarity}</div>
+        <div class="char-meta-line">${typeMeta.label} · ATK ${cStats.atk} · HP ${cStats.maxHp}</div>
         ${slotBtns}
-        ${variantPanel}
+        ${evolveHtml}
         <button class="char-action-btn ${btnClass}" data-pick="${c.id}" type="button">${btnLabel}</button>
       </div>
     `;
@@ -2092,7 +2024,6 @@ function openWorkshopModal(tab = 'base') {
   $('#workshop-view-challenges').classList.toggle('hidden', workshopTab !== 'challenges');
   $('#workshop-view-upgrades').classList.toggle('hidden', workshopTab !== 'upgrades');
   $('#workshop-view-achievements').classList.toggle('hidden', workshopTab !== 'achievements');
-  $('#workshop-view-recovery').classList.toggle('hidden', workshopTab !== 'recovery');
   updateHUD();
   renderWorkshop();
   $('#modal-workshop').classList.remove('hidden');
@@ -2306,19 +2237,6 @@ $('#workshop-view-base').addEventListener('click', (e) => {
   if (btn) craftRecipe(btn.dataset.craft);
 });
 
-$('#workshop-view-recovery').addEventListener('change', (e) => {
-  const select = e.target.closest('[data-hacki-team]');
-  if (!select || s.hackiRecovery?.started) return;
-  const index = Number(select.dataset.hackiTeam);
-  if (!Array.isArray(s.hackiRecovery.team)) s.hackiRecovery.team = [];
-  s.hackiRecovery.team[index] = select.value || null;
-  save();
-  renderHackiRecovery();
-});
-$('#workshop-view-recovery').addEventListener('click', (e) => {
-  if (e.target.closest('#btn-hacki-recovery')) advanceHackiRecovery();
-});
-
 $('#workshop-view-challenges').addEventListener('click', (e) => {
   const bBtn = e.target.closest('[data-claim-bounty]');
   if (bBtn) {
@@ -2401,28 +2319,9 @@ $('#ownership-tabs').addEventListener('click', (e) => {
 });
 
 $('#choices').addEventListener('click', (e) => {
-  const selectVariantBtn = e.target.closest('[data-select-variant]');
-  if (selectVariantBtn) {
-    const characterId = selectVariantBtn.dataset.charId;
-    const rarityId = selectVariantBtn.dataset.selectVariant;
-    if (!getVariantCollection(s.variantCollection, characterId).includes(rarityId)) return;
-    s.activeVariants[characterId] = rarityId;
-    save();
-    renderCatalog();
-    return;
-  }
-  const variantBtn = e.target.closest('[data-unlock-variant]');
-  if (variantBtn) {
-    const characterId = variantBtn.dataset.charId;
-    const rarityId = variantBtn.dataset.unlockVariant;
-    const result = unlockVariant(s.variantCollection, s.variantFragments || 0, characterId, rarityId);
-    if (!result.ok) { notify(result.reason); return; }
-    s.variantCollection = result.collection;
-    s.variantFragments = result.fragments;
-    sfx.captureSuccess();
-    notify('¡Variante ' + getPet(characterId).name + ' ' + getVariant(rarityId).label + ' desbloqueada!');
-    save();
-    renderCatalog();
+  const evolveBtn = e.target.closest('[data-evolve]');
+  if (evolveBtn) {
+    evolvePet(evolveBtn.dataset.evolve);
     return;
   }
   const slotBtn = e.target.closest('[data-assign-slot]');
