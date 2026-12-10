@@ -1,0 +1,495 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reaccionador2jeje.github.io/ElemGirls/schemas/encyclopedia-profile.schema.json",
+  "title": "ElemGirls Encyclopedia Character Profile",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "identity",
+    "appearance",
+    "personality",
+    "communication",
+    "dailyLife",
+    "relationships",
+    "story",
+    "abilities",
+    "emochi",
+    "game",
+    "canon",
+    "metadata"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EG-[0-9]{3}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "group",
+        "species",
+        "emoji"
+      ],
+      "properties": {
+        "fullName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nicknames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "group": {
+          "type": "string"
+        },
+        "species": {
+          "type": "string"
+        },
+        "element": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "secondaryElement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "emoji": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "appearance": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "officialColor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hair": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eyes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "clothing": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "accessories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "personality": {
+      "type": "object",
+      "required": [
+        "main"
+      ],
+      "properties": {
+        "main": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "secondary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "virtues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flaws": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "strengths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weaknesses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "likes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dislikes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fears": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dreams": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "habits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "communication": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "tone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vocabulary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expressions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "humor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "emojiStyle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "dailyLife": {
+      "type": "object",
+      "properties": {
+        "residence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "residenceDetails": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "routine": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hobbies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "favoritePlaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "favoriteFood": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "favoriteDrinks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "object",
+      "properties": {
+        "bestFriends": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "friends": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "family": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rivals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "story": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "background": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "backgroundDetails": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "importantEvents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "memories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "currentSituation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "futureGoals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "abilities": {
+      "type": "object",
+      "properties": {
+        "powers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "techniques": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "passiveSkills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "emochi": {
+      "type": "object",
+      "properties": {
+        "identity": {
+          "type": "string"
+        },
+        "personality": {
+          "type": "string"
+        },
+        "voice": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "behavior": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "knowledge": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dialogueExamples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reactions": {
+          "type": "object"
+        },
+        "systemPrompt": {
+          "type": "string"
+        }
+      }
+    },
+    "game": {
+      "type": "object",
+      "properties": {
+        "rarity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unlocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "achievements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "availability": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "canon": {
+      "type": "object"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "canonStatus": {
+          "type": "string"
+        },
+        "profileCompleteness": {
+          "type": "string"
+        },
+        "verifiedFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fieldsAwaitingCanon": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
